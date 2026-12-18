@@ -9,6 +9,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,12 +17,16 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -182,7 +187,7 @@ fun HomeScreen(
                     }
                 },
             )
-        ).take(3)
+        ).take(2)
     }
     val reviewReadyCount = remember(tasks) {
         tasks.count { !it.completed && it.status == TaskStatus.READY_FOR_REVIEW.key }
@@ -241,6 +246,9 @@ fun HomeScreen(
         }
     }
 
+    val statusTopPadding = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val navBottomPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -253,7 +261,10 @@ fun HomeScreen(
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp)
-                .padding(top = 86.dp, bottom = 196.dp),
+                .padding(
+                    top = statusTopPadding + 74.dp,
+                    bottom = navBottomPadding + 228.dp,
+                ),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = if (pulseTasks.isEmpty()) Arrangement.Center else Arrangement.Top,
         ) {
@@ -356,9 +367,12 @@ fun HomeScreen(
 
                 Spacer(modifier = Modifier.height(4.dp))
 
-                FlowRow(
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     smartPrompts.forEachIndexed { idx, prompt ->
                         Surface(
@@ -367,6 +381,7 @@ fun HomeScreen(
                             border = BorderStroke(1.dp, colors.hairlineBorder),
                             modifier = Modifier
                                 .minimumInteractiveComponentSize()
+                                .height(48.dp)
                                 .clip(CircleShape)
                                 .clickable(role = Role.Button) {
                                     onSendPrompt(prompt)
@@ -375,7 +390,7 @@ fun HomeScreen(
                                 .testTag("home_smart_prompt_$idx"),
                         ) {
                             Row(
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                                modifier = Modifier.padding(horizontal = 14.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
@@ -389,6 +404,7 @@ fun HomeScreen(
                                     text = prompt,
                                     style = MaterialTheme.typography.labelMedium,
                                     color = colors.textPrimary,
+                                    maxLines = 1,
                                 )
                             }
                         }
@@ -413,10 +429,11 @@ fun HomeScreen(
             }
         }
 
-        // Top Floating Chrome
+        // Top Floating Chrome (avoid duplicate Wave-Fold Orb on Home/Everything since SmartPillFab is centered below)
         DuaFloatingTopBar(
             userInitial = firstName,
             activeChannelName = activeChannelName.takeIf { it != "Everything" },
+            showCenterBrand = activeChannelName != "Everything",
             onMenuClick = onOpenDrawer,
             onBrandClick = onOpenChat,
             onGridClick = onOpenSpace,
@@ -658,12 +675,12 @@ private fun HomePulseTaskCard(
                     text = task.title,
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                     color = colors.textPrimary,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(3.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Text(
                         text = if (isRunning) {
@@ -675,15 +692,21 @@ private fun HomePulseTaskCard(
                         color = statusTint,
                     )
                     if (task.channelTag.isNotBlank()) {
-                        Text(
-                            text = "· #${task.channelTag}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = colors.textSecondary,
-                        )
+                        Surface(
+                            shape = CircleShape,
+                            color = colors.surfaceMuted,
+                        ) {
+                            Text(
+                                text = "#${task.channelTag}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = colors.textSecondary,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
+                            )
+                        }
                     }
                     if (task.assignedAgentName.isNotBlank()) {
                         Text(
-                            text = "· ${task.assignedAgentName}",
+                            text = task.assignedAgentName,
                             style = MaterialTheme.typography.labelSmall,
                             color = colors.accentBrandText,
                             maxLines = 1,
@@ -726,7 +749,7 @@ private fun HomePulseTaskCard(
                         .semantics { contentDescription = "Approve ${task.title}" },
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 12.dp),
+                        modifier = Modifier.padding(horizontal = 10.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
@@ -788,6 +811,15 @@ private fun HomePulseTaskCard(
     }
 }
 
+private fun truncateCleanWords(raw: String, maxChars: Int): String {
+    val clean = raw.trim()
+    if (clean.length <= maxChars) return clean
+    val slice = clean.substring(0, maxChars)
+    val lastSpace = slice.lastIndexOf(' ')
+    val base = if (lastSpace >= 8) slice.substring(0, lastSpace) else slice
+    return base.trimEnd(',', '.', '-', ':', ';', ' ') + "…"
+}
+
 internal fun buildHomeSmartPrompts(
     activeChannelName: String,
     pulseTasks: List<WorkspaceTask>,
@@ -799,24 +831,24 @@ internal fun buildHomeSmartPrompts(
     val channelLabel = activeChannelName.ifBlank { "Everything" }
 
     if (reviewTask != null) {
-        prompts += "Review deliverable for \"${reviewTask.title.trim().take(24)}\""
+        prompts += "Review \"${truncateCleanWords(reviewTask.title, 20)}\""
     } else if (activeTask != null) {
-        prompts += "Draft next steps for \"${activeTask.title.trim().take(24)}\""
+        prompts += "Next steps: \"${truncateCleanWords(activeTask.title, 20)}\""
     }
 
     if (channelLabel != "Everything") {
-        prompts += "Summarize open priorities in #$channelLabel"
+        prompts += "Summarize #$channelLabel priorities"
     }
 
     val keyMemory = memories.firstOrNull { it.pinnedContext } ?: memories.firstOrNull()
     if (keyMemory != null && keyMemory.title.isNotBlank()) {
-        prompts += "Use \"${keyMemory.title.trim().take(24)}\" to plan today"
+        prompts += "Apply \"${truncateCleanWords(keyMemory.title, 20)}\""
     }
 
     val defaults = listOf(
         "Plan today's top 3 priorities",
         "Turn recent notes into tasks",
-        "Review my pinned Memory Space",
+        "Review pinned Memory Space",
     )
     defaults.forEach { fallback ->
         if (prompts.size < 3 && fallback !in prompts) {
@@ -825,4 +857,5 @@ internal fun buildHomeSmartPrompts(
     }
     return prompts.distinct().take(3)
 }
+
 

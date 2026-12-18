@@ -32,9 +32,10 @@ class WorkspacePulseFollowUpTest {
         )
 
         assertEquals(3, prompts.size)
-        assertTrue(prompts[0].contains("Review deliverable"))
+        assertTrue(prompts[0].startsWith("Review \""))
+        assertTrue(!prompts[0].contains(" \" "))
         assertTrue(prompts.any { it.contains("#dua-gen-ai") })
-        assertTrue(prompts.any { it.contains("Design System Tokens") })
+        assertTrue(prompts.any { it.contains("Design System") })
     }
 
     @Test

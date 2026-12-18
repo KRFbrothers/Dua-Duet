@@ -130,6 +130,7 @@ fun DuaFloatingTopBar(
     activeChannelName: String? = null,
     activeChannel: Channel? = null,
     isAiThinking: Boolean = false,
+    showCenterBrand: Boolean = true,
     onMenuClick: () -> Unit,
     onBrandClick: () -> Unit,
     onChannelPillClick: (() -> Unit)? = null,
@@ -198,57 +199,59 @@ fun DuaFloatingTopBar(
             }
 
             // Center Brand Mark: live Wave-Fold Orb on Home/Everything, or clickable Channel Pill
-            if (hasSubChannel) {
-                Surface(
-                    onClick = { onChannelPillClick?.invoke() ?: onBrandClick() },
-                    shape = CircleShape,
-                    color = colors.chromeGlass,
-                    border = BorderStroke(1.dp, colors.hairlineBorder),
-                    shadowElevation = 4.dp,
-                    modifier = Modifier
-                        .height(48.dp)
-                        .widthIn(max = 210.dp)
-                        .testTag("top_channel_pill_button")
-                        .semantics { contentDescription = "Open $resolvedChannelName channel hub" },
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+            if (showCenterBrand) {
+                if (hasSubChannel) {
+                    Surface(
+                        onClick = { onChannelPillClick?.invoke() ?: onBrandClick() },
+                        shape = CircleShape,
+                        color = colors.chromeGlass,
+                        border = BorderStroke(1.dp, colors.hairlineBorder),
+                        shadowElevation = 4.dp,
+                        modifier = Modifier
+                            .height(48.dp)
+                            .widthIn(max = 210.dp)
+                            .testTag("top_channel_pill_button")
+                            .semantics { contentDescription = "Open $resolvedChannelName channel hub" },
                     ) {
-                        DuaChannelDuotoneIcon(
-                            iconKey = activeChannel?.iconKey?.ifBlank { "check" } ?: "check",
-                            colorKey = activeChannel?.badgeColor?.ifBlank { "blush" } ?: "blush",
-                            size = 22.dp,
-                        )
-                        Text(
-                            text = resolvedChannelName,
-                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Medium),
-                            color = colors.textPrimary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
+                        Row(
+                            modifier = Modifier.padding(horizontal = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            DuaChannelDuotoneIcon(
+                                iconKey = activeChannel?.iconKey?.ifBlank { "check" } ?: "check",
+                                colorKey = activeChannel?.badgeColor?.ifBlank { "blush" } ?: "blush",
+                                size = 22.dp,
+                            )
+                            Text(
+                                text = resolvedChannelName,
+                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Medium),
+                                color = colors.textPrimary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                     }
-                }
-            } else {
-                Surface(
-                    onClick = onBrandClick,
-                    shape = CircleShape,
-                    color = colors.chromeGlass,
-                    border = BorderStroke(1.dp, colors.hairlineBorder),
-                    shadowElevation = 4.dp,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .testTag("top_brand_button")
-                        .semantics { contentDescription = "Dua Home" },
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        DuaWaveFoldOrb(
-                            orbSize = 34.dp,
-                            state = if (isAiThinking) DuaSmartOrbState.THINKING else DuaSmartOrbState.IDLE,
-                            showAmbientHalo = false,
-                            isCompact = true,
-                        )
+                } else {
+                    Surface(
+                        onClick = onBrandClick,
+                        shape = CircleShape,
+                        color = colors.chromeGlass,
+                        border = BorderStroke(1.dp, colors.hairlineBorder),
+                        shadowElevation = 4.dp,
+                        modifier = Modifier
+                            .size(48.dp)
+                            .testTag("top_brand_button")
+                            .semantics { contentDescription = "Dua Home" },
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            DuaWaveFoldOrb(
+                                orbSize = 34.dp,
+                                state = if (isAiThinking) DuaSmartOrbState.THINKING else DuaSmartOrbState.IDLE,
+                                showAmbientHalo = false,
+                                isCompact = true,
+                            )
+                        }
                     }
                 }
             }
