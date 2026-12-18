@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -86,58 +87,75 @@ fun SpaceArtifactsSection(
         onScrolledPastThreshold(scrolledPast)
     }
 
-    LazyColumn(
-        state = listState,
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 148.dp),
-        verticalArrangement = Arrangement.spacedBy(if (isGridView) 14.dp else 0.dp),
-        modifier = modifier,
-    ) {
-        if (artifactsState is DataUiState.Loading) {
-            item {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    DuaSkeleton(height = 56.dp)
-                    DuaSkeleton(height = 56.dp)
-                    DuaSkeleton(height = 56.dp)
+    BoxWithConstraints(modifier = modifier) {
+        val gridColumns = if (maxWidth >= 600.dp) 3 else 2
+
+        LazyColumn(
+            state = listState,
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 148.dp),
+            verticalArrangement = Arrangement.spacedBy(if (isGridView) 12.dp else 0.dp),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            if (artifactsState is DataUiState.Loading) {
+                item {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 12.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        DuaSkeleton(height = 56.dp)
+                        DuaSkeleton(height = 56.dp)
+                        DuaSkeleton(height = 56.dp)
+                    }
                 }
-            }
-        } else if (artifactsState is DataUiState.Error) {
-            item {
-                DuaAlert(
-                    title = "Failed to load artifacts",
-                    message = artifactsState.message,
-                    tone = DuaTone.ERROR,
-                )
-            }
-        } else if (filteredArtifacts.isEmpty()) {
-            item {
-                Surface(
-                    shape = RoundedCornerShape(22.dp),
-                    color = colors.surfaceMuted,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(
-                        text = "No artifacts found. Tap + to create a document or whiteboard.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = colors.textSecondary,
-                        modifier = Modifier.padding(18.dp),
+            } else if (artifactsState is DataUiState.Error) {
+                item {
+                    DuaAlert(
+                        title = "Failed to load artifacts",
+                        message = artifactsState.message,
+                        tone = DuaTone.ERROR,
                     )
                 }
-            }
-        } else if (isGridView) {
-            items(filteredArtifacts, key = { it.id }) { artifact ->
-                ArtifactGridCard(
-                    artifact = artifact,
-                    isEmbedded = artifact.id in embeddedSourceIds,
-                    onClick = { onSelectArtifact(artifact) },
-                    onToggleBookmark = { onToggleBookmark(artifact) },
-                )
-            }
-        } else {
+            } else if (filteredArtifacts.isEmpty()) {
+                item {
+                    Surface(
+                        shape = RoundedCornerShape(22.dp),
+                        color = colors.surfaceMuted,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(
+                            text = "No artifacts found. Tap + to create a document or whiteboard.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = colors.textSecondary,
+                            modifier = Modifier.padding(18.dp),
+                        )
+                    }
+                }
+            } else if (isGridView) {
+                items(
+                    items = filteredArtifacts.chunked(gridColumns),
+                    key = { row -> row.joinToString("_") { it.id } },
+                ) { rowItems ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        rowItems.forEach { artifact ->
+                            ArtifactGridCard(
+                                artifact = artifact,
+                                isEmbedded = artifact.id in embeddedSourceIds,
+                                onClick = { onSelectArtifact(artifact) },
+                                onToggleBookmark = { onToggleBookmark(artifact) },
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                        repeat(gridColumns - rowItems.size) {
+                            Spacer(modifier = Modifier.weight(1f))
+                        }
+                    }
+                }
+            } else {
             items(filteredArtifacts, key = { it.id }) { artifact ->
                 ArtifactListRow(
                     artifact = artifact,
@@ -169,6 +187,7 @@ fun SpaceArtifactsSection(
                     }
                 }
             }
+        }
         }
     }
 }
@@ -267,7 +286,7 @@ private fun ArtifactListRow(
                 Icon(
                     imageVector = if (artifact.bookmarked) Icons.Outlined.Bookmark else Icons.Outlined.BookmarkBorder,
                     contentDescription = null,
-                    tint = if (artifact.bookmarked) colors.accentPrimary else colors.textSecondary,
+                    tint = if (artifact.bookmarked) colors.accentBrandText else colors.textSecondary,
                     modifier = Modifier.size(20.dp),
                 )
             }
@@ -281,19 +300,20 @@ private fun ArtifactGridCard(
     isEmbedded: Boolean,
     onClick: () -> Unit,
     onToggleBookmark: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val colors = DuaThemeTokens.colors
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(22.dp),
         color = colors.surfaceMuted,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
     ) {
         Column {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(160.dp)
+                    .height(120.dp)
                     .background(colors.surfaceMuted),
                 contentAlignment = Alignment.Center,
             ) {
@@ -336,24 +356,26 @@ private fun ArtifactGridCard(
                         Icon(
                             imageVector = if (artifact.bookmarked) Icons.Outlined.Bookmark else Icons.Outlined.BookmarkBorder,
                             contentDescription = null,
-                            tint = if (artifact.bookmarked) colors.accentPrimary else colors.textSecondary,
+                            tint = if (artifact.bookmarked) colors.accentBrandText else colors.textSecondary,
                             modifier = Modifier.size(18.dp),
                         )
                     }
                 }
             }
             Column(
-                modifier = Modifier.padding(16.dp),
+                modifier = Modifier.padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Text(
                     text = artifact.title,
                     style = MaterialTheme.typography.titleMedium,
                     color = colors.textPrimary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = "${artifact.kind} · ${artifact.summary}",
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodySmall,
                     color = colors.textSecondary,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,

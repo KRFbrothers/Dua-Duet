@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -34,6 +35,7 @@ import androidx.compose.material.icons.outlined.Hub
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -45,9 +47,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -114,13 +118,14 @@ fun SpaceScreen(
     isAiThinking: Boolean = false,
     pendingApprovalsCount: Int = 0,
     onSendVoicePrompt: (String) -> Unit = {},
+    onOpenGlobalSearch: () -> Unit = {},
 ) {
     val colors = DuaThemeTokens.colors
     val context = LocalContext.current
-    var spaceMode by remember { mutableStateOf(SpaceMode.ARTIFACT) }
-    var isGridView by remember { mutableStateOf(false) }
-    var isGraphView by remember { mutableStateOf(false) }
-    var searchQuery by remember { mutableStateOf("") }
+    var spaceMode by rememberSaveable { mutableStateOf(SpaceMode.ARTIFACT) }
+    var isGridView by rememberSaveable { mutableStateOf(false) }
+    var isGraphView by rememberSaveable { mutableStateOf(false) }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
     var filterMenuOpen by remember { mutableStateOf(false) }
     var createMenuOpen by remember { mutableStateOf(false) }
     var pendingCreateKind by remember { mutableStateOf<String?>(null) }
@@ -205,7 +210,8 @@ fun SpaceScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(colors.canvasBg),
+            .background(colors.canvasBg)
+            .imePadding(),
     ) {
         Column(
             modifier = Modifier
@@ -230,8 +236,27 @@ fun SpaceScreen(
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
+                    Surface(
+                        onClick = onOpenGlobalSearch,
+                        shape = CircleShape,
+                        color = Color.Transparent,
+                        modifier = Modifier
+                            .size(48.dp)
+                            .testTag("space_global_search_button")
+                            .semantics { contentDescription = "Search workspace and commands" },
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = Icons.Rounded.Search,
+                                contentDescription = null,
+                                tint = colors.textPrimary,
+                                modifier = Modifier.size(21.dp),
+                            )
+                        }
+                    }
+
                     Surface(
                         onClick = onOpenNotifications,
                         shape = CircleShape,
@@ -459,7 +484,7 @@ fun SpaceScreen(
                         modifier = Modifier.height(48.dp),
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
+                            modifier = Modifier.padding(horizontal = 2.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             val listSelected = if (spaceMode == SpaceMode.ARTIFACT) !isGridView else !isGraphView
@@ -468,19 +493,27 @@ fun SpaceScreen(
                                     if (spaceMode == SpaceMode.ARTIFACT) isGridView = false else isGraphView = false
                                 },
                                 shape = CircleShape,
-                                color = if (listSelected) colors.surfaceCard else Color.Transparent,
+                                color = Color.Transparent,
                                 modifier = Modifier
-                                    .size(48.dp, 40.dp)
+                                    .size(48.dp)
                                     .testTag("space_view_list")
                                     .semantics { contentDescription = "List view" },
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
-                                    Icon(
-                                        imageVector = Icons.AutoMirrored.Rounded.FormatListBulleted,
-                                        contentDescription = null,
-                                        tint = colors.textPrimary,
-                                        modifier = Modifier.size(18.dp),
-                                    )
+                                    Surface(
+                                        shape = CircleShape,
+                                        color = if (listSelected) colors.surfaceCard else Color.Transparent,
+                                        modifier = Modifier.size(44.dp, 40.dp),
+                                    ) {
+                                        Box(contentAlignment = Alignment.Center) {
+                                            Icon(
+                                                imageVector = Icons.AutoMirrored.Rounded.FormatListBulleted,
+                                                contentDescription = null,
+                                                tint = colors.textPrimary,
+                                                modifier = Modifier.size(18.dp),
+                                            )
+                                        }
+                                    }
                                 }
                             }
                             Surface(
@@ -488,21 +521,29 @@ fun SpaceScreen(
                                     if (spaceMode == SpaceMode.ARTIFACT) isGridView = true else isGraphView = true
                                 },
                                 shape = CircleShape,
-                                color = if (!listSelected) colors.surfaceCard else Color.Transparent,
+                                color = Color.Transparent,
                                 modifier = Modifier
-                                    .size(48.dp, 40.dp)
+                                    .size(48.dp)
                                     .testTag("space_view_alt")
                                     .semantics {
                                         contentDescription = if (spaceMode == SpaceMode.ARTIFACT) "Grid view" else "Graph view"
                                     },
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
-                                    Icon(
-                                        imageVector = if (spaceMode == SpaceMode.ARTIFACT) Icons.Outlined.GridView else Icons.Outlined.AccountTree,
-                                        contentDescription = null,
-                                        tint = colors.textPrimary,
-                                        modifier = Modifier.size(18.dp),
-                                    )
+                                    Surface(
+                                        shape = CircleShape,
+                                        color = if (!listSelected) colors.surfaceCard else Color.Transparent,
+                                        modifier = Modifier.size(44.dp, 40.dp),
+                                    ) {
+                                        Box(contentAlignment = Alignment.Center) {
+                                            Icon(
+                                                imageVector = if (spaceMode == SpaceMode.ARTIFACT) Icons.Outlined.GridView else Icons.Outlined.AccountTree,
+                                                contentDescription = null,
+                                                tint = colors.textPrimary,
+                                                modifier = Modifier.size(18.dp),
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -629,14 +670,36 @@ fun SpaceScreen(
             testTagName = "space_smart_pill_fab",
         )
 
-        DuaBottomNavigation(
-            selectedTab = BottomNavTab.SPACE,
-            onSelectChat = onSelectChat,
-            onSelectTasks = onSelectTasks,
-            onSelectSpace = { },
-            onOpenAgents = onOpenAgents,
-            modifier = Modifier.align(Alignment.BottomCenter),
-        )
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth(),
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(20.dp)
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(Color.Transparent, colors.canvasBg.copy(alpha = 0.97f)),
+                        ),
+                    ),
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(colors.canvasBg.copy(alpha = 0.97f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                DuaBottomNavigation(
+                    selectedTab = BottomNavTab.SPACE,
+                    onSelectChat = onSelectChat,
+                    onSelectTasks = onSelectTasks,
+                    onSelectSpace = { },
+                    onOpenAgents = onOpenAgents,
+                )
+            }
+        }
     }
 
     pendingCreateKind?.let { kind ->

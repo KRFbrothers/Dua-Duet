@@ -735,7 +735,7 @@ private fun ChannelSelectorSection(
                     label = { Text("#${ch.name}") },
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = colors.accentSoft,
-                        selectedLabelColor = colors.accentPrimary,
+                        selectedLabelColor = colors.accentBrandText,
                     ),
                     modifier = Modifier
                         .heightIn(min = 48.dp)

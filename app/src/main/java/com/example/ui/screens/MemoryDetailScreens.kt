@@ -30,8 +30,9 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.GraphicEq
+import androidx.compose.material.icons.outlined.Inventory2
+import androidx.compose.material.icons.outlined.PersonOutline
 import androidx.compose.material.icons.outlined.RadioButtonUnchecked
-import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -48,11 +49,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.MemoryItem
@@ -101,9 +104,10 @@ fun MyProfileDetailScreen(
         UpdatedTimestampSubbar(memories = profileMemories)
 
         LazyColumn(
-            contentPadding = PaddingValues(16.dp),
+            contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp),
             modifier = Modifier
+                .weight(1f)
                 .fillMaxWidth()
                 .widthIn(max = 640.dp)
                 .align(Alignment.CenterHorizontally),
@@ -125,6 +129,15 @@ fun MyProfileDetailScreen(
                     Text("• Work profiles: 1", style = MaterialTheme.typography.bodyLarge, color = colors.textPrimary)
                     Text("• Active memory entries: ${profileMemories.size}", style = MaterialTheme.typography.bodyLarge, color = colors.textPrimary)
                     HorizontalDivider(color = colors.hairlineBorder, modifier = Modifier.padding(top = 8.dp))
+                }
+            }
+            if (profileMemories.isEmpty() && memoriesState !is DataUiState.Loading) {
+                item(key = "profile_empty") {
+                    MemoryDetailEmptyCard(
+                        icon = Icons.Outlined.PersonOutline,
+                        title = "No profile memories yet",
+                        subtitle = "Tap Dream above to synthesize profile context from your workspace chats and tasks.",
+                    )
                 }
             }
             items(profileMemories, key = { it.id }) { item ->
@@ -199,9 +212,10 @@ fun NextActionsDetailScreen(
         UpdatedTimestampSubbar(memories = actions)
 
         LazyColumn(
-            contentPadding = PaddingValues(16.dp),
+            contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
             modifier = Modifier
+                .weight(1f)
                 .fillMaxWidth()
                 .widthIn(max = 640.dp)
                 .align(Alignment.CenterHorizontally),
@@ -214,6 +228,15 @@ fun NextActionsDetailScreen(
                     color = colors.textPrimary,
                 )
             }
+            if (actions.isEmpty() && memoriesState !is DataUiState.Loading) {
+                item(key = "actions_empty") {
+                    MemoryDetailEmptyCard(
+                        icon = Icons.Outlined.CheckCircle,
+                        title = "All caught up",
+                        subtitle = "No anticipated actions queued right now. Tap Dream to surface upcoming follow-ups.",
+                    )
+                }
+            }
             items(actions, key = { it.id }) { item ->
                 Surface(
                     shape = RoundedCornerShape(18.dp),
@@ -221,7 +244,7 @@ fun NextActionsDetailScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(18.dp))
-                        .clickable { onToggleAction(item) }
+                        .clickable(role = Role.Checkbox) { onToggleAction(item) }
                         .testTag("next_action_${item.id}"),
                 ) {
                     Row(
@@ -294,9 +317,10 @@ fun MyArtifactsDetailScreen(
         )
 
         LazyColumn(
-            contentPadding = PaddingValues(16.dp),
+            contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
             modifier = Modifier
+                .weight(1f)
                 .fillMaxWidth()
                 .widthIn(max = 640.dp)
                 .align(Alignment.CenterHorizontally),
@@ -306,6 +330,7 @@ fun MyArtifactsDetailScreen(
                     shape = CircleShape,
                     color = colors.surfaceMuted,
                     border = BorderStroke(1.dp, colors.hairlineBorder),
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
                     Row(
                         modifier = Modifier.padding(4.dp),
@@ -317,30 +342,35 @@ fun MyArtifactsDetailScreen(
                                 onClick = { onFilterChange(option) },
                                 shape = CircleShape,
                                 color = if (active) colors.surfaceCard else Color.Transparent,
-                                modifier = Modifier.height(48.dp),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp),
                             ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 14.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                Box(
+                                    modifier = Modifier.padding(horizontal = 10.dp),
+                                    contentAlignment = Alignment.Center,
                                 ) {
                                     Text(
                                         text = option,
                                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
                                         color = if (active) colors.textPrimary else colors.textSecondary,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
                                     )
-                                    if (option == "Groups") {
-                                        Icon(
-                                            imageVector = Icons.Rounded.KeyboardArrowDown,
-                                            contentDescription = null,
-                                            tint = if (active) colors.textPrimary else colors.textSecondary,
-                                            modifier = Modifier.size(16.dp),
-                                        )
-                                    }
                                 }
                             }
                         }
                     }
+                }
+            }
+
+            if (visible.isEmpty() && artifactsState !is DataUiState.Loading) {
+                item(key = "artifacts_empty") {
+                    MemoryDetailEmptyCard(
+                        icon = Icons.Outlined.Inventory2,
+                        title = "No artifacts here yet",
+                        subtitle = "Deliverables created by your agents and chats will show up in this filter.",
+                    )
                 }
             }
 
@@ -408,19 +438,19 @@ fun MyArtifactsDetailScreen(
                                 }
                             }
                         }
-                        Column(
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
-                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text(
-                                text = artifact.title,
-                                style = MaterialTheme.typography.titleMedium,
-                                color = colors.textPrimary,
-                            )
                             Text(
                                 text = "${artifact.kind} · ${artifact.sourceTag}",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = colors.textSecondary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
                             )
                         }
                     }
@@ -549,7 +579,10 @@ fun MyMeetingsDetailScreen(
                     }
                 }
             } else {
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                LazyColumn(
+                    contentPadding = PaddingValues(bottom = 28.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
                     items(meetings, key = { it.id }) { m ->
                         Surface(
                             shape = RoundedCornerShape(18.dp),
@@ -650,6 +683,12 @@ private fun MemoryDetailHeader(
                 fontSize = 22.sp,
             ),
             color = colors.textPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .weight(1f)
+                .padding(horizontal = 8.dp),
         )
 
         if (showDream) {
@@ -755,5 +794,45 @@ private fun DreamStatusCard(dreamUiState: DreamUiState) {
             message = dreamUiState.statusMessage,
             tone = DuaTone.SUCCESS,
         )
+    }
+}
+
+@Composable
+private fun MemoryDetailEmptyCard(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    subtitle: String,
+) {
+    val colors = DuaThemeTokens.colors
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = colors.surfaceMuted,
+        border = BorderStroke(1.dp, colors.hairlineBorder),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 22.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = colors.textSecondary,
+                modifier = Modifier.size(28.dp),
+            )
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                color = colors.textPrimary,
+                textAlign = TextAlign.Center,
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.textSecondary,
+                textAlign = TextAlign.Center,
+            )
+        }
     }
 }

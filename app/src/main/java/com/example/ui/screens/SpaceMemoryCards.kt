@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -254,6 +255,7 @@ fun MemorySpaceItemCard(
                     color = colors.surfaceMuted,
                     border = BorderStroke(1.dp, colors.hairlineBorder),
                     modifier = Modifier
+                        .widthIn(min = 48.dp)
                         .height(48.dp)
                         .testTag("memory_copy_button_${item.id}"),
                 ) {

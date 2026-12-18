@@ -97,7 +97,7 @@ fun WorkspaceExportSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = colors.canvasBg,
+        containerColor = colors.surfaceCard,
         contentColor = colors.textPrimary,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         modifier = Modifier.testTag("workspace_export_sheet"),
@@ -130,21 +130,28 @@ fun WorkspaceExportSheet(
                             Icon(
                                 imageVector = Icons.Outlined.Code,
                                 contentDescription = null,
-                                tint = colors.accentPrimary,
+                                tint = colors.accentBrandText,
                                 modifier = Modifier.size(20.dp),
                             )
                         }
                     }
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                        modifier = Modifier.weight(1f),
+                    ) {
                         Text(
                             text = "Export Workspace JSON",
                             style = MaterialTheme.typography.titleLarge,
                             color = colors.textPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                         Text(
                             text = "Memory Space graph & agent conversation logs",
                             style = MaterialTheme.typography.bodySmall,
                             color = colors.textSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -191,8 +198,8 @@ fun WorkspaceExportSheet(
                             },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = colors.accentSoft,
-                                selectedLabelColor = colors.accentPrimary,
-                                selectedLeadingIconColor = colors.accentPrimary,
+                                selectedLabelColor = colors.accentBrandText,
+                                selectedLeadingIconColor = colors.accentBrandText,
                                 containerColor = colors.surfaceMuted,
                                 labelColor = colors.textSecondary,
                             ),
@@ -218,7 +225,7 @@ fun WorkspaceExportSheet(
             // Summary / Loading / Error card
             Surface(
                 shape = RoundedCornerShape(18.dp),
-                color = colors.surfaceCard,
+                color = colors.canvasBg,
                 border = BorderStroke(1.dp, colors.hairlineBorder),
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -399,7 +406,7 @@ fun WorkspaceExportSheet(
                 ) {
                     Icon(Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Copy JSON", maxLines = 1)
+                    Text("Copy JSON", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
 
                 Button(
@@ -428,7 +435,11 @@ fun WorkspaceExportSheet(
                         Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(18.dp))
                     }
                     Spacer(Modifier.width(8.dp))
-                    Text(if (exportUiState.isSaving) "Saving..." else "Save .json File", maxLines = 1)
+                    Text(
+                        text = if (exportUiState.isSaving) "Saving..." else "Save .json File",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
         }

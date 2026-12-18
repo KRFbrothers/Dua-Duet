@@ -83,7 +83,8 @@ fun DuaSmartPillFab(
     onTelemetryUpdate: ((DuaOrbTelemetry) -> Unit)? = null,
     testTagName: String = "dua_smart_pill_fab",
 ) {
-    val isDark = DuaThemeTokens.colors.isDark
+    val colors = DuaThemeTokens.colors
+    val isDark = colors.isDark
     val reduceMotion = rememberReduceMotion()
     val haptic = LocalHapticFeedback.current
     val density = LocalDensity.current
@@ -104,54 +105,42 @@ fun DuaSmartPillFab(
         DuaSmartOrbState.VOICE -> "Listening…"
     }
 
+    val approvalFillColor = if (isDark && colors.accentKey == "clay") {
+        colors.accentBrandText
+    } else {
+        colors.accentPrimary
+    }
+
     val targetContainerColor = if (isCollapsed) {
         Color.Transparent
-    } else if (isDark) {
-        when (state) {
-            DuaSmartOrbState.IDLE, DuaSmartOrbState.THINKING -> Color(0xFF1E1E1C)
-            DuaSmartOrbState.APPROVAL -> Color(0xFFFFA359)
-            DuaSmartOrbState.VOICE -> Color(0xFFFAF9F5)
-        }
     } else {
         when (state) {
-            DuaSmartOrbState.IDLE, DuaSmartOrbState.THINKING -> Color(0xFFFFFFFF).copy(alpha = 0.96f)
-            DuaSmartOrbState.APPROVAL -> Color(0xFFD97757)
-            DuaSmartOrbState.VOICE -> Color(0xFF141413)
+            DuaSmartOrbState.IDLE, DuaSmartOrbState.THINKING ->
+                colors.surfaceCard.copy(alpha = if (isDark) 1f else 0.96f)
+            DuaSmartOrbState.APPROVAL -> approvalFillColor
+            DuaSmartOrbState.VOICE -> colors.actionBlack
         }
     }
 
     val targetBorderColor = if (isCollapsed) {
         Color.Transparent
-    } else if (isDark) {
-        when (state) {
-            DuaSmartOrbState.IDLE, DuaSmartOrbState.THINKING -> Color(0xFF696964)
-            DuaSmartOrbState.APPROVAL -> Color(0xFFFFA359)
-            DuaSmartOrbState.VOICE -> Color(0xFFFAF9F5)
-        }
     } else {
         when (state) {
-            DuaSmartOrbState.IDLE, DuaSmartOrbState.THINKING -> Color(0xFFE3DACC)
-            DuaSmartOrbState.APPROVAL -> Color(0xFFD97757)
-            DuaSmartOrbState.VOICE -> Color(0xFF141413)
+            DuaSmartOrbState.IDLE, DuaSmartOrbState.THINKING ->
+                if (isDark) colors.borderStrong else colors.hairlineBorder
+            DuaSmartOrbState.APPROVAL -> approvalFillColor
+            DuaSmartOrbState.VOICE -> colors.actionBlack
         }
     }
 
-    val targetInkColor = if (isDark) {
-        when (state) {
-            DuaSmartOrbState.IDLE, DuaSmartOrbState.THINKING -> Color(0xFFFAF9F5)
-            DuaSmartOrbState.APPROVAL -> Color(0xFF141413)
-            DuaSmartOrbState.VOICE -> Color(0xFF141413)
-        }
-    } else {
-        when (state) {
-            DuaSmartOrbState.IDLE, DuaSmartOrbState.THINKING -> Color(0xFF141413)
-            DuaSmartOrbState.APPROVAL -> Color(0xFF141413)
-            DuaSmartOrbState.VOICE -> Color(0xFFFAF9F5)
-        }
+    val targetInkColor = when (state) {
+        DuaSmartOrbState.IDLE, DuaSmartOrbState.THINKING -> colors.textPrimary
+        DuaSmartOrbState.APPROVAL -> colors.onAccentPrimary
+        DuaSmartOrbState.VOICE -> colors.onAction
     }
 
-    val thinkingBaseInk = if (isDark) Color(0xFFADADB1) else Color(0xFF57534E)
-    val thinkingHighlightInk = if (isDark) Color(0xFFFFA359) else Color(0xFFA8472A)
+    val thinkingBaseInk = colors.textSecondary
+    val thinkingHighlightInk = colors.accentBrandText
 
     val containerColor by animateColorAsState(
         targetValue = targetContainerColor,

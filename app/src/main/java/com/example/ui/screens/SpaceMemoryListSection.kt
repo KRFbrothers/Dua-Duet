@@ -49,6 +49,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -392,7 +393,7 @@ fun SpaceMemoryListSection(
                     .fillMaxWidth()
                     .minimumInteractiveComponentSize()
                     .clip(RoundedCornerShape(12.dp))
-                    .clickable { hubsExpanded = !hubsExpanded }
+                    .clickable(role = Role.Button) { hubsExpanded = !hubsExpanded }
                     .padding(horizontal = 4.dp, vertical = 6.dp)
                     .testTag("memory_hubs_toggle"),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -480,12 +481,23 @@ fun SpaceMemoryListSection(
                     color = colors.surfaceMuted,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text(
-                        text = "No memory items match this filter. Tap + Snippet, + Context, or + Knowledge to add items for your AI workspace.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = colors.textSecondary,
-                        modifier = Modifier.padding(16.dp),
-                    )
+                    Column(
+                        modifier = Modifier.padding(20.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Description,
+                            contentDescription = null,
+                            tint = colors.textSecondary,
+                            modifier = Modifier.size(28.dp),
+                        )
+                        Text(
+                            text = "No memory items match this filter. Tap + Snippet, + Context, or + Knowledge to add items for your AI workspace.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = colors.textSecondary,
+                        )
+                    }
                 }
             }
         } else {
@@ -497,7 +509,7 @@ fun SpaceMemoryListSection(
                             .fillMaxWidth()
                             .minimumInteractiveComponentSize()
                             .clip(RoundedCornerShape(12.dp))
-                            .clickable {
+                            .clickable(role = Role.Button) {
                                 collapsedCategories = if (isCollapsed) {
                                     collapsedCategories - category
                                 } else {

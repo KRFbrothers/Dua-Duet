@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
@@ -50,6 +49,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -59,17 +59,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.UserProfile
 import com.example.data.WorkspaceExportScope
+import com.example.ui.components.DuaSearchField
 import com.example.ui.theme.DuaAccentPreset
 import com.example.ui.theme.DuaThemeTokens
 import com.example.ui.theme.OnAccentWhite
@@ -177,9 +177,10 @@ fun SettingsScreen(
         }
 
         LazyColumn(
-            contentPadding = PaddingValues(16.dp),
+            contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
             modifier = Modifier
+                .weight(1f)
                 .fillMaxWidth()
                 .widthIn(max = 640.dp)
                 .align(Alignment.CenterHorizontally),
@@ -200,11 +201,12 @@ fun SettingsScreen(
                         ) {
                             Surface(
                                 shape = CircleShape,
-                                color = colors.userBubbleBg,
+                                color = colors.accentSoft,
+                                border = BorderStroke(1.dp, colors.hairlineBorder),
                                 modifier = Modifier.size(48.dp),
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
-                                    Text(initials, style = MaterialTheme.typography.titleMedium, color = colors.textPrimary)
+                                    Text(initials, style = MaterialTheme.typography.titleMedium, color = colors.accentBrandText)
                                 }
                             }
                             Column(modifier = Modifier.weight(1f)) {
@@ -303,39 +305,14 @@ fun SettingsScreen(
 
             // Search Settings Input
             item(key = "search_settings") {
-                Surface(
-                    shape = RoundedCornerShape(18.dp),
-                    color = colors.surfaceCard,
-                    border = BorderStroke(1.dp, colors.hairlineBorder),
-                    shadowElevation = 2.dp,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(50.dp),
-                ) {
-                    Box(
-                        modifier = Modifier.padding(horizontal = 16.dp),
-                        contentAlignment = Alignment.CenterStart,
-                    ) {
-                        if (searchQuery.isEmpty()) {
-                            Text(
-                                text = "Search settings",
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = colors.textSecondary,
-                            )
-                        }
-                        BasicTextField(
-                            value = searchQuery,
-                            onValueChange = { searchQuery = it },
-                            textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.textPrimary),
-                            cursorBrush = SolidColor(colors.accentPrimary),
-                            singleLine = true,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .focusRequester(searchFocusRequester)
-                                .testTag("settings_search_input"),
-                        )
-                    }
-                }
+                DuaSearchField(
+                    query = searchQuery,
+                    onQueryChange = { searchQuery = it },
+                    placeholder = "Search settings",
+                    testTag = "settings_search_input",
+                    inputModifier = Modifier.focusRequester(searchFocusRequester),
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
 
             // AI & Agent Setup
@@ -470,7 +447,8 @@ fun SettingsScreen(
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .clickable(onClick = onOpenAppearanceCustomizer)
+                                        .minimumInteractiveComponentSize()
+                                        .clickable(role = Role.Button, onClick = onOpenAppearanceCustomizer)
                                         .testTag("settings_appearance_row")
                                         .padding(horizontal = 16.dp, vertical = 14.dp),
                                     verticalAlignment = Alignment.CenterVertically,
@@ -503,7 +481,8 @@ fun SettingsScreen(
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .clickable(onClick = onSignOut)
+                                        .minimumInteractiveComponentSize()
+                                        .clickable(role = Role.Button, onClick = onSignOut)
                                         .padding(horizontal = 16.dp, vertical = 14.dp)
                                         .testTag("settings_sign_out_button"),
                                     verticalAlignment = Alignment.CenterVertically,
@@ -592,7 +571,8 @@ fun SettingsScreen(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable { onToggleNotificationType(k) }
+                                .minimumInteractiveComponentSize()
+                                .clickable(role = Role.Checkbox) { onToggleNotificationType(k) }
                                 .padding(vertical = 6.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
@@ -669,7 +649,7 @@ fun SettingsScreen(
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = colors.statusError,
-                        contentColor = OnAccentWhite,
+                        contentColor = if (colors.isDark) colors.canvasBg else OnAccentWhite,
                     ),
                 ) {
                     Text("Delete")
@@ -705,7 +685,8 @@ private fun SettingsRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .minimumInteractiveComponentSize()
+            .clickable(role = Role.Button, onClick = onClick)
             .let { if (testTag != null) it.testTag(testTag) else it }
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,

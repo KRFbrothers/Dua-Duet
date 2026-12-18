@@ -133,6 +133,8 @@ fun AgentTeamsDashboardHeader(
                             text = "New team",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
                             color = colors.onAccentPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -270,6 +272,8 @@ fun MultiAgentTeamCard(
                             text = if (linkedChannel != null) "Open room" else "Create",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
                             color = if (linkedChannel != null) colors.onAccentPrimary else colors.textPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }

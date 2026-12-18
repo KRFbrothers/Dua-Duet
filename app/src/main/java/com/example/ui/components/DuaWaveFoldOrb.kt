@@ -186,9 +186,48 @@ fun DuaWaveFoldOrb(
     onTelemetryUpdate: ((DuaOrbTelemetry) -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
-    val isDark = DuaThemeTokens.colors.isDark
+    val colors = DuaThemeTokens.colors
+    val isDark = colors.isDark
     val reduceMotion = rememberReduceMotion()
-    val palette = if (isDark) DarkOrbPalette else LightOrbPalette
+    val palette = remember(colors) {
+        if (colors.accentKey == "clay") {
+            if (isDark) DarkOrbPalette else LightOrbPalette
+        } else {
+            val primary = colors.accentPrimary
+            val brandText = colors.accentBrandText
+            val canvas = colors.canvasBg
+            if (isDark) {
+                OrbPalette(
+                    deepCore = lerp(primary, Color.Black, 0.35f),
+                    primaryGlass = primary,
+                    luminousHighlight = lerp(primary, Color.White, 0.28f),
+                    caustic = colors.textPrimary,
+                    dotFront = Color(0xFFFFFCF7),
+                    dotBack = lerp(primary, Color.White, 0.55f),
+                    approvalAccent = brandText,
+                    ringColor = brandText,
+                    pillSepRing = canvas,
+                    badgeBorder = canvas,
+                    ambientBaseAlpha = 0.30f,
+                )
+            } else {
+                OrbPalette(
+                    deepCore = lerp(brandText, Color.Black, 0.16f),
+                    primaryGlass = primary,
+                    luminousHighlight = lerp(primary, Color.White, 0.35f),
+                    caustic = canvas,
+                    dotFront = Color(0xFFFFFCF7),
+                    dotBack = lerp(primary, Color.White, 0.60f),
+                    approvalAccent = brandText,
+                    ringColor = brandText,
+                    pillSepRing = canvas,
+                    badgeBorder = canvas,
+                    ambientBaseAlpha = 0.18f,
+                )
+            }
+        }
+    }
+    val paletteState = rememberUpdatedState(palette)
 
     val lattice = remember { OrbLatticeBuffers() }
     val phaseState = remember { mutableFloatStateOf(0.55f) }
@@ -326,6 +365,7 @@ fun DuaWaveFoldOrb(
             .size(orbSize)
             .then(semanticsModifier)
             .drawWithCache {
+                val activePalette = paletteState.value
                 val side = min(size.width, size.height)
                 val cx = size.width * 0.5f
                 val cy = size.height * 0.5f
@@ -333,9 +373,9 @@ fun DuaWaveFoldOrb(
 
                 val baseBrush = Brush.linearGradient(
                     colorStops = arrayOf(
-                        0.0f to palette.deepCore,
-                        0.54f to palette.primaryGlass,
-                        1.0f to palette.luminousHighlight,
+                        0.0f to activePalette.deepCore,
+                        0.54f to activePalette.primaryGlass,
+                        1.0f to activePalette.luminousHighlight,
                     ),
                     start = Offset(cx - orbR * 0.86f, cy + orbR * 0.80f),
                     end = Offset(cx + orbR * 0.86f, cy - orbR * 0.84f),
@@ -345,8 +385,8 @@ fun DuaWaveFoldOrb(
                     colorStops = arrayOf(
                         0.0f to Color.Transparent,
                         0.82f to Color.Transparent,
-                        0.937f to palette.caustic.copy(alpha = 0.16f),
-                        1.0f to palette.caustic.copy(alpha = 0.42f),
+                        0.937f to activePalette.caustic.copy(alpha = 0.16f),
+                        1.0f to activePalette.caustic.copy(alpha = 0.42f),
                     ),
                     center = Offset(cx, cy),
                     radius = orbR,
@@ -355,8 +395,8 @@ fun DuaWaveFoldOrb(
                 val causticCenter = Offset(cx, cy + orbR * 0.96f)
                 val causticBrush = Brush.radialGradient(
                     colorStops = arrayOf(
-                        0.0f to palette.caustic.copy(alpha = 0.34f),
-                        0.55f to palette.caustic.copy(alpha = 0.08f),
+                        0.0f to activePalette.caustic.copy(alpha = 0.34f),
+                        0.55f to activePalette.caustic.copy(alpha = 0.08f),
                         1.0f to Color.Transparent,
                     ),
                     center = causticCenter,
@@ -366,8 +406,8 @@ fun DuaWaveFoldOrb(
                 val softboxRadius = orbR * 0.24f
                 val softboxBrush = Brush.radialGradient(
                     colorStops = arrayOf(
-                        0.0f to palette.caustic.copy(alpha = 0.60f),
-                        0.55f to palette.caustic.copy(alpha = 0.12f),
+                        0.0f to activePalette.caustic.copy(alpha = 0.60f),
+                        0.55f to activePalette.caustic.copy(alpha = 0.12f),
                         1.0f to Color.Transparent,
                     ),
                     center = Offset.Zero,
@@ -376,9 +416,9 @@ fun DuaWaveFoldOrb(
 
                 val rimBrush = Brush.linearGradient(
                     colorStops = arrayOf(
-                        0.0f to palette.caustic.copy(alpha = 0.90f),
-                        0.45f to palette.luminousHighlight.copy(alpha = 0.44f),
-                        1.0f to palette.caustic.copy(alpha = 0.84f),
+                        0.0f to activePalette.caustic.copy(alpha = 0.90f),
+                        0.45f to activePalette.luminousHighlight.copy(alpha = 0.44f),
+                        1.0f to activePalette.caustic.copy(alpha = 0.84f),
                     ),
                     start = Offset(cx - orbR, cy - orbR),
                     end = Offset(cx + orbR, cy + orbR),
@@ -386,9 +426,9 @@ fun DuaWaveFoldOrb(
 
                 val haloBrush = Brush.radialGradient(
                     colorStops = arrayOf(
-                        0.0f to palette.primaryGlass.copy(alpha = palette.ambientBaseAlpha),
-                        0.58f to palette.primaryGlass.copy(alpha = palette.ambientBaseAlpha),
-                        0.84f to palette.luminousHighlight.copy(alpha = palette.ambientBaseAlpha * 0.25f),
+                        0.0f to activePalette.primaryGlass.copy(alpha = activePalette.ambientBaseAlpha),
+                        0.58f to activePalette.primaryGlass.copy(alpha = activePalette.ambientBaseAlpha),
+                        0.84f to activePalette.luminousHighlight.copy(alpha = activePalette.ambientBaseAlpha * 0.25f),
                         1.0f to Color.Transparent,
                     ),
                     center = Offset(cx, cy),
@@ -457,7 +497,7 @@ fun DuaWaveFoldOrb(
                             1.05f + rPulse * 0.05f
                         }
                         drawCircle(
-                            color = palette.luminousHighlight.copy(alpha = (0.78f * (1f - rPulse * 0.42f) * vW).coerceIn(0f, 1f)),
+                            color = activePalette.luminousHighlight.copy(alpha = (0.78f * (1f - rPulse * 0.42f) * vW).coerceIn(0f, 1f)),
                             radius = orbR * vExp,
                             center = Offset(cx, cy),
                             style = Stroke(width = voiceStrokeWidth),
@@ -540,7 +580,7 @@ fun DuaWaveFoldOrb(
                             val smooth = depth * depth * (3f - 2f * depth)
                             val dotR = baseDotPx * (0.48f + 0.52f * smooth)
                             val dotAlpha = (0.10f + 0.78f * smooth.pow(1.15f)).coerceIn(0f, 1f)
-                            val dotColor = lerp(palette.dotBack, palette.dotFront, smooth)
+                            val dotColor = lerp(activePalette.dotBack, activePalette.dotFront, smooth)
 
                             drawCircle(
                                 color = dotColor.copy(alpha = dotAlpha),
@@ -563,7 +603,7 @@ fun DuaWaveFoldOrb(
                         }
 
                         drawCircle(
-                            color = palette.caustic.copy(alpha = 0.70f),
+                            color = activePalette.caustic.copy(alpha = 0.70f),
                             radius = specularR,
                             center = Offset(cx - orbR * 0.38f, cy - orbR * 0.54f),
                         )
@@ -579,20 +619,20 @@ fun DuaWaveFoldOrb(
 
                     if (onApprovalPill && aW > 0.15f) {
                         drawCircle(
-                            color = palette.pillSepRing.copy(alpha = (0.92f * aW).coerceIn(0f, 1f)),
+                            color = activePalette.pillSepRing.copy(alpha = (0.92f * aW).coerceIn(0f, 1f)),
                             radius = orbR + sepRingOffset,
                             center = Offset(cx, cy),
                             style = Stroke(width = sepStrokeWidth),
                         )
                     }
 
-                    // 7. Distinct Zero-Teal State Rings Outside Clip
+                    // 7. Distinct State Rings Outside Clip
                     if (tW > 0.02f) {
                         val tR = orbR * if (showAmbientHalo) 1.14f else 1.07f
                         val tStartDeg = if (reduceMotion) -51.5f else ((phase * 2.0f) * 180f / PI.toFloat())
                         val sweepDeg = (1.55f * 180f / PI.toFloat())
                         drawArc(
-                            color = palette.ringColor.copy(alpha = (0.88f * tW).coerceIn(0f, 1f)),
+                            color = activePalette.ringColor.copy(alpha = (0.88f * tW).coerceIn(0f, 1f)),
                             startAngle = tStartDeg,
                             sweepAngle = sweepDeg,
                             useCenter = false,
@@ -610,7 +650,7 @@ fun DuaWaveFoldOrb(
                         } else {
                             0.58f + 0.32f * (0.5f + 0.5f * sin(phase * 2f))
                         }
-                        val aRingColor = palette.ringColor.copy(alpha = (aPulse * aW).coerceIn(0f, 1f))
+                        val aRingColor = activePalette.ringColor.copy(alpha = (aPulse * aW).coerceIn(0f, 1f))
                         val segOffsetDeg = (0.16f * 180f / PI.toFloat())
                         val segSweepDeg = 90f - segOffsetDeg * 2f
                         val topLeft = Offset(cx - aR, cy - aR)
@@ -632,7 +672,7 @@ fun DuaWaveFoldOrb(
                     if (holdP > 0.03f) {
                         val holdR = orbR * if (showAmbientHalo) 1.15f else 1.06f
                         drawArc(
-                            color = palette.caustic.copy(alpha = 0.94f),
+                            color = activePalette.caustic.copy(alpha = 0.94f),
                             startAngle = -90f,
                             sweepAngle = 360f * holdP,
                             useCenter = false,
@@ -647,12 +687,12 @@ fun DuaWaveFoldOrb(
                         val bx = cx + orbR * 0.68f
                         val by = cy - orbR * 0.68f
                         drawCircle(
-                            color = palette.badgeBorder.copy(alpha = aW),
+                            color = activePalette.badgeBorder.copy(alpha = aW),
                             radius = badgeR + badgeBorderExtra,
                             center = Offset(bx, by),
                         )
                         drawCircle(
-                            color = palette.approvalAccent.copy(alpha = aW),
+                            color = activePalette.approvalAccent.copy(alpha = aW),
                             radius = badgeR,
                             center = Offset(bx, by),
                         )

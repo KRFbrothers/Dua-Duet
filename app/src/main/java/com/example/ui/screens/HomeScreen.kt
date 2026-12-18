@@ -6,6 +6,20 @@ import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -38,9 +52,11 @@ import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.PushPin
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -58,12 +74,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -83,6 +101,7 @@ import com.example.ui.components.DuaComposerBar
 import com.example.ui.components.DuaFloatingTopBar
 import com.example.ui.components.DuaSmartOrbState
 import com.example.ui.components.DuaSmartPillFab
+import com.example.ui.components.rememberReduceMotion
 import com.example.ui.theme.DuaThemeTokens
 import com.example.viewmodel.ChatStreamUiState
 import com.example.viewmodel.TaskExecutionUiState
@@ -134,6 +153,7 @@ fun HomeScreen(
     onSendPrompt: (String) -> Unit,
     onStopGeneration: () -> Unit = {},
     pendingApprovalsCount: Int = 0,
+    onOpenGlobalSearch: () -> Unit = {},
 ) {
     val colors = DuaThemeTokens.colors
     val context = LocalContext.current
@@ -143,6 +163,8 @@ fun HomeScreen(
     var isVoiceCaptureActive by remember { mutableStateOf(false) }
     var viewingTaskId by remember { mutableStateOf<String?>(null) }
     var editingTaskId by remember { mutableStateOf<String?>(null) }
+    var expandedTaskId by rememberSaveable { mutableStateOf<String?>(null) }
+    val reduceMotion = rememberReduceMotion()
 
     val pinnedCount = remember(allMemories) { allMemories.count { it.pinnedContext } }
     val attachedCount = chatUiState.attachedMemoryIds.size
@@ -263,7 +285,7 @@ fun HomeScreen(
                 .padding(horizontal = 20.dp)
                 .padding(
                     top = statusTopPadding + 74.dp,
-                    bottom = navBottomPadding + 228.dp,
+                    bottom = navBottomPadding + 244.dp,
                 ),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = if (pulseTasks.isEmpty()) Arrangement.Center else Arrangement.Top,
@@ -273,7 +295,7 @@ fun HomeScreen(
                     .fillMaxWidth()
                     .widthIn(max = 520.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 val homeOrbState = when {
                     isVoiceCaptureActive -> DuaSmartOrbState.VOICE
@@ -350,10 +372,16 @@ fun HomeScreen(
 
                         pulseTasks.forEachIndexed { idx, task ->
                             val isRunning = task.id in taskExecutionState.runningTaskIds
+                            val isExpanded = expandedTaskId == task.id
                             HomePulseTaskCard(
                                 task = task,
+                                isExpanded = isExpanded,
                                 isRunning = isRunning,
+                                reduceMotion = reduceMotion,
                                 activeStepLabel = taskExecutionState.activeStepLabelByTaskId[task.id].orEmpty(),
+                                onToggleExpand = {
+                                    expandedTaskId = if (isExpanded) null else task.id
+                                },
                                 onOpenTask = { viewingTaskId = task.id },
                                 onApprove = { onCycleTaskStatus(task, TaskStatus.COMPLETED.key) },
                                 onRunOrStop = {
@@ -371,7 +399,7 @@ fun HomeScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     smartPrompts.forEachIndexed { idx, prompt ->
@@ -382,6 +410,7 @@ fun HomeScreen(
                             modifier = Modifier
                                 .minimumInteractiveComponentSize()
                                 .height(48.dp)
+                                .widthIn(max = 260.dp)
                                 .clip(CircleShape)
                                 .clickable(role = Role.Button) {
                                     onSendPrompt(prompt)
@@ -405,6 +434,7 @@ fun HomeScreen(
                                     style = MaterialTheme.typography.labelMedium,
                                     color = colors.textPrimary,
                                     maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
                                 )
                             }
                         }
@@ -436,6 +466,7 @@ fun HomeScreen(
             showCenterBrand = activeChannelName != "Everything",
             onMenuClick = onOpenDrawer,
             onBrandClick = onOpenChat,
+            onSearchClick = onOpenGlobalSearch,
             onGridClick = onOpenSpace,
             onProfileClick = onOpenSettings,
             modifier = Modifier.align(Alignment.TopCenter),
@@ -445,24 +476,34 @@ fun HomeScreen(
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            Color.Transparent,
-                            colors.canvasBg.copy(alpha = 0.94f),
-                            colors.canvasBg,
-                        )
-                    )
-                ),
+                .fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
-                contentAlignment = Alignment.Center,
+                    .height(22.dp)
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(
+                                Color.Transparent,
+                                colors.canvasBg.copy(alpha = 0.97f),
+                            )
+                        )
+                    ),
+            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(colors.canvasBg.copy(alpha = 0.97f)),
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
                 DuaComposerBar(
                     text = draftText,
                     onTextChange = {
@@ -542,13 +583,14 @@ fun HomeScreen(
                 )
             }
 
-            DuaBottomNavigation(
-                selectedTab = BottomNavTab.CHAT,
-                onSelectChat = onOpenChat,
-                onSelectTasks = onOpenTasks,
-                onSelectSpace = onOpenSpace,
-                onOpenAgents = onOpenAgents,
-            )
+                DuaBottomNavigation(
+                    selectedTab = BottomNavTab.CHAT,
+                    onSelectChat = onOpenChat,
+                    onSelectTasks = onOpenTasks,
+                    onSelectSpace = onOpenSpace,
+                    onOpenAgents = onOpenAgents,
+                )
+            }
         }
     }
 
@@ -630,8 +672,11 @@ fun HomeScreen(
 @Composable
 private fun HomePulseTaskCard(
     task: WorkspaceTask,
+    isExpanded: Boolean,
     isRunning: Boolean,
+    reduceMotion: Boolean,
     activeStepLabel: String,
+    onToggleExpand: () -> Unit,
     onOpenTask: () -> Unit,
     onApprove: () -> Unit,
     onRunOrStop: () -> Unit,
@@ -639,6 +684,7 @@ private fun HomePulseTaskCard(
 ) {
     val colors = DuaThemeTokens.colors
     val status = TaskStatus.fromKey(task.status)
+    val priority = TaskPriority.fromKey(task.priority)
     val isReviewReady = status == TaskStatus.READY_FOR_REVIEW && !isRunning
     val statusTint = when {
         isRunning -> colors.accentBrandText
@@ -647,162 +693,385 @@ private fun HomePulseTaskCard(
         status == TaskStatus.NEEDS_INPUT -> colors.statusAmber
         else -> colors.textSecondary
     }
+    val priorityBg = when (priority) {
+        TaskPriority.URGENT -> colors.statusErrorBg
+        TaskPriority.HIGH -> colors.statusAmberBg
+        TaskPriority.CAN_WAIT -> colors.surfaceMuted
+    }
+    val priorityTint = when (priority) {
+        TaskPriority.URGENT -> colors.statusError
+        TaskPriority.HIGH -> colors.statusAmber
+        TaskPriority.CAN_WAIT -> colors.textSecondary
+    }
+
+    val targetBorderColor = when {
+        isExpanded -> colors.accentPrimary.copy(alpha = 0.52f)
+        isReviewReady -> colors.statusSuccess.copy(alpha = 0.28f)
+        else -> colors.hairlineBorder
+    }
+    val borderColor by animateColorAsState(
+        targetValue = targetBorderColor,
+        animationSpec = if (reduceMotion) snap() else tween(durationMillis = 200, easing = FastOutSlowInEasing),
+        label = "home_task_border",
+    )
+    val elevation by animateDpAsState(
+        targetValue = if (isExpanded) 4.dp else 0.dp,
+        animationSpec = if (reduceMotion) snap() else spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow),
+        label = "home_task_elevation",
+    )
+    val chevronRotation by animateFloatAsState(
+        targetValue = if (isExpanded) 180f else 0f,
+        animationSpec = if (reduceMotion) snap() else spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        label = "home_task_chevron",
+    )
+    val expandedStateLabel = if (isExpanded) "Expanded" else "Collapsed"
 
     Surface(
-        onClick = onOpenTask,
+        onClick = onToggleExpand,
         shape = RoundedCornerShape(18.dp),
         color = colors.surfaceCard,
-        border = BorderStroke(
-            1.dp,
-            if (isReviewReady) colors.statusSuccess.copy(alpha = 0.28f) else colors.hairlineBorder,
-        ),
-        modifier = modifier.fillMaxWidth(),
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            TaskStatusGlyph(status = status, size = 20.dp)
-
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(3.dp),
-            ) {
-                Text(
-                    text = task.title,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = colors.textPrimary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    Text(
-                        text = if (isRunning) {
-                            activeStepLabel.ifBlank { "Agent working…" }
-                        } else {
-                            status.label
-                        },
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                        color = statusTint,
+        shadowElevation = elevation,
+        border = BorderStroke(1.dp, borderColor),
+        modifier = modifier
+            .fillMaxWidth()
+            .semantics { stateDescription = expandedStateLabel }
+            .animateContentSize(
+                animationSpec = if (reduceMotion) {
+                    snap()
+                } else {
+                    spring(
+                        dampingRatio = Spring.DampingRatioLowBouncy,
+                        stiffness = Spring.StiffnessMediumLow,
                     )
-                    if (task.channelTag.isNotBlank()) {
-                        Surface(
-                            shape = CircleShape,
-                            color = colors.surfaceMuted,
-                        ) {
-                            Text(
-                                text = "#${task.channelTag}",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = colors.textSecondary,
-                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
-                            )
-                        }
-                    }
-                    if (task.assignedAgentName.isNotBlank()) {
-                        Text(
-                            text = task.assignedAgentName,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = colors.accentBrandText,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
-                if (task.attachmentTitle.isNotBlank()) {
+                },
+            ),
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                TaskStatusGlyph(status = status, size = 20.dp)
+
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(3.dp),
+                ) {
                     Row(
+                        modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Description,
-                            contentDescription = null,
-                            tint = colors.accentBrandText,
-                            modifier = Modifier.size(13.dp),
-                        )
                         Text(
-                            text = task.attachmentTitle,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = colors.textSecondary,
-                            maxLines = 1,
+                            text = task.title,
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                            color = colors.textPrimary,
+                            maxLines = if (isExpanded) 4 else 2,
                             overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
                         )
+                        Icon(
+                            imageVector = Icons.Rounded.ExpandMore,
+                            contentDescription = if (isExpanded) "Collapse task preview" else "Expand task preview",
+                            tint = colors.textSecondary,
+                            modifier = Modifier
+                                .size(18.dp)
+                                .graphicsLayer { rotationZ = chevronRotation }
+                                .testTag("home_pulse_expand_${task.id}"),
+                        )
+                    }
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        Text(
+                            text = if (isRunning) {
+                                activeStepLabel.ifBlank { "Agent working…" }
+                            } else {
+                                status.label
+                            },
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                            color = statusTint,
+                        )
+                        if (task.channelTag.isNotBlank()) {
+                            Surface(
+                                shape = CircleShape,
+                                color = colors.surfaceMuted,
+                            ) {
+                                Text(
+                                    text = "#${task.channelTag}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = colors.textSecondary,
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
+                                )
+                            }
+                        }
+                        if (task.assignedAgentName.isNotBlank()) {
+                            Text(
+                                text = task.assignedAgentName,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = colors.accentBrandText,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                    if (!isExpanded && task.attachmentTitle.isNotBlank()) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Description,
+                                contentDescription = null,
+                                tint = colors.accentBrandText,
+                                modifier = Modifier.size(13.dp),
+                            )
+                            Text(
+                                text = task.attachmentTitle,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = colors.textSecondary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                }
+
+                if (isReviewReady) {
+                    Surface(
+                        onClick = onApprove,
+                        shape = CircleShape,
+                        color = colors.statusSuccessBg,
+                        border = BorderStroke(1.dp, colors.statusSuccess.copy(alpha = 0.35f)),
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .height(48.dp)
+                            .testTag("home_pulse_approve_${task.id}")
+                            .semantics { contentDescription = "Approve ${task.title}" },
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.CheckCircle,
+                                contentDescription = null,
+                                tint = colors.statusSuccess,
+                                modifier = Modifier.size(16.dp),
+                            )
+                            Text(
+                                text = "Approve",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                color = colors.statusSuccess,
+                            )
+                        }
+                    }
+                } else {
+                    Surface(
+                        onClick = onRunOrStop,
+                        shape = CircleShape,
+                        color = if (isRunning) colors.statusErrorBg else colors.accentSoft,
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .size(48.dp)
+                            .testTag("home_pulse_run_${task.id}")
+                            .semantics {
+                                contentDescription = if (isRunning) {
+                                    "Stop agent run for ${task.title}"
+                                } else {
+                                    "Run agent on ${task.title}"
+                                }
+                            },
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            if (isRunning) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(18.dp),
+                                    strokeWidth = 2.dp,
+                                    color = colors.statusError,
+                                )
+                                Icon(
+                                    imageVector = Icons.Rounded.Stop,
+                                    contentDescription = null,
+                                    tint = colors.statusError,
+                                    modifier = Modifier.size(10.dp),
+                                )
+                            } else {
+                                Icon(
+                                    imageVector = Icons.Rounded.PlayArrow,
+                                    contentDescription = null,
+                                    tint = colors.accentBrandText,
+                                    modifier = Modifier.size(20.dp),
+                                )
+                            }
+                        }
                     }
                 }
             }
 
-            if (isReviewReady) {
-                Surface(
-                    onClick = onApprove,
-                    shape = CircleShape,
-                    color = colors.statusSuccessBg,
-                    border = BorderStroke(1.dp, colors.statusSuccess.copy(alpha = 0.35f)),
+            AnimatedVisibility(
+                visible = isExpanded,
+                enter = if (reduceMotion) {
+                    fadeIn(tween(80))
+                } else {
+                    expandVertically(
+                        animationSpec = spring(
+                            dampingRatio = Spring.DampingRatioLowBouncy,
+                            stiffness = Spring.StiffnessMediumLow,
+                        ),
+                    ) + fadeIn(animationSpec = tween(durationMillis = 180, delayMillis = 40))
+                },
+                exit = if (reduceMotion) {
+                    fadeOut(tween(80))
+                } else {
+                    shrinkVertically(
+                        animationSpec = spring(
+                            dampingRatio = Spring.DampingRatioNoBouncy,
+                            stiffness = Spring.StiffnessMedium,
+                        ),
+                    ) + fadeOut(animationSpec = tween(durationMillis = 120))
+                },
+            ) {
+                Column(
                     modifier = Modifier
-                        .minimumInteractiveComponentSize()
-                        .height(48.dp)
-                        .testTag("home_pulse_approve_${task.id}")
-                        .semantics { contentDescription = "Approve ${task.title}" },
+                        .fillMaxWidth()
+                        .padding(start = 12.dp, end = 12.dp, bottom = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    HorizontalDivider(color = colors.hairlineBorder)
+
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        Icon(
-                            imageVector = Icons.Outlined.CheckCircle,
-                            contentDescription = null,
-                            tint = colors.statusSuccess,
-                            modifier = Modifier.size(16.dp),
-                        )
+                        Surface(
+                            shape = CircleShape,
+                            color = priorityBg,
+                        ) {
+                            Text(
+                                text = priority.label,
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                color = priorityTint,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                            )
+                        }
+                        if (task.assignedAgentName.isNotBlank()) {
+                            Surface(
+                                shape = CircleShape,
+                                color = colors.accentSoft,
+                            ) {
+                                Text(
+                                    text = if (task.assignedTeamAgent) "Team · ${task.assignedAgentName}" else "Agent · ${task.assignedAgentName}",
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
+                                    color = colors.accentBrandText,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                                )
+                            }
+                        }
+                    }
+
+                    if (task.summary.isNotBlank()) {
                         Text(
-                            text = "Approve",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                            color = colors.statusSuccess,
+                            text = task.summary,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colors.textSecondary,
+                            maxLines = 4,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
-                }
-            } else {
-                Surface(
-                    onClick = onRunOrStop,
-                    shape = CircleShape,
-                    color = if (isRunning) colors.statusErrorBg else colors.accentSoft,
-                    modifier = Modifier
-                        .minimumInteractiveComponentSize()
-                        .size(48.dp)
-                        .testTag("home_pulse_run_${task.id}")
-                        .semantics {
-                            contentDescription = if (isRunning) {
-                                "Stop agent run for ${task.title}"
-                            } else {
-                                "Run agent on ${task.title}"
+
+                    if (task.attachmentTitle.isNotBlank() || task.attachmentBody.isNotBlank()) {
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = colors.surfaceMuted,
+                            border = BorderStroke(1.dp, colors.hairlineBorder),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                                verticalArrangement = Arrangement.spacedBy(3.dp),
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.Description,
+                                        contentDescription = null,
+                                        tint = colors.accentBrandText,
+                                        modifier = Modifier.size(14.dp),
+                                    )
+                                    Text(
+                                        text = task.attachmentTitle.ifBlank { "Attached deliverable" },
+                                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                                        color = colors.textPrimary,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
+                                if (task.attachmentMeta.isNotBlank()) {
+                                    Text(
+                                        text = task.attachmentMeta,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = colors.textSecondary,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
+                                if (task.attachmentBody.isNotBlank()) {
+                                    Text(
+                                        text = task.attachmentBody,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = colors.textSecondary,
+                                        maxLines = 3,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
                             }
-                        },
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        if (isRunning) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(18.dp),
-                                strokeWidth = 2.dp,
-                                color = colors.statusError,
-                            )
-                            Icon(
-                                imageVector = Icons.Rounded.Stop,
-                                contentDescription = null,
-                                tint = colors.statusError,
-                                modifier = Modifier.size(10.dp),
-                            )
-                        } else {
-                            Icon(
-                                imageVector = Icons.Rounded.PlayArrow,
-                                contentDescription = null,
-                                tint = colors.accentBrandText,
-                                modifier = Modifier.size(20.dp),
-                            )
+                        }
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Surface(
+                            onClick = onOpenTask,
+                            shape = CircleShape,
+                            color = colors.surfaceMuted,
+                            border = BorderStroke(1.dp, colors.hairlineBorder),
+                            modifier = Modifier
+                                .minimumInteractiveComponentSize()
+                                .height(48.dp)
+                                .testTag("home_pulse_open_details_${task.id}"),
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 14.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                Text(
+                                    text = "Open details",
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                                    color = colors.textPrimary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                                    contentDescription = null,
+                                    tint = colors.accentBrandText,
+                                    modifier = Modifier.size(16.dp),
+                                )
+                            }
                         }
                     }
                 }

@@ -102,6 +102,7 @@ import com.example.ui.components.DuaChannelDuotoneIcon
 import com.example.ui.components.DuaSearchField
 import com.example.ui.theme.AnthropicSerifFontFamily
 import com.example.ui.theme.DuaThemeTokens
+import com.example.ui.theme.OnAccentWhite
 import com.example.viewmodel.TaskExecutionUiState
 
 private enum class HubTaskFilter(val label: String) {
@@ -673,7 +674,7 @@ fun ChannelHubScreen(
                         border = BorderStroke(1.dp, colors.hairlineBorder),
                         shadowElevation = 3.dp,
                         modifier = Modifier
-                            .height(44.dp)
+                            .height(48.dp)
                             .widthIn(max = 200.dp),
                     ) {
                         Row(
@@ -727,21 +728,31 @@ fun ChannelHubScreen(
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            Color.Transparent,
-                            colors.canvasBg.copy(alpha = 0.94f),
-                            colors.canvasBg,
-                        )
-                    )
-                )
-                .navigationBarsPadding()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(20.dp)
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(
+                                Color.Transparent,
+                                colors.canvasBg.copy(alpha = 0.97f),
+                            )
+                        )
+                    ),
+            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(colors.canvasBg.copy(alpha = 0.97f))
+                    .navigationBarsPadding()
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -859,6 +870,7 @@ fun ChannelHubScreen(
                     }
                 }
             }
+            }
         }
     }
 
@@ -917,7 +929,7 @@ fun ChannelHubScreen(
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = colors.statusError,
-                        contentColor = colors.onAccentPrimary,
+                        contentColor = if (colors.isDark) colors.canvasBg else OnAccentWhite,
                     ),
                 ) {
                     Text("Archive")

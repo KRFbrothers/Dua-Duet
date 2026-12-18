@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -54,6 +55,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -65,6 +67,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -78,6 +81,7 @@ import com.example.ui.components.DuaSkeleton
 import com.example.ui.components.DuaTone
 import com.example.ui.theme.DuaThemeTokens
 import com.example.ui.theme.JetBrainsMonoFontFamily
+import com.example.ui.theme.OnAccentWhite
 import com.example.viewmodel.DataUiState
 import com.example.viewmodel.PagedListState
 
@@ -205,7 +209,7 @@ fun SpaceEmbeddingsSection(
                         ) {
                             Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Embed Document")
+                            Text("Embed Document", maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         OutlinedButton(
                             onClick = {
@@ -218,7 +222,7 @@ fun SpaceEmbeddingsSection(
                         ) {
                             Icon(Icons.Outlined.CloudUpload, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Import File")
+                            Text("Import File", maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }
@@ -281,12 +285,23 @@ fun SpaceEmbeddingsSection(
                     color = colors.surfaceMuted,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text(
-                        text = "No embedded documents match this filter. Import a file or embed a Space artifact to enrich the Knowledge Graph.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = colors.textSecondary,
-                        modifier = Modifier.padding(18.dp),
-                    )
+                    Column(
+                        modifier = Modifier.padding(20.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Hub,
+                            contentDescription = null,
+                            tint = colors.textSecondary,
+                            modifier = Modifier.size(28.dp),
+                        )
+                        Text(
+                            text = "No embedded documents match this filter. Import a file or embed a Space artifact to enrich the Knowledge Graph.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = colors.textSecondary,
+                        )
+                    }
                 }
             }
         } else {
@@ -347,7 +362,10 @@ fun SpaceEmbeddingsSection(
                                         overflow = TextOverflow.Ellipsis,
                                     )
                                 }
-                                TextButton(onClick = { onEmbedArtifact(art) }) {
+                                TextButton(
+                                    onClick = { onEmbedArtifact(art) },
+                                    modifier = Modifier.heightIn(min = 48.dp),
+                                ) {
                                     Text("Embed", color = colors.accentBrandText)
                                 }
                             }
@@ -425,12 +443,12 @@ private fun DocumentEmbeddingCard(
     }
 
     Surface(
+        onClick = onInspect,
         shape = RoundedCornerShape(22.dp),
         color = colors.surfaceCard,
         border = BorderStroke(1.dp, colors.hairlineBorder),
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onInspect)
             .testTag("embedding_card_${embedding.id}"),
     ) {
         Column(
@@ -767,7 +785,10 @@ fun ManageEmbeddingBottomSheet(
                         onDelete()
                         onDismiss()
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = colors.statusError, contentColor = colors.canvasBg),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = colors.statusError,
+                        contentColor = if (colors.isDark) colors.canvasBg else OnAccentWhite,
+                    ),
                 ) {
                     Text("Remove")
                 }
@@ -843,7 +864,8 @@ fun CreateEmbeddingDialog(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable { analyzeWithGemini = !analyzeWithGemini },
+                        .minimumInteractiveComponentSize()
+                        .clickable(role = Role.Checkbox) { analyzeWithGemini = !analyzeWithGemini },
                 ) {
                     Checkbox(checked = analyzeWithGemini, onCheckedChange = { analyzeWithGemini = it })
                     Text(

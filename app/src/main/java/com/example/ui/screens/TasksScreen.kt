@@ -6,6 +6,9 @@ import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -39,6 +42,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Send
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Mic
@@ -48,28 +52,35 @@ import androidx.compose.material.icons.rounded.FilterList
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.Menu
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -164,6 +175,7 @@ fun TasksScreen(
     onRunTask: (WorkspaceTask, String) -> Unit = { _, _ -> },
     onStopTaskRun: (String) -> Unit = {},
     onSaveDeliverableToSpace: (WorkspaceTask) -> Unit = {},
+    onOpenGlobalSearch: () -> Unit = {},
 ) {
     val colors = DuaThemeTokens.colors
     val context = LocalContext.current
@@ -406,17 +418,31 @@ fun TasksScreen(
                     color = colors.chromeGlass,
                     border = BorderStroke(1.dp, colors.hairlineBorder),
                     shadowElevation = 3.dp,
-                    modifier = Modifier.height(48.dp),
+                    modifier = Modifier.heightIn(min = 48.dp),
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 4.dp),
+                        modifier = Modifier.padding(horizontal = 2.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
                         Box(
                             modifier = Modifier
-                                .minimumInteractiveComponentSize()
-                                .size(40.dp)
+                                .size(48.dp)
+                                .clip(CircleShape)
+                                .clickable(role = Role.Button, onClick = onOpenGlobalSearch)
+                                .testTag("tasks_global_search_button")
+                                .semantics { contentDescription = "Search workspace and commands" },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Search,
+                                contentDescription = null,
+                                tint = colors.textPrimary,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
+                        Box(
+                            modifier = Modifier
+                                .size(48.dp)
                                 .clip(CircleShape)
                                 .clickable(role = Role.Button, onClick = onOpenSpace)
                                 .testTag("tasks_space_button")
@@ -432,21 +458,27 @@ fun TasksScreen(
                         }
                         Box(
                             modifier = Modifier
-                                .minimumInteractiveComponentSize()
-                                .size(40.dp)
+                                .size(48.dp)
                                 .clip(CircleShape)
-                                .background(TileMint)
-                                .border(1.dp, colors.hairlineBorder, CircleShape)
                                 .clickable(role = Role.Button, onClick = onOpenSettings)
                                 .testTag("tasks_profile_button")
                                 .semantics { contentDescription = "Open Settings and Profile" },
                             contentAlignment = Alignment.Center,
                         ) {
-                            Text(
-                                text = userInitial.take(1).uppercase().ifBlank { "D" },
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                                color = TileInk,
-                            )
+                            Box(
+                                modifier = Modifier
+                                    .size(38.dp)
+                                    .clip(CircleShape)
+                                    .background(TileMint)
+                                    .border(1.dp, colors.hairlineBorder, CircleShape),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    text = userInitial.take(1).uppercase().ifBlank { "D" },
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                                    color = TileInk,
+                                )
+                            }
                         }
                     }
                 }
@@ -704,29 +736,37 @@ fun TasksScreen(
                                     items(section.tasks, key = { it.id }) { task ->
                                         val isRunning = task.id in taskExecutionState.runningTaskIds
                                         val stepLabel = taskExecutionState.activeStepLabelByTaskId[task.id].orEmpty()
-                                        TaskRowItem(
+                                        val isCompleted = TaskStatus.fromKey(task.status) == TaskStatus.COMPLETED
+                                        val toggleTaskComplete: () -> Unit = {
+                                            val target = if (isCompleted) {
+                                                TaskStatus.READY_FOR_REVIEW.key
+                                            } else {
+                                                TaskStatus.COMPLETED.key
+                                            }
+                                            handleStatusTransition(task, target)
+                                        }
+                                        SwipeableTaskRowContainer(
                                             task = task,
-                                            isRunning = isRunning,
-                                            activeStepLabel = stepLabel,
-                                            onRunTask = { onRunTask(task, "") },
-                                            onStopRun = { onStopTaskRun(task.id) },
-                                            onCycleStatus = {
-                                                handleStatusTransition(task, nextCycledStatus(task.status))
-                                            },
-                                            onToggleComplete = {
-                                                val target = if (TaskStatus.fromKey(task.status) == TaskStatus.COMPLETED) {
-                                                    TaskStatus.READY_FOR_REVIEW.key
-                                                } else {
-                                                    TaskStatus.COMPLETED.key
-                                                }
-                                                handleStatusTransition(task, target)
-                                            },
-                                            onOpenTask = { viewingTask = task },
-                                            onOpenChannel = {
-                                                onOpenChannel(task.channelId.ifBlank { "everything" })
-                                            },
+                                            isCompleted = isCompleted,
+                                            onSwipeToggle = toggleTaskComplete,
                                             modifier = Modifier.animateItem(),
-                                        )
+                                        ) {
+                                            TaskRowItem(
+                                                task = task,
+                                                isRunning = isRunning,
+                                                activeStepLabel = stepLabel,
+                                                onRunTask = { onRunTask(task, "") },
+                                                onStopRun = { onStopTaskRun(task.id) },
+                                                onCycleStatus = {
+                                                    handleStatusTransition(task, nextCycledStatus(task.status))
+                                                },
+                                                onToggleComplete = toggleTaskComplete,
+                                                onOpenTask = { viewingTask = task },
+                                                onOpenChannel = {
+                                                    onOpenChannel(task.channelId.ifBlank { "everything" })
+                                                },
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -740,18 +780,28 @@ fun TasksScreen(
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            Color.Transparent,
-                            colors.canvasBg.copy(alpha = 0.94f),
-                            colors.canvasBg,
-                        )
-                    )
-                ),
+                .fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(20.dp)
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(
+                                Color.Transparent,
+                                colors.canvasBg.copy(alpha = 0.97f),
+                            )
+                        )
+                    ),
+            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(colors.canvasBg.copy(alpha = 0.97f)),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
             AnimatedVisibility(
                 visible = completedFeedback != null,
                 enter = fadeIn() + slideInVertically { it / 2 },
@@ -797,7 +847,7 @@ fun TasksScreen(
                             ) {
                                 Text(
                                     text = "Undo",
-                                    color = colors.accentPrimary,
+                                    color = colors.accentBrandText,
                                     fontWeight = FontWeight.SemiBold,
                                 )
                             }
@@ -842,14 +892,13 @@ fun TasksScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(start = 6.dp, end = 6.dp),
+                        .padding(horizontal = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Box(
                         modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .size(44.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
                             .clickable(role = Role.Button) { showCreateSheet = true }
                             .testTag("tasks_open_create_sheet")
@@ -859,7 +908,7 @@ fun TasksScreen(
                         Icon(
                             imageVector = Icons.Rounded.Add,
                             contentDescription = null,
-                            tint = colors.accentPrimary,
+                            tint = colors.accentBrandText,
                             modifier = Modifier.size(22.dp),
                         )
                     }
@@ -892,10 +941,8 @@ fun TasksScreen(
                     val hasDraft = newTaskDraft.isNotBlank()
                     Box(
                         modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .size(44.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
-                            .background(if (hasDraft) colors.accentPrimary else colors.actionBlack)
                             .clickable(role = Role.Button) {
                                 if (hasDraft) submitTask() else launchVoiceTaskInput()
                             }
@@ -905,12 +952,20 @@ fun TasksScreen(
                             },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(
-                            imageVector = if (hasDraft) Icons.AutoMirrored.Rounded.Send else Icons.Outlined.Mic,
-                            contentDescription = null,
-                            tint = if (hasDraft) colors.onAccentPrimary else colors.onAction,
-                            modifier = Modifier.size(20.dp),
-                        )
+                        Box(
+                            modifier = Modifier
+                                .size(42.dp)
+                                .clip(CircleShape)
+                                .background(if (hasDraft) colors.accentPrimary else colors.actionBlack),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = if (hasDraft) Icons.AutoMirrored.Rounded.Send else Icons.Outlined.Mic,
+                                contentDescription = null,
+                                tint = if (hasDraft) colors.onAccentPrimary else colors.onAction,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
                     }
                 }
             }
@@ -922,6 +977,7 @@ fun TasksScreen(
                 onSelectSpace = onOpenSpace,
                 onOpenAgents = onOpenAgents,
             )
+            }
         }
     }
 
@@ -1133,3 +1189,122 @@ private fun nextCycledStatus(current: String): String = when (TaskStatus.fromKey
     TaskStatus.ON_HOLD -> TaskStatus.NEEDS_INPUT.key
     TaskStatus.COMPLETED -> TaskStatus.READY_FOR_REVIEW.key
 }
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SwipeableTaskRowContainer(
+    task: WorkspaceTask,
+    isCompleted: Boolean,
+    onSwipeToggle: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    val colors = DuaThemeTokens.colors
+    val haptics = LocalHapticFeedback.current
+    val latestToggle by rememberUpdatedState(onSwipeToggle)
+    val latestCompleted by rememberUpdatedState(isCompleted)
+    var thresholdHapticPlayed by remember(task.id) { mutableStateOf(false) }
+
+    val dismissState = rememberSwipeToDismissBoxState(
+        confirmValueChange = { targetValue ->
+            if (
+                targetValue == SwipeToDismissBoxValue.StartToEnd ||
+                targetValue == SwipeToDismissBoxValue.EndToStart
+            ) {
+                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                latestToggle()
+            }
+            // Return false so the card springs smoothly back into place while Firestore/Undo transitions state
+            false
+        },
+        positionalThreshold = { totalDistance -> totalDistance * 0.28f },
+    )
+
+    val activeSwipe = dismissState.targetValue != SwipeToDismissBoxValue.Settled
+    LaunchedEffect(activeSwipe) {
+        if (activeSwipe && !thresholdHapticPlayed) {
+            thresholdHapticPlayed = true
+            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        } else if (!activeSwipe) {
+            thresholdHapticPlayed = false
+        }
+    }
+
+    val targetBg = when {
+        !activeSwipe -> colors.surfaceMuted.copy(alpha = 0.45f)
+        latestCompleted -> colors.statusAmberBg
+        else -> colors.statusSuccessBg
+    }
+    val containerColor by animateColorAsState(
+        targetValue = targetBg,
+        animationSpec = tween(durationMillis = 160),
+        label = "task_swipe_bg",
+    )
+    val actionTint = if (latestCompleted) colors.statusAmber else colors.statusSuccess
+    val actionLabel = if (latestCompleted) "Reopen" else "Complete"
+    val actionIcon = if (latestCompleted) Icons.Rounded.Refresh else Icons.Outlined.CheckCircle
+    val iconScale by animateFloatAsState(
+        targetValue = if (activeSwipe) 1.08f else 0.88f,
+        animationSpec = tween(durationMillis = 160),
+        label = "task_swipe_icon_scale",
+    )
+
+    SwipeToDismissBox(
+        state = dismissState,
+        enableDismissFromStartToEnd = true,
+        enableDismissFromEndToStart = true,
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("task_swipe_container_${task.id}"),
+        backgroundContent = {
+            val isEndToStart = dismissState.dismissDirection == SwipeToDismissBoxValue.EndToStart
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(containerColor)
+                    .padding(horizontal = 20.dp),
+                horizontalArrangement = if (isEndToStart) Arrangement.End else Arrangement.Start,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (isEndToStart) {
+                    Text(
+                        text = actionLabel,
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                        color = actionTint,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Icon(
+                        imageVector = actionIcon,
+                        contentDescription = null,
+                        tint = actionTint,
+                        modifier = Modifier
+                            .size(22.dp)
+                            .scale(iconScale),
+                    )
+                } else {
+                    Icon(
+                        imageVector = actionIcon,
+                        contentDescription = null,
+                        tint = actionTint,
+                        modifier = Modifier
+                            .size(22.dp)
+                            .scale(iconScale),
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = actionLabel,
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                        color = actionTint,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        },
+        content = { content() },
+    )
+}
+

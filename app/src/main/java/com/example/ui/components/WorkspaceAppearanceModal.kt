@@ -40,6 +40,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -124,16 +125,23 @@ fun WorkspaceAppearanceModal(
                             )
                         }
                     }
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                        modifier = Modifier.weight(1f),
+                    ) {
                         Text(
                             text = "Workspace Appearance",
                             style = MaterialTheme.typography.titleLarge,
                             color = colors.textPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                         Text(
                             text = "Customize theme mode & Dua accent palette",
                             style = MaterialTheme.typography.bodyMedium,
                             color = colors.textSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -323,6 +331,7 @@ fun WorkspaceAppearanceModal(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .minimumInteractiveComponentSize()
                             .clickable(role = Role.Switch) {
                                 onSelectAppearanceMode(if (effectiveDark) "light" else "dark")
                             }
@@ -405,6 +414,9 @@ fun WorkspaceAppearanceModal(
                                     onClick = { onSelectAccentColor(preset.key) },
                                     modifier = Modifier.weight(1f),
                                 )
+                            }
+                            repeat(4 - rowPresets.size) {
+                                Spacer(modifier = Modifier.weight(1f))
                             }
                         }
                     }

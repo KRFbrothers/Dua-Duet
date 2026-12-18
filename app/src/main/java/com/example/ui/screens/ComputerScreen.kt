@@ -48,12 +48,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.example.ui.theme.BrandClay
 import com.example.ui.theme.DuaThemeTokens
-import com.example.ui.theme.TileInk
 import com.example.viewmodel.SessionsUiState
 
 @Composable
@@ -124,9 +123,10 @@ fun ComputerScreen(
         }
 
         LazyColumn(
-            contentPadding = PaddingValues(16.dp),
+            contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
             modifier = Modifier
+                .weight(1f)
                 .fillMaxWidth()
                 .widthIn(max = 640.dp)
                 .align(Alignment.CenterHorizontally),
@@ -143,9 +143,16 @@ fun ComputerScreen(
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = 16.dp, vertical = 18.dp),
-                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                                    .padding(horizontal = 16.dp, vertical = 20.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.LaptopMac,
+                                    contentDescription = null,
+                                    tint = colors.textSecondary,
+                                    modifier = Modifier.size(28.dp),
+                                )
                                 Text(
                                     text = "No AI runs recorded yet",
                                     style = MaterialTheme.typography.titleMedium,
@@ -162,7 +169,8 @@ fun ComputerScreen(
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .clickable { onOpenSessionChannel(session.channelHint) }
+                                        .minimumInteractiveComponentSize()
+                                        .clickable(role = Role.Button) { onOpenSessionChannel(session.channelHint) }
                                         .padding(horizontal = 16.dp, vertical = 14.dp),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically,
@@ -197,7 +205,8 @@ fun ComputerScreen(
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .clickable(onClick = onToggleShowAll)
+                                        .minimumInteractiveComponentSize()
+                                        .clickable(role = Role.Button, onClick = onToggleShowAll)
                                         .padding(horizontal = 16.dp, vertical = 14.dp)
                                         .testTag("sessions_show_all_button"),
                                     verticalAlignment = Alignment.CenterVertically,
@@ -222,7 +231,7 @@ fun ComputerScreen(
                     modifier = Modifier
                         .minimumInteractiveComponentSize()
                         .clip(CircleShape)
-                        .clickable { showMissingHelpDialog = true }
+                        .clickable(role = Role.Button) { showMissingHelpDialog = true }
                         .padding(horizontal = 8.dp, vertical = 8.dp),
                 )
             }
@@ -266,7 +275,6 @@ fun ComputerScreen(
                                     Text(computer.name, style = MaterialTheme.typography.titleMedium, color = colors.textPrimary)
                                     Text(computer.detail, style = MaterialTheme.typography.bodyMedium, color = colors.textSecondary)
                                 }
-                                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = colors.textSecondary)
                             }
                         }
                     }
@@ -288,7 +296,7 @@ fun ComputerScreen(
                             modifier = Modifier
                                 .minimumInteractiveComponentSize()
                                 .clip(CircleShape)
-                                .clickable(onClick = onCheckAgain)
+                                .clickable(role = Role.Button, onClick = onCheckAgain)
                                 .padding(horizontal = 8.dp, vertical = 8.dp)
                                 .testTag("check_again_button"),
                         )

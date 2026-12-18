@@ -53,6 +53,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.data.AutomationRule
 import com.example.data.Channel
@@ -64,6 +65,7 @@ import com.example.data.WorkflowTriggerType
 import com.example.ui.theme.AnthropicSerifFontFamily
 import com.example.ui.theme.DuaThemeTokens
 import com.example.ui.theme.JetBrainsMonoFontFamily
+import com.example.ui.theme.OnAccentWhite
 import com.example.viewmodel.WorkflowRunUiState
 
 @Composable
@@ -203,16 +205,20 @@ fun AutomationsWorkflowBuilderScreen(
                         }
                     }
 
-                    Column {
+                    Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                         Text(
                             text = if (existingRule == null) "Workflow Builder" else "Edit Workflow",
                             style = MaterialTheme.typography.titleLarge.copy(fontFamily = AnthropicSerifFontFamily),
                             color = colors.textPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                         Text(
                             text = "${steps.size} action ${if (steps.size == 1) "step" else "steps"} · Multi-agent flow",
                             style = MaterialTheme.typography.labelSmall.copy(fontFamily = JetBrainsMonoFontFamily),
                             color = colors.textSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -267,6 +273,8 @@ fun AutomationsWorkflowBuilderScreen(
                         Text(
                             text = "Save flow",
                             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -531,7 +539,11 @@ fun AutomationsWorkflowBuilderScreen(
                                         color = colors.onAction,
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
-                                    Text("Running step ${runUiState.activeStepIndex + 1} of ${steps.size}...")
+                                    Text(
+                                        text = "Running step ${runUiState.activeStepIndex + 1} of ${steps.size}...",
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
                                 } else {
                                     Icon(
                                         imageVector = Icons.Outlined.PlayArrow,
@@ -539,7 +551,11 @@ fun AutomationsWorkflowBuilderScreen(
                                         modifier = Modifier.size(18.dp),
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Run ${steps.size}-step workflow with Gemini")
+                                    Text(
+                                        text = "Run ${steps.size}-step workflow with Gemini",
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
                                 }
                             }
                         }
@@ -569,7 +585,7 @@ fun AutomationsWorkflowBuilderScreen(
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = colors.statusError,
-                        contentColor = colors.onAction,
+                        contentColor = if (colors.isDark) colors.canvasBg else OnAccentWhite,
                     ),
                 ) {
                     Text("Delete")

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -34,10 +35,13 @@ import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.SmartToy
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ChatBubble
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Menu
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -79,6 +83,7 @@ enum class BottomNavTab {
     CHAT,
     TASKS,
     SPACE,
+    AGENTS,
 }
 
 @Composable
@@ -134,6 +139,7 @@ fun DuaFloatingTopBar(
     onMenuClick: () -> Unit,
     onBrandClick: () -> Unit,
     onChannelPillClick: (() -> Unit)? = null,
+    onSearchClick: (() -> Unit)? = null,
     onGridClick: () -> Unit,
     onProfileClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -200,79 +206,102 @@ fun DuaFloatingTopBar(
 
             // Center Brand Mark: live Wave-Fold Orb on Home/Everything, or clickable Channel Pill
             if (showCenterBrand) {
-                if (hasSubChannel) {
-                    Surface(
-                        onClick = { onChannelPillClick?.invoke() ?: onBrandClick() },
-                        shape = CircleShape,
-                        color = colors.chromeGlass,
-                        border = BorderStroke(1.dp, colors.hairlineBorder),
-                        shadowElevation = 4.dp,
-                        modifier = Modifier
-                            .height(48.dp)
-                            .widthIn(max = 210.dp)
-                            .testTag("top_channel_pill_button")
-                            .semantics { contentDescription = "Open $resolvedChannelName channel hub" },
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 14.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                Box(
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .padding(horizontal = 6.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (hasSubChannel) {
+                        Surface(
+                            onClick = { onChannelPillClick?.invoke() ?: onBrandClick() },
+                            shape = CircleShape,
+                            color = colors.chromeGlass,
+                            border = BorderStroke(1.dp, colors.hairlineBorder),
+                            shadowElevation = 4.dp,
+                            modifier = Modifier
+                                .height(48.dp)
+                                .widthIn(max = 210.dp)
+                                .testTag("top_channel_pill_button")
+                                .semantics { contentDescription = "Open $resolvedChannelName channel hub" },
                         ) {
-                            DuaChannelDuotoneIcon(
-                                iconKey = activeChannel?.iconKey?.ifBlank { "check" } ?: "check",
-                                colorKey = activeChannel?.badgeColor?.ifBlank { "blush" } ?: "blush",
-                                size = 22.dp,
-                            )
-                            Text(
-                                text = resolvedChannelName,
-                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Medium),
-                                color = colors.textPrimary,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
+                            Row(
+                                modifier = Modifier.padding(horizontal = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                DuaChannelDuotoneIcon(
+                                    iconKey = activeChannel?.iconKey?.ifBlank { "check" } ?: "check",
+                                    colorKey = activeChannel?.badgeColor?.ifBlank { "blush" } ?: "blush",
+                                    size = 22.dp,
+                                )
+                                Text(
+                                    text = resolvedChannelName,
+                                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Medium),
+                                    color = colors.textPrimary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                         }
-                    }
-                } else {
-                    Surface(
-                        onClick = onBrandClick,
-                        shape = CircleShape,
-                        color = colors.chromeGlass,
-                        border = BorderStroke(1.dp, colors.hairlineBorder),
-                        shadowElevation = 4.dp,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .testTag("top_brand_button")
-                            .semantics { contentDescription = "Dua Home" },
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            DuaWaveFoldOrb(
-                                orbSize = 34.dp,
-                                state = if (isAiThinking) DuaSmartOrbState.THINKING else DuaSmartOrbState.IDLE,
-                                showAmbientHalo = false,
-                                isCompact = true,
-                            )
+                    } else {
+                        Surface(
+                            onClick = onBrandClick,
+                            shape = CircleShape,
+                            color = colors.chromeGlass,
+                            border = BorderStroke(1.dp, colors.hairlineBorder),
+                            shadowElevation = 4.dp,
+                            modifier = Modifier
+                                .size(48.dp)
+                                .testTag("top_brand_button")
+                                .semantics { contentDescription = "Dua Home" },
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                DuaWaveFoldOrb(
+                                    orbSize = 34.dp,
+                                    state = if (isAiThinking) DuaSmartOrbState.THINKING else DuaSmartOrbState.IDLE,
+                                    showAmbientHalo = false,
+                                    isCompact = true,
+                                )
+                            }
                         }
                     }
                 }
             }
 
-            // Right Capsule [Grid | Avatar]
+            // Right Capsule [Search? | Grid | Avatar]
             Surface(
                 shape = CircleShape,
                 color = colors.chromeGlass,
                 border = BorderStroke(1.dp, colors.hairlineBorder),
                 shadowElevation = 4.dp,
-                modifier = Modifier.height(48.dp),
+                modifier = Modifier.heightIn(min = 48.dp),
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 4.dp),
+                    modifier = Modifier.padding(horizontal = 2.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
+                    if (onSearchClick != null) {
+                        Box(
+                            modifier = Modifier
+                                .size(48.dp)
+                                .clip(CircleShape)
+                                .clickable(role = Role.Button, onClick = onSearchClick)
+                                .testTag("top_search_button")
+                                .semantics { contentDescription = "Search workspace and commands" },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Search,
+                                contentDescription = null,
+                                tint = colors.textPrimary,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
+                    }
                     Box(
                         modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .size(40.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
                             .clickable(role = Role.Button, onClick = onGridClick)
                             .testTag("top_grid_button")
@@ -288,21 +317,27 @@ fun DuaFloatingTopBar(
                     }
                     Box(
                         modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .size(40.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
-                            .background(TileMint)
-                            .border(1.dp, colors.hairlineBorder, CircleShape)
                             .clickable(role = Role.Button, onClick = onProfileClick)
                             .testTag("top_profile_button")
                             .semantics { contentDescription = "Open Settings and Profile" },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(
-                            text = userInitial.take(1).uppercase().ifBlank { "D" },
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                            color = TileInk,
-                        )
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(TileMint)
+                                .border(1.dp, colors.hairlineBorder, CircleShape),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text = userInitial.take(1).uppercase().ifBlank { "D" },
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                                color = TileInk,
+                            )
+                        }
                     }
                 }
             }
@@ -372,11 +407,15 @@ fun DuaBottomNavigation(
             }
         }
 
+        val agentsSelected = selectedTab == BottomNavTab.AGENTS
         Surface(
             onClick = onOpenAgents,
             shape = CircleShape,
-            color = colors.surfaceCard,
-            border = BorderStroke(1.dp, colors.hairlineBorder),
+            color = if (agentsSelected) colors.accentSoft else colors.surfaceCard,
+            border = BorderStroke(
+                1.dp,
+                if (agentsSelected) colors.accentPrimary.copy(alpha = 0.45f) else colors.hairlineBorder,
+            ),
             shadowElevation = 4.dp,
             modifier = Modifier
                 .size(58.dp)
@@ -387,7 +426,7 @@ fun DuaBottomNavigation(
                 Icon(
                     imageVector = Icons.Outlined.SmartToy,
                     contentDescription = null,
-                    tint = colors.textSecondary,
+                    tint = if (agentsSelected) colors.accentBrandText else colors.textSecondary,
                     modifier = Modifier.size(22.dp),
                 )
             }
@@ -504,19 +543,19 @@ fun DuaComposerBar(
                 shadowElevation = 4.dp,
                 modifier = Modifier
                     .weight(1f)
-                    .height(58.dp),
+                    .heightIn(min = 58.dp),
             ) {
+                val canSend = text.isNotBlank() || !attachmentLabel.isNullOrBlank()
+                val showStop = isSending && onStop != null
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = 6.dp, end = 6.dp),
+                        .padding(horizontal = 4.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Box(
                         modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .size(44.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
                             .clickable(role = Role.Button, onClick = onAddAttachment)
                             .testTag("composer_attach_button")
@@ -533,10 +572,8 @@ fun DuaComposerBar(
 
                     Box(
                         modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .size(40.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
-                            .background(if (thinkingEnabled) colors.accentSoft else Color.Transparent)
                             .clickable(role = Role.Switch, onClick = onToggleThinking)
                             .testTag("composer_thinking_toggle")
                             .semantics {
@@ -548,12 +585,20 @@ fun DuaComposerBar(
                             },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(
-                            imageVector = Icons.Outlined.AutoAwesome,
-                            contentDescription = null,
-                            tint = if (thinkingEnabled) colors.accentBrandText else colors.textSecondary,
-                            modifier = Modifier.size(18.dp),
-                        )
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(if (thinkingEnabled) colors.accentSoft else Color.Transparent),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.AutoAwesome,
+                                contentDescription = null,
+                                tint = if (thinkingEnabled) colors.accentBrandText else colors.textSecondary,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        }
                     }
 
                     Box(
@@ -567,6 +612,8 @@ fun DuaComposerBar(
                                 text = hint,
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = colors.textSecondary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
                             )
                         }
                         BasicTextField(
@@ -587,44 +634,35 @@ fun DuaComposerBar(
                         )
                     }
 
-                    Box(
-                        modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .size(40.dp)
-                            .clip(CircleShape)
-                            .clickable(role = Role.Button, onClick = onVoiceDictation)
-                            .testTag("composer_voice_button")
-                            .semantics { contentDescription = "Dictate message" },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Mic,
-                            contentDescription = null,
-                            tint = colors.textPrimary,
-                            modifier = Modifier.size(20.dp),
-                        )
+                    if (canSend && !showStop) {
+                        Box(
+                            modifier = Modifier
+                                .size(48.dp)
+                                .clip(CircleShape)
+                                .clickable(role = Role.Button, onClick = onVoiceDictation)
+                                .testTag("composer_voice_button")
+                                .semantics { contentDescription = "Dictate message" },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Mic,
+                                contentDescription = null,
+                                tint = colors.textPrimary,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
                     }
 
-                    val canSend = text.isNotBlank() || !attachmentLabel.isNullOrBlank()
-                    val showStop = isSending && onStop != null
                     Box(
                         modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .size(44.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
-                            .background(
-                                when {
-                                    showStop -> colors.actionBlack
-                                    canSend -> colors.accentPrimary
-                                    else -> colors.actionBlack
-                                }
-                            )
                             .clickable(
                                 enabled = showStop || !isSending,
                                 role = Role.Button,
                                 onClick = {
                                     when {
-                                        showStop -> onStop?.invoke()
+                                        showStop -> onStop.invoke()
                                         canSend -> onSend()
                                         else -> onVoiceDictation()
                                     }
@@ -640,20 +678,34 @@ fun DuaComposerBar(
                             },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(
-                            imageVector = when {
-                                showStop -> Icons.Rounded.Stop
-                                canSend -> Icons.AutoMirrored.Rounded.Send
-                                else -> Icons.Rounded.GraphicEq
-                            },
-                            contentDescription = null,
-                            tint = when {
-                                showStop -> colors.onAction
-                                canSend -> colors.onAccentPrimary
-                                else -> colors.onAction
-                            },
-                            modifier = Modifier.size(20.dp),
-                        )
+                        Box(
+                            modifier = Modifier
+                                .size(42.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    when {
+                                        showStop -> colors.actionBlack
+                                        canSend -> colors.accentPrimary
+                                        else -> colors.actionBlack
+                                    }
+                                ),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = when {
+                                    showStop -> Icons.Rounded.Stop
+                                    canSend -> Icons.AutoMirrored.Rounded.Send
+                                    else -> Icons.Rounded.GraphicEq
+                                },
+                                contentDescription = null,
+                                tint = when {
+                                    showStop -> colors.onAction
+                                    canSend -> colors.onAccentPrimary
+                                    else -> colors.onAction
+                                },
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
                     }
                 }
             }
@@ -668,21 +720,28 @@ fun DuaSearchField(
     placeholder: String,
     testTag: String,
     modifier: Modifier = Modifier,
+    inputModifier: Modifier = Modifier,
 ) {
     val colors = DuaThemeTokens.colors
     Surface(
         shape = CircleShape,
-        color = colors.surfaceMuted.copy(alpha = 0.75f),
+        color = colors.surfaceMuted.copy(alpha = 0.78f),
         border = BorderStroke(1.dp, colors.hairlineBorder),
         modifier = modifier.height(48.dp),
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp),
+                .padding(start = 16.dp, end = if (query.isNotEmpty()) 4.dp else 16.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            Icon(
+                imageVector = Icons.Rounded.Search,
+                contentDescription = null,
+                tint = colors.textSecondary,
+                modifier = Modifier.size(18.dp),
+            )
             Box(
                 modifier = Modifier.weight(1f),
                 contentAlignment = Alignment.CenterStart,
@@ -692,6 +751,8 @@ fun DuaSearchField(
                         text = placeholder,
                         style = MaterialTheme.typography.bodyMedium,
                         color = colors.textSecondary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
                 BasicTextField(
@@ -700,10 +761,25 @@ fun DuaSearchField(
                     textStyle = MaterialTheme.typography.bodyMedium.copy(color = colors.textPrimary),
                     cursorBrush = SolidColor(colors.accentPrimary),
                     singleLine = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                     modifier = Modifier
                         .fillMaxWidth()
+                        .then(inputModifier)
                         .testTag(testTag),
                 )
+            }
+            if (query.isNotEmpty()) {
+                IconButton(
+                    onClick = { onQueryChange("") },
+                    modifier = Modifier.semantics { contentDescription = "Clear search" },
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Close,
+                        contentDescription = null,
+                        tint = colors.textSecondary,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
             }
         }
     }

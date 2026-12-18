@@ -6,6 +6,8 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -76,6 +78,7 @@ private enum class TelemetryWindowOption(val count: Int, val label: String) {
     ALL(80, "All"),
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AgentAnalyticsScreen(
     metricsState: DataUiState<List<AgentExecutionMetric>>,
@@ -253,10 +256,10 @@ fun AgentAnalyticsScreen(
                             }
                         }
 
-                        Row(
+                        FlowRow(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             Text(
                                 text = if (selectedAgentName != null) {
@@ -266,8 +269,18 @@ fun AgentAnalyticsScreen(
                                 },
                                 style = MaterialTheme.typography.labelMedium,
                                 color = colors.textSecondary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier
+                                    .align(Alignment.CenterVertically)
+                                    .padding(end = 8.dp),
                             )
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                modifier = Modifier
+                                    .align(Alignment.CenterVertically)
+                                    .horizontalScroll(rememberScrollState()),
+                            ) {
                                 TelemetryWindowOption.entries.forEach { win ->
                                     val active = win == windowOption
                                     Surface(
@@ -291,6 +304,7 @@ fun AgentAnalyticsScreen(
                                                 text = win.label,
                                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                                                 color = if (active) colors.accentBrandText else colors.textSecondary,
+                                                maxLines = 1,
                                             )
                                         }
                                     }
@@ -450,6 +464,11 @@ fun AgentAnalyticsScreen(
                                                             text = model,
                                                             style = MaterialTheme.typography.labelMedium.copy(fontFamily = JetBrainsMonoFontFamily),
                                                             color = colors.textPrimary,
+                                                            maxLines = 1,
+                                                            overflow = TextOverflow.Ellipsis,
+                                                            modifier = Modifier
+                                                                .weight(1f)
+                                                                .padding(end = 8.dp),
                                                         )
                                                         Text(
                                                             text = "$runs runs · ${formatCompactCount(tokens)} tok",

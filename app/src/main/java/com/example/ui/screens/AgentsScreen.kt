@@ -28,6 +28,7 @@ import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.SmartToy
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -47,6 +48,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -134,6 +136,7 @@ fun AgentsScreen(
     onSelectChat: () -> Unit,
     onSelectTasks: () -> Unit,
     onSelectSpace: () -> Unit,
+    onOpenGlobalSearch: () -> Unit = {},
 ) {
     val colors = DuaThemeTokens.colors
     var selectedTab by remember(initialTab) { mutableStateOf(initialTab) }
@@ -219,19 +222,46 @@ fun AgentsScreen(
                     },
                     style = MaterialTheme.typography.displaySmall,
                     color = colors.textPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
                 )
-                Surface(
-                    onClick = {
-                        if (selectedTab == AgentsSectionTab.AUTOMATIONS) {
-                            onOpenWorkflowBuilder(null)
-                        } else {
-                            showCreateDialog = true
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Surface(
+                        onClick = onOpenGlobalSearch,
+                        shape = CircleShape,
+                        color = colors.chromeGlass,
+                        border = BorderStroke(1.dp, colors.hairlineBorder),
+                        shadowElevation = 2.dp,
+                        modifier = Modifier
+                            .size(48.dp)
+                            .testTag("agents_global_search_button")
+                            .semantics { contentDescription = "Search workspace and commands" },
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = Icons.Rounded.Search,
+                                contentDescription = null,
+                                tint = colors.textPrimary,
+                                modifier = Modifier.size(20.dp),
+                            )
                         }
-                    },
-                    shape = CircleShape,
-                    color = colors.accentPrimary,
-                    shadowElevation = 3.dp,
-                    modifier = Modifier
+                    }
+                    Surface(
+                        onClick = {
+                            if (selectedTab == AgentsSectionTab.AUTOMATIONS) {
+                                onOpenWorkflowBuilder(null)
+                            } else {
+                                showCreateDialog = true
+                            }
+                        },
+                        shape = CircleShape,
+                        color = colors.accentPrimary,
+                        shadowElevation = 3.dp,
+                        modifier = Modifier
                         .size(48.dp)
                         .testTag("agents_create_fab")
                         .semantics { contentDescription = "Create agent, team, or automation workflow" },
@@ -244,10 +274,10 @@ fun AgentsScreen(
                             modifier = Modifier.size(22.dp),
                         )
                     }
+                    }
                 }
             }
 
-            // Agent Management Dashboard KPI + Telemetry Launcher + Active Room Shortcuts
             val avgTelemetryMs = remember(agentMetrics) {
                 if (agentMetrics.isEmpty()) 0L else agentMetrics.map { it.executionMs }.average().toLong()
             }
@@ -256,23 +286,6 @@ fun AgentsScreen(
             }
             val totalTelemetryTokens = remember(agentMetrics) {
                 agentMetrics.sumOf { it.totalTokens }
-            }
-            Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
-                AgentDashboardOverview(
-                    soloAgentsCount = allSolo.size,
-                    teamCount = allTeams.size,
-                    teamSpecialistsCount = allTeams.sumOf { it.memberCount },
-                    enabledAutomationsCount = allAutomations.count { it.enabled },
-                    totalAutomationsCount = allAutomations.size,
-                    avgLatencyLabel = if (agentMetrics.isEmpty()) "—" else formatLatencyMs(avgTelemetryMs),
-                    successRateLabel = if (agentMetrics.isEmpty()) "—" else "$successTelemetryPct%",
-                    totalTokensLabel = formatCompactCount(totalTelemetryTokens),
-                    activeAgentChannels = activeAgentChannels,
-                    selectedTab = selectedTab,
-                    onSelectTab = { selectedTab = it },
-                    onOpenAnalytics = onOpenAnalytics,
-                    onOpenChannel = onOpenChannel,
-                )
             }
 
             // Underline Tabs
@@ -378,6 +391,25 @@ fun AgentsScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.weight(1f),
             ) {
+                item(key = "agents_dashboard_overview") {
+                    Box(modifier = Modifier.padding(top = 2.dp)) {
+                        AgentDashboardOverview(
+                            soloAgentsCount = allSolo.size,
+                            teamCount = allTeams.size,
+                            teamSpecialistsCount = allTeams.sumOf { it.memberCount },
+                            enabledAutomationsCount = allAutomations.count { it.enabled },
+                            totalAutomationsCount = allAutomations.size,
+                            avgLatencyLabel = if (agentMetrics.isEmpty()) "—" else formatLatencyMs(avgTelemetryMs),
+                            successRateLabel = if (agentMetrics.isEmpty()) "—" else "$successTelemetryPct%",
+                            totalTokensLabel = formatCompactCount(totalTelemetryTokens),
+                            activeAgentChannels = activeAgentChannels,
+                            selectedTab = selectedTab,
+                            onSelectTab = { selectedTab = it },
+                            onOpenAnalytics = onOpenAnalytics,
+                            onOpenChannel = onOpenChannel,
+                        )
+                    }
+                }
                 when (selectedTab) {
                     AgentsSectionTab.AGENTS -> {
                         if (soloAgentsState is DataUiState.Loading) {
@@ -522,14 +554,36 @@ fun AgentsScreen(
             }
         }
 
-        DuaBottomNavigation(
-            selectedTab = BottomNavTab.CHAT,
-            onSelectChat = onSelectChat,
-            onSelectTasks = onSelectTasks,
-            onSelectSpace = onSelectSpace,
-            onOpenAgents = { selectedTab = AgentsSectionTab.AGENTS },
-            modifier = Modifier.align(Alignment.BottomCenter),
-        )
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth(),
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(20.dp)
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(Color.Transparent, colors.canvasBg.copy(alpha = 0.97f)),
+                        ),
+                    ),
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(colors.canvasBg.copy(alpha = 0.97f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                DuaBottomNavigation(
+                    selectedTab = BottomNavTab.AGENTS,
+                    onSelectChat = onSelectChat,
+                    onSelectTasks = onSelectTasks,
+                    onSelectSpace = onSelectSpace,
+                    onOpenAgents = { selectedTab = AgentsSectionTab.AGENTS },
+                )
+            }
+        }
     }
 
     val activeAgentToManage = managingAgent

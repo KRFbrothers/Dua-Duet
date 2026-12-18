@@ -129,16 +129,20 @@ fun MemoryExtractionReviewSheet(
                             )
                         }
                     }
-                    Column {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = "Extract Memory Candidates",
                             style = MaterialTheme.typography.titleLarge,
                             color = colors.textPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                         Text(
                             text = "From #${state.channelName} conversation",
                             style = MaterialTheme.typography.labelMedium,
                             color = colors.textSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -213,9 +217,16 @@ fun MemoryExtractionReviewSheet(
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Column(
-                            modifier = Modifier.padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                            modifier = Modifier.padding(20.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
+                            Icon(
+                                imageVector = Icons.Outlined.AutoAwesome,
+                                contentDescription = null,
+                                tint = colors.textSecondary,
+                                modifier = Modifier.size(26.dp),
+                            )
                             Text(
                                 text = "No new memories to extract yet",
                                 style = MaterialTheme.typography.titleSmall,
@@ -243,6 +254,12 @@ fun MemoryExtractionReviewSheet(
                             val isPinned = pinnedMap[candidate.id] == true
                             val kind = MemoryKind.fromKey(candidate.kind)
                             Surface(
+                                onClick = {
+                                    if (!state.isSaving) {
+                                        selectedMap[candidate.id] = !isSelected
+                                    }
+                                },
+                                enabled = !state.isSaving,
                                 shape = RoundedCornerShape(18.dp),
                                 color = if (isSelected) colors.accentSoft.copy(alpha = 0.52f) else colors.surfaceMuted,
                                 border = BorderStroke(
@@ -251,12 +268,6 @@ fun MemoryExtractionReviewSheet(
                                 ),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(18.dp))
-                                    .clickable {
-                                        if (!state.isSaving) {
-                                            selectedMap[candidate.id] = !isSelected
-                                        }
-                                    }
                                     .testTag("extracted_memory_card_$idx"),
                             ) {
                                 Column(
@@ -405,7 +416,7 @@ fun MemoryExtractionReviewSheet(
                         .height(48.dp)
                         .testTag("extract_memories_cancel_button"),
                 ) {
-                    Text("Close")
+                    Text("Close", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
 
                 if (state.candidates.isNotEmpty()) {
@@ -432,10 +443,14 @@ fun MemoryExtractionReviewSheet(
                                 color = colors.onAccentPrimary,
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Saving…")
+                            Text("Saving…", maxLines = 1, overflow = TextOverflow.Ellipsis)
                         } else {
                             val count = chosenCandidates.size
-                            Text("Save $count ${if (count == 1) "memory" else "memories"}")
+                            Text(
+                                text = "Save $count ${if (count == 1) "memory" else "memories"}",
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         }
                     }
                 }

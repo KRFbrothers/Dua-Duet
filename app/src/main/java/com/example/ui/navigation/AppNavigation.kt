@@ -1,8 +1,17 @@
 package com.example.ui.navigation
 
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.FastOutLinearInEasing
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -51,6 +60,7 @@ import com.example.data.Channel
 import com.example.data.DuaRepository
 import com.example.data.TaskStatus
 import com.example.ui.components.WorkspaceAppearanceModal
+import com.example.ui.components.rememberReduceMotion
 import com.example.ui.screens.AgentAnalyticsScreen
 import com.example.ui.screens.AgentsScreen
 import com.example.ui.screens.AgentsSectionTab
@@ -61,6 +71,7 @@ import com.example.ui.screens.ChannelsDrawerSheet
 import com.example.ui.screens.ChatScreen
 import com.example.ui.screens.ComputerScreen
 import com.example.ui.screens.DesignSystemScreen
+import com.example.ui.screens.GlobalSearchSheet
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.MyArtifactsDetailScreen
 import com.example.ui.screens.MyMeetingsDetailScreen
@@ -98,6 +109,122 @@ object DuaRoutes {
     const val COMPUTER = "computer"
     const val SETTINGS = "settings"
     const val DESIGN_SYSTEM = "design_system"
+}
+
+private fun tabIndexForRoute(route: String?): Int? = when (route) {
+    DuaRoutes.HOME, DuaRoutes.CHAT -> 0
+    DuaRoutes.TASKS -> 1
+    DuaRoutes.SPACE -> 2
+    DuaRoutes.AGENTS, DuaRoutes.AGENT_TEAMS, DuaRoutes.AUTOMATIONS -> 3
+    else -> null
+}
+
+private fun duaEnterTransition(
+    fromRoute: String?,
+    toRoute: String?,
+    isPop: Boolean,
+    reduceMotion: Boolean,
+): EnterTransition {
+    if (reduceMotion) return fadeIn(animationSpec = tween(durationMillis = 90))
+    val fromTab = tabIndexForRoute(fromRoute)
+    val toTab = tabIndexForRoute(toRoute)
+    return when {
+        fromTab != null && toTab != null && fromTab != toTab -> {
+            // Material 3 Shared Axis X between primary navigation tabs
+            val forward = toTab > fromTab
+            slideInHorizontally(
+                animationSpec = tween(durationMillis = 280, easing = FastOutSlowInEasing),
+                initialOffsetX = { fullWidth -> (fullWidth * if (forward) 0.12f else -0.12f).toInt() },
+            ) + fadeIn(
+                animationSpec = tween(durationMillis = 220, delayMillis = 45, easing = LinearOutSlowInEasing),
+            ) + scaleIn(
+                initialScale = 0.96f,
+                animationSpec = tween(durationMillis = 280, easing = FastOutSlowInEasing),
+            )
+        }
+        fromTab != null && toTab != null && fromTab == toTab -> {
+            // Material 3 Fade Through within the same tab slot (e.g. Home <-> Chat)
+            fadeIn(
+                animationSpec = tween(durationMillis = 220, delayMillis = 55, easing = LinearOutSlowInEasing),
+            ) + scaleIn(
+                initialScale = 0.94f,
+                animationSpec = tween(durationMillis = 260, easing = FastOutSlowInEasing),
+            )
+        }
+        isPop -> {
+            // Returning from a secondary screen: subtle Shared Axis settle-in
+            slideInHorizontally(
+                animationSpec = tween(durationMillis = 260, easing = FastOutSlowInEasing),
+                initialOffsetX = { fullWidth -> (-fullWidth * 0.08f).toInt() },
+            ) + fadeIn(
+                animationSpec = tween(durationMillis = 200, delayMillis = 35, easing = LinearOutSlowInEasing),
+            ) + scaleIn(
+                initialScale = 0.97f,
+                animationSpec = tween(durationMillis = 260, easing = FastOutSlowInEasing),
+            )
+        }
+        else -> {
+            // Drilling into a secondary destination: Shared Axis X/Z forward
+            slideInHorizontally(
+                animationSpec = tween(durationMillis = 280, easing = FastOutSlowInEasing),
+                initialOffsetX = { fullWidth -> (fullWidth * 0.10f).toInt() },
+            ) + fadeIn(
+                animationSpec = tween(durationMillis = 220, delayMillis = 40, easing = LinearOutSlowInEasing),
+            ) + scaleIn(
+                initialScale = 0.96f,
+                animationSpec = tween(durationMillis = 280, easing = FastOutSlowInEasing),
+            )
+        }
+    }
+}
+
+private fun duaExitTransition(
+    fromRoute: String?,
+    toRoute: String?,
+    isPop: Boolean,
+    reduceMotion: Boolean,
+): ExitTransition {
+    if (reduceMotion) return fadeOut(animationSpec = tween(durationMillis = 90))
+    val fromTab = tabIndexForRoute(fromRoute)
+    val toTab = tabIndexForRoute(toRoute)
+    return when {
+        fromTab != null && toTab != null && fromTab != toTab -> {
+            val forward = toTab > fromTab
+            slideOutHorizontally(
+                animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing),
+                targetOffsetX = { fullWidth -> (fullWidth * if (forward) -0.10f else 0.10f).toInt() },
+            ) + fadeOut(
+                animationSpec = tween(durationMillis = 140, easing = FastOutLinearInEasing),
+            )
+        }
+        fromTab != null && toTab != null && fromTab == toTab -> {
+            fadeOut(
+                animationSpec = tween(durationMillis = 110, easing = FastOutLinearInEasing),
+            ) + scaleOut(
+                targetScale = 0.98f,
+                animationSpec = tween(durationMillis = 110, easing = FastOutLinearInEasing),
+            )
+        }
+        isPop -> {
+            slideOutHorizontally(
+                animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing),
+                targetOffsetX = { fullWidth -> (fullWidth * 0.10f).toInt() },
+            ) + fadeOut(
+                animationSpec = tween(durationMillis = 140, easing = FastOutLinearInEasing),
+            )
+        }
+        else -> {
+            slideOutHorizontally(
+                animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing),
+                targetOffsetX = { fullWidth -> (-fullWidth * 0.08f).toInt() },
+            ) + fadeOut(
+                animationSpec = tween(durationMillis = 130, easing = FastOutLinearInEasing),
+            ) + scaleOut(
+                targetScale = 0.98f,
+                animationSpec = tween(durationMillis = 180, easing = FastOutLinearInEasing),
+            )
+        }
+    }
 }
 
 @Composable
@@ -138,6 +265,7 @@ private fun AgentsDashboardRoute(
     onOpenChat: () -> Unit,
     onSelectTasks: () -> Unit,
     onSelectSpace: () -> Unit,
+    onOpenGlobalSearch: () -> Unit,
 ) {
     val soloAgentsState by viewModel.soloAgentsState.collectAsStateWithLifecycle()
     val teamAgentsState by viewModel.teamAgentsState.collectAsStateWithLifecycle()
@@ -181,6 +309,7 @@ private fun AgentsDashboardRoute(
         onSelectChat = onOpenChat,
         onSelectTasks = onSelectTasks,
         onSelectSpace = onSelectSpace,
+        onOpenGlobalSearch = onOpenGlobalSearch,
     )
 }
 
@@ -225,6 +354,8 @@ private fun AuthenticatedWorkspace(
     val bannerMessage by viewModel.actionBannerMessage.collectAsStateWithLifecycle()
     val allMemoriesState by viewModel.allMemoriesState.collectAsStateWithLifecycle()
     val embeddingsState by viewModel.embeddingsState.collectAsStateWithLifecycle()
+    val artifactsStateGlobal by viewModel.artifactsState.collectAsStateWithLifecycle()
+    val automationsStateGlobal by viewModel.automationsState.collectAsStateWithLifecycle()
     val autoMemoryGroundingEnabled by viewModel.autoMemoryGroundingEnabled.collectAsStateWithLifecycle()
     val memoryOrganizerState by viewModel.memoryOrganizerUiState.collectAsStateWithLifecycle()
     val memoryExtractionState by viewModel.memoryExtractionState.collectAsStateWithLifecycle()
@@ -243,6 +374,8 @@ private fun AuthenticatedWorkspace(
     val displayName = profile?.displayName?.ifBlank { "Fareed Ahmad" } ?: "Fareed Ahmad"
     val allMemories = (allMemoriesState as? DataUiState.Success)?.data?.items.orEmpty()
     val allEmbeddings = (embeddingsState as? DataUiState.Success)?.data?.items.orEmpty()
+    val allArtifacts = (artifactsStateGlobal as? DataUiState.Success)?.data?.items.orEmpty()
+    val allAutomations = (automationsStateGlobal as? DataUiState.Success)?.data?.items.orEmpty()
     val tasksList = (tasksState as? DataUiState.Success)?.data.orEmpty()
     val pendingApprovalsCount = remember(tasksList) {
         tasksList.count {
@@ -252,6 +385,7 @@ private fun AuthenticatedWorkspace(
 
     var showOnboardingModal by remember { mutableStateOf(false) }
     var showAppearanceModal by remember { mutableStateOf(false) }
+    var showGlobalSearch by remember { mutableStateOf(false) }
     var editingWorkflowRule by remember { mutableStateOf<AutomationRule?>(null) }
     LaunchedEffect(onboardingSeen) {
         if (!onboardingSeen) {
@@ -340,14 +474,43 @@ private fun AuthenticatedWorkspace(
                 )
             },
         ) {
+            val reduceMotion = rememberReduceMotion()
             Box(modifier = Modifier.fillMaxSize()) {
                 NavHost(
                     navController = navController,
                     startDestination = DuaRoutes.HOME,
-                    enterTransition = { fadeIn(animationSpec = tween(220)) },
-                    exitTransition = { fadeOut(animationSpec = tween(220)) },
-                    popEnterTransition = { fadeIn(animationSpec = tween(220)) },
-                    popExitTransition = { fadeOut(animationSpec = tween(220)) },
+                    enterTransition = {
+                        duaEnterTransition(
+                            fromRoute = initialState.destination.route,
+                            toRoute = targetState.destination.route,
+                            isPop = false,
+                            reduceMotion = reduceMotion,
+                        )
+                    },
+                    exitTransition = {
+                        duaExitTransition(
+                            fromRoute = initialState.destination.route,
+                            toRoute = targetState.destination.route,
+                            isPop = false,
+                            reduceMotion = reduceMotion,
+                        )
+                    },
+                    popEnterTransition = {
+                        duaEnterTransition(
+                            fromRoute = initialState.destination.route,
+                            toRoute = targetState.destination.route,
+                            isPop = true,
+                            reduceMotion = reduceMotion,
+                        )
+                    },
+                    popExitTransition = {
+                        duaExitTransition(
+                            fromRoute = initialState.destination.route,
+                            toRoute = targetState.destination.route,
+                            isPop = true,
+                            reduceMotion = reduceMotion,
+                        )
+                    },
                 ) {
                 composable(DuaRoutes.HOME) {
                     HomeScreen(
@@ -391,6 +554,7 @@ private fun AuthenticatedWorkspace(
                         onSendPrompt = viewModel::sendChatMessage,
                         onStopGeneration = viewModel::stopChatGeneration,
                         pendingApprovalsCount = pendingApprovalsCount,
+                        onOpenGlobalSearch = { showGlobalSearch = true },
                     )
                 }
 
@@ -454,6 +618,7 @@ private fun AuthenticatedWorkspace(
                         onRetryPrompt = viewModel::retryLastChatMessage,
                         onLoadOlderMessages = viewModel::loadOlderMessages,
                         onDismissError = viewModel::dismissChatError,
+                        onOpenGlobalSearch = { showGlobalSearch = true },
                     )
                 }
 
@@ -555,6 +720,7 @@ private fun AuthenticatedWorkspace(
                         onRunTask = viewModel::runTaskWithAgent,
                         onStopTaskRun = viewModel::stopTaskExecution,
                         onSaveDeliverableToSpace = viewModel::saveTaskDeliverableToSpace,
+                        onOpenGlobalSearch = { showGlobalSearch = true },
                     )
                 }
 
@@ -568,6 +734,7 @@ private fun AuthenticatedWorkspace(
                         onOpenChat = { navigateSingleTop(DuaRoutes.CHAT) },
                         onSelectTasks = { navigateSingleTop(DuaRoutes.TASKS) },
                         onSelectSpace = { navigateSingleTop(DuaRoutes.SPACE) },
+                        onOpenGlobalSearch = { showGlobalSearch = true },
                     )
                 }
 
@@ -581,6 +748,7 @@ private fun AuthenticatedWorkspace(
                         onOpenChat = { navigateSingleTop(DuaRoutes.CHAT) },
                         onSelectTasks = { navigateSingleTop(DuaRoutes.TASKS) },
                         onSelectSpace = { navigateSingleTop(DuaRoutes.SPACE) },
+                        onOpenGlobalSearch = { showGlobalSearch = true },
                     )
                 }
 
@@ -594,6 +762,7 @@ private fun AuthenticatedWorkspace(
                         onOpenChat = { navigateSingleTop(DuaRoutes.CHAT) },
                         onSelectTasks = { navigateSingleTop(DuaRoutes.TASKS) },
                         onSelectSpace = { navigateSingleTop(DuaRoutes.SPACE) },
+                        onOpenGlobalSearch = { showGlobalSearch = true },
                     )
                 }
 
@@ -713,6 +882,7 @@ private fun AuthenticatedWorkspace(
                         isAiThinking = chatUiState.isStreaming,
                         pendingApprovalsCount = pendingApprovalsCount,
                         onSendVoicePrompt = viewModel::sendChatMessage,
+                        onOpenGlobalSearch = { showGlobalSearch = true },
                     )
                 }
 
@@ -876,6 +1046,58 @@ private fun AuthenticatedWorkspace(
                 onSelectAccentColor = viewModel::setAccentColor,
                 onResetDefault = viewModel::resetAppearanceCustomization,
                 onDismiss = { showAppearanceModal = false },
+            )
+        }
+
+        if (showGlobalSearch) {
+            GlobalSearchSheet(
+                channels = channels,
+                tasks = tasksList,
+                agents = allAgents,
+                memories = allMemories,
+                artifacts = allArtifacts,
+                embeddings = allEmbeddings,
+                automations = allAutomations,
+                onSelectChannel = { channel ->
+                    viewModel.selectChannel(channel.id)
+                    navigateSingleTop(DuaRoutes.CHAT)
+                },
+                onOpenTask = {
+                    navigateSingleTop(DuaRoutes.TASKS)
+                },
+                onOpenAgent = { agent ->
+                    viewModel.launchAgentChat(agent) {
+                        navigateSingleTop(DuaRoutes.CHAT)
+                    }
+                },
+                onOpenMemory = {
+                    navigateSingleTop(DuaRoutes.SPACE)
+                },
+                onOpenArtifact = {
+                    navigateSingleTop(DuaRoutes.SPACE)
+                },
+                onOpenEmbedding = {
+                    navigateSingleTop(DuaRoutes.SPACE)
+                },
+                onOpenAutomation = { rule ->
+                    openWorkflowBuilder(rule)
+                },
+                onNewChatInEverything = {
+                    val root = channels.firstOrNull { it.rootChannel } ?: channels.firstOrNull()
+                    if (root != null) {
+                        viewModel.selectChannel(root.id)
+                    }
+                    navigateSingleTop(DuaRoutes.CHAT)
+                },
+                onOpenTasksScreen = { navigateSingleTop(DuaRoutes.TASKS) },
+                onOpenSpaceScreen = { navigateSingleTop(DuaRoutes.SPACE) },
+                onOpenAgentsScreen = { navigateSingleTop(DuaRoutes.AGENTS) },
+                onOpenWorkflowBuilder = { openWorkflowBuilder(null) },
+                onOpenAnalytics = { navigateSingleTop(DuaRoutes.ANALYTICS) },
+                onOpenComputer = { navigateSingleTop(DuaRoutes.COMPUTER) },
+                onOpenAppearance = { showAppearanceModal = true },
+                onOpenSettings = { navigateSingleTop(DuaRoutes.SETTINGS) },
+                onDismiss = { showGlobalSearch = false },
             )
         }
     }

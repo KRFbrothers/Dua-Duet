@@ -167,7 +167,7 @@ fun DuaButton(
             contentPadding = contentPadding,
             colors = ButtonDefaults.buttonColors(
                 containerColor = colors.statusError,
-                contentColor = OnAccentWhite,
+                contentColor = if (colors.isDark) colors.canvasBg else OnAccentWhite,
             ),
             modifier = minHeightModifier,
         ) { content() }

@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -115,7 +116,7 @@ fun ChannelsDrawerSheet(
     ModalDrawerSheet(
         drawerContainerColor = colors.canvasBg,
         drawerContentColor = colors.textPrimary,
-        modifier = Modifier.width(312.dp),
+        modifier = Modifier.widthIn(min = 264.dp, max = 320.dp),
     ) {
         Column(
             modifier = Modifier
@@ -265,6 +266,7 @@ fun ChannelsDrawerSheet(
                                         Row(
                                             modifier = Modifier
                                                 .weight(1f)
+                                                .minimumInteractiveComponentSize()
                                                 .clip(RoundedCornerShape(18.dp))
                                                 .background(if (selected) colors.surfaceMuted else Color.Transparent)
                                                 .border(
@@ -524,6 +526,7 @@ private fun DrawerDestinationRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .minimumInteractiveComponentSize()
             .clip(RoundedCornerShape(18.dp))
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 8.dp, vertical = 10.dp)

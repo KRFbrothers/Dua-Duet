@@ -456,9 +456,10 @@ fun TaskRowItem(
                         Row(
                             modifier = Modifier
                                 .align(Alignment.CenterVertically)
+                                .minimumInteractiveComponentSize()
                                 .clip(RoundedCornerShape(8.dp))
-                                .clickable(onClick = onOpenChannel)
-                                .padding(horizontal = 4.dp, vertical = 2.dp),
+                                .clickable(role = Role.Button, onClick = onOpenChannel)
+                                .padding(horizontal = 6.dp, vertical = 4.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(2.dp),
                         ) {
@@ -534,13 +535,13 @@ fun TaskRowItem(
                                             Icons.Outlined.SmartToy
                                         },
                                         contentDescription = null,
-                                        tint = if (task.assignedTeamAgent) colors.accentPrimary else colors.textSecondary,
+                                        tint = if (task.assignedTeamAgent) colors.accentBrandText else colors.textSecondary,
                                         modifier = Modifier.size(13.dp),
                                     )
                                     Text(
                                         text = task.assignedAgentName,
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-                                        color = if (task.assignedTeamAgent) colors.accentPrimary else colors.textSecondary,
+                                        color = if (task.assignedTeamAgent) colors.accentBrandText else colors.textSecondary,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
                                     )

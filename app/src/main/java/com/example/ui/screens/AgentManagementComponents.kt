@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -61,6 +62,7 @@ import com.example.data.Channel
 import com.example.data.CustomAgent
 import com.example.ui.theme.AnthropicSerifFontFamily
 import com.example.ui.theme.DuaThemeTokens
+import com.example.ui.theme.OnAccentWhite
 
 @Composable
 fun AgentDashboardOverview(
@@ -542,7 +544,7 @@ fun ManageAgentBottomSheet(
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = colors.statusError,
-                        contentColor = colors.onAction,
+                        contentColor = if (colors.isDark) colors.canvasBg else OnAccentWhite,
                     ),
                 ) {
                     Text("Remove")
@@ -707,7 +709,7 @@ fun ManageAutomationBottomSheet(
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = colors.statusError,
-                        contentColor = colors.onAction,
+                        contentColor = if (colors.isDark) colors.canvasBg else OnAccentWhite,
                     ),
                 ) {
                     Text("Delete")
@@ -837,14 +839,20 @@ fun CreateAgentOrAutomationDialog(
                             onClick = { mode = tab },
                             shape = CircleShape,
                             color = if (active) colors.accentPrimary else colors.surfaceMuted,
-                            modifier = Modifier.minimumInteractiveComponentSize(),
+                            modifier = Modifier
+                                .minimumInteractiveComponentSize()
+                                .heightIn(min = 48.dp),
                         ) {
-                            Text(
-                                text = tab.title,
-                                style = MaterialTheme.typography.labelMedium,
-                                color = if (active) colors.onAccentPrimary else colors.textSecondary,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-                            )
+                            Box(
+                                modifier = Modifier.padding(horizontal = 10.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    text = tab.title,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = if (active) colors.onAccentPrimary else colors.textSecondary,
+                                )
+                            }
                         }
                     }
                 }
@@ -898,14 +906,20 @@ fun CreateAgentOrAutomationDialog(
                                 onClick = { automationCat = k },
                                 shape = CircleShape,
                                 color = if (active) colors.accentPrimary else colors.surfaceMuted,
-                                modifier = Modifier.minimumInteractiveComponentSize(),
+                                modifier = Modifier
+                                    .minimumInteractiveComponentSize()
+                                    .heightIn(min = 48.dp),
                             ) {
-                                Text(
-                                    text = label,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = if (active) colors.onAccentPrimary else colors.textSecondary,
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                                )
+                                Box(
+                                    modifier = Modifier.padding(horizontal = 14.dp),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Text(
+                                        text = label,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = if (active) colors.onAccentPrimary else colors.textSecondary,
+                                    )
+                                }
                             }
                         }
                     }

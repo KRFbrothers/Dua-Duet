@@ -179,6 +179,7 @@ fun ChatScreen(
     onRetryPrompt: () -> Unit = {},
     onLoadOlderMessages: () -> Unit,
     onDismissError: () -> Unit,
+    onOpenGlobalSearch: () -> Unit = {},
 ) {
     BackHandler(onBack = onBackHome)
 
@@ -577,6 +578,7 @@ fun ChatScreen(
                 },
                 onGridClick = onOpenSpace,
                 onProfileClick = onOpenSettings,
+                onSearchClick = onOpenGlobalSearch,
             )
         }
 
@@ -584,21 +586,31 @@ fun ChatScreen(
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            Color.Transparent,
-                            colors.canvasBg.copy(alpha = 0.94f),
-                            colors.canvasBg,
-                        )
-                    )
-                )
-                .navigationBarsPadding()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(20.dp)
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(
+                                Color.Transparent,
+                                colors.canvasBg.copy(alpha = 0.97f),
+                            )
+                        )
+                    ),
+            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(colors.canvasBg.copy(alpha = 0.97f))
+                    .navigationBarsPadding()
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
             AnimatedVisibility(visible = showQuickSuggestions) {
                 Row(
                     modifier = Modifier
@@ -779,6 +791,7 @@ fun ChatScreen(
                     }
                 },
             )
+            }
         }
     }
 
@@ -1238,39 +1251,43 @@ private fun AssistantChatCard(
                     ) {
                         groundedChips.forEachIndexed { idx, chip ->
                             val isPinned = chip.sourceLabel.equals("Pinned", ignoreCase = true)
-                            Surface(
-                                onClick = { onGroundedMemoryClick(chip.memoryItem) },
-                                shape = CircleShape,
-                                color = if (isPinned) colors.accentSoft else colors.surfaceCard,
-                                border = BorderStroke(
-                                    1.dp,
-                                    if (isPinned) colors.accentPrimary.copy(alpha = 0.28f) else colors.hairlineBorder,
-                                ),
+                            Box(
                                 modifier = Modifier
                                     .minimumInteractiveComponentSize()
-                                    .heightIn(min = 36.dp)
+                                    .clip(CircleShape)
+                                    .clickable(role = Role.Button) { onGroundedMemoryClick(chip.memoryItem) }
                                     .testTag("grounded_chip_${message.id}_$idx")
                                     .semantics {
                                         contentDescription = "Inspect grounded memory ${chip.title}"
                                     },
+                                contentAlignment = Alignment.Center,
                             ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                Surface(
+                                    shape = CircleShape,
+                                    color = if (isPinned) colors.accentSoft else colors.surfaceCard,
+                                    border = BorderStroke(
+                                        1.dp,
+                                        if (isPinned) colors.accentPrimary.copy(alpha = 0.28f) else colors.hairlineBorder,
+                                    ),
                                 ) {
-                                    Icon(
-                                        imageVector = if (isPinned) Icons.Outlined.PushPin else Icons.Outlined.Link,
-                                        contentDescription = null,
-                                        tint = if (isPinned) colors.accentBrandText else colors.textSecondary,
-                                        modifier = Modifier.size(13.dp),
-                                    )
-                                    Text(
-                                        text = "${chip.title} · ${chip.sourceLabel}",
-                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-                                        color = if (isPinned) colors.accentBrandText else colors.textPrimary,
-                                        maxLines = 1,
-                                    )
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                    ) {
+                                        Icon(
+                                            imageVector = if (isPinned) Icons.Outlined.PushPin else Icons.Outlined.Link,
+                                            contentDescription = null,
+                                            tint = if (isPinned) colors.accentBrandText else colors.textSecondary,
+                                            modifier = Modifier.size(13.dp),
+                                        )
+                                        Text(
+                                            text = "${chip.title} · ${chip.sourceLabel}",
+                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
+                                            color = if (isPinned) colors.accentBrandText else colors.textPrimary,
+                                            maxLines = 1,
+                                        )
+                                    }
                                 }
                             }
                         }

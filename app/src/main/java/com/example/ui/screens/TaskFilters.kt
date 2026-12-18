@@ -112,8 +112,8 @@ fun TaskFilterChipsBar(
                 colors = FilterChipDefaults.filterChipColors(
                     containerColor = colors.surfaceMuted,
                     selectedContainerColor = colors.accentSoft,
-                    selectedLabelColor = colors.accentPrimary,
-                    selectedLeadingIconColor = colors.accentPrimary,
+                    selectedLabelColor = colors.accentBrandText,
+                    selectedLeadingIconColor = colors.accentBrandText,
                 ),
                 border = BorderStroke(
                     width = 1.dp,
@@ -151,7 +151,8 @@ fun TaskFilterChipsBar(
                 shape = RoundedCornerShape(999.dp),
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = colors.accentSoft,
-                    selectedLabelColor = colors.accentPrimary,
+                    selectedLabelColor = colors.accentBrandText,
+                    selectedLeadingIconColor = colors.accentBrandText,
                 ),
                 border = BorderStroke(
                     width = 1.dp,
@@ -173,7 +174,8 @@ fun TaskFilterChipsBar(
                 shape = RoundedCornerShape(999.dp),
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = colors.accentSoft,
-                    selectedLabelColor = colors.accentPrimary,
+                    selectedLabelColor = colors.accentBrandText,
+                    selectedLeadingIconColor = colors.accentBrandText,
                 ),
                 border = BorderStroke(
                     width = 1.dp,
