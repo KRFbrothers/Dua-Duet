@@ -1,0 +1,82 @@
+{
+  "families": {
+    "sans": {
+      "name": "Anthropic Sans",
+      "file": "fonts/anthropic_sans.ttf",
+      "italic": "fonts/anthropic_sans_italic.ttf",
+      "role": "UI / body"
+    },
+    "serif": {
+      "name": "Anthropic Serif",
+      "file": "fonts/anthropic_serif.ttf",
+      "italic": "fonts/anthropic_serif_italic.ttf",
+      "role": "editorial / headings"
+    },
+    "mono": {
+      "name": "JetBrains Mono",
+      "file": "fonts/jetbrains_mono.ttf",
+      "role": "code"
+    },
+    "app": {
+      "name": "App Text",
+      "file": "fonts/app_text.ttf",
+      "role": "system fallback"
+    }
+  },
+  "scale": [
+    {
+      "token": "text-xs",
+      "size": 12,
+      "line": 16,
+      "weight": 400
+    },
+    {
+      "token": "text-sm",
+      "size": 14,
+      "line": 20,
+      "weight": 400
+    },
+    {
+      "token": "text-base",
+      "size": 16,
+      "line": 24,
+      "weight": 400
+    },
+    {
+      "token": "text-lg",
+      "size": 18,
+      "line": 28,
+      "weight": 500
+    },
+    {
+      "token": "text-xl",
+      "size": 20,
+      "line": 28,
+      "weight": 500
+    },
+    {
+      "token": "text-2xl",
+      "size": 24,
+      "line": 32,
+      "weight": 600
+    },
+    {
+      "token": "text-3xl",
+      "size": 30,
+      "line": 36,
+      "weight": 600
+    },
+    {
+      "token": "text-4xl",
+      "size": 36,
+      "line": 40,
+      "weight": 700
+    }
+  ],
+  "weights": [
+    400,
+    500,
+    600,
+    700
+  ]
+}

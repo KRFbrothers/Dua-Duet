@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aibo Design System</title>
+<link rel="stylesheet" href="tokens/tokens.css">
+<link rel="stylesheet" href="fonts/aibo-icons.css">
+<link rel="stylesheet" href="styles/components.css">
+<style>
+  @font-face { font-family:'Anthropic Sans'; src:url('fonts/anthropic_sans.ttf'); font-weight:400; }
+  @font-face { font-family:'Anthropic Serif'; src:url('fonts/anthropic_serif.ttf'); font-weight:400; }
+  @font-face { font-family:'JetBrains Mono'; src:url('fonts/jetbrains_mono.ttf'); font-weight:400; }
+  @font-face { font-family:'Aibo Icons'; src:url('fonts/aibo-icons.ttf') format('truetype'); font-weight:400; font-style:normal; font-display:block; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--color-brand-paper); color:var(--color-brand-ink);
+         font-family:var(--font-sans); -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:1180px; margin:0 auto; padding:56px 28px 96px; }
+  header.hero { border-bottom:1px solid var(--color-neutral-200); padding-bottom:36px; margin-bottom:48px; }
+  .eyebrow { font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+             color:var(--color-brand-clay-text); font-weight:600; }
+  h1 { font-family:var(--font-serif); font-size:52px; line-height:1.05; margin:14px 0 12px;
+       letter-spacing:-.02em; }
+  .lede { font-size:18px; line-height:1.6; color:var(--color-neutral-700); max-width:640px; }
+  .stats { display:flex; gap:36px; margin-top:28px; flex-wrap:wrap; }
+  .stat b { display:block; font-size:30px; font-family:var(--font-serif); }
+  .stat span { font-size:13px; color:var(--color-text-muted); }
+  h2 { font-family:var(--font-serif); font-size:30px; margin:64px 0 8px; letter-spacing:-.01em; }
+  h2:first-of-type { margin-top:0; }
+  .sub { color:var(--color-text-muted); font-size:14px; margin:0 0 24px; }
+  h3 { font-size:15px; margin:0 0 14px; font-weight:600; }
+  h3 em { font-style:normal; color:var(--color-text-subtle); font-weight:400; margin-left:6px; }
+  .sw-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; }
+  .sw { border:1px solid var(--color-border-strong); border-radius:12px; overflow:hidden;
+        background:#fff; }
+  .chip { height:64px; }
+  .sw-meta { padding:9px 11px; display:flex; flex-direction:column; gap:2px; }
+  .sw-meta b { font-size:12px; font-weight:600; }
+  .sw-meta span { font-size:11px; color:var(--color-text-muted); font-family:var(--font-mono); }
+  .type-row { display:flex; align-items:baseline; gap:20px; padding:12px 0;
+              border-bottom:1px solid var(--color-neutral-200); }
+  .type-token { width:90px; font-family:var(--font-mono); font-size:12px;
+                color:var(--color-text-muted); flex:none; }
+  .type-meta { margin-left:auto; font-family:var(--font-mono); font-size:11px;
+               color:var(--color-text-subtle); flex:none; }
+  .sp-row { display:flex; align-items:center; gap:16px; padding:7px 0; }
+  .sp-token { width:90px; font-family:var(--font-mono); font-size:12px; color:var(--color-text-muted); }
+  .sp-bar { height:14px; background:var(--color-brand-clay-text); border-radius:3px; }
+  .sp-val { font-family:var(--font-mono); font-size:11px; color:var(--color-text-subtle); }
+  .rad-grid { display:flex; gap:22px; flex-wrap:wrap; }
+  .rad { text-align:center; font-size:11px; color:var(--color-text-muted); }
+  .rad-box { width:64px; height:64px; background:var(--color-neutral-200);
+             border:1px solid var(--color-border-on-fill); margin-bottom:8px; }
+  .icon-block { margin-bottom:34px; }
+  .icon-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:10px; }
+  .ic { display:flex; flex-direction:column; align-items:center; gap:7px; padding:12px 6px;
+        border:1px solid var(--color-border-strong); border-radius:10px; background:#fff; }
+  .ic img { width:24px; height:24px; }
+
+  /* Icon font stylesheet lives in fonts/aibo-icons.css */
+
+  .ic span { font-size:10px; color:var(--color-text-muted); text-align:center;
+             word-break:break-word; line-height:1.25; }
+  .ill-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; }
+  .ill { border:1px solid var(--color-border-strong); border-radius:12px; background:#fff;
+         padding:10px; text-align:center; }
+  .ill img { width:100%; height:110px; object-fit:contain; }
+  .ill span { display:block; font-size:10px; color:var(--color-text-muted); margin-top:6px;
+              word-break:break-word; }
+  .font-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+  .font-card { border:1px solid var(--color-border-strong); border-radius:12px; background:#fff;
+               padding:18px; }
+  .font-name { font-weight:600; font-size:15px; }
+  .font-role { font-size:12px; color:var(--color-text-muted); margin:2px 0 12px; }
+  .font-sample { font-size:20px; margin-bottom:10px; }
+  .font-card code { font-family:var(--font-mono); font-size:11px; color:var(--color-text-subtle); }
+  .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--color-neutral-200); }
+  th { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--color-text-muted); }
+  code { font-family:var(--font-mono); font-size:12px; }
+  footer { margin-top:72px; padding-top:24px; border-top:1px solid var(--color-neutral-200);
+           font-size:12px; color:var(--color-text-muted); }
+
+  /* ---- Dark theme ---- */
+  :root[data-theme="dark"] {
+    --color-brand-paper: #141413;
+    --color-brand-ink: #FAF9F5;
+    --color-neutral-0: #1E1E1C;
+    --color-neutral-50: #1E1E1C;
+    --color-neutral-100: #262624;
+    --color-neutral-150: #2C2C29;
+    --color-neutral-200: #3A3A37;
+    --color-neutral-300: #4A4A46;
+    --color-neutral-400: #8A8A86;
+    --color-neutral-500: #ADADB1;
+    --color-neutral-700: #D6D4CE;
+    --color-neutral-800: #E8E6E0;
+    --color-neutral-900: #FAF9F5;
+    --color-brand-clay: #FFA359;
+    --color-brand-clay-dark: #FF8A4C;
+    /* WCAG AA verified dark values */
+    --color-text-muted: #ADADB1;      /* 8.24:1 on ink, 7.47:1 on card */
+    --color-text-subtle: #8A8A86;     /* 5.32:1 on ink, 4.82:1 on card */
+    --color-border-strong: #696964;   /* 3.34:1 on ink, 3.03:1 on card */
+    --color-border-on-fill: #84847E;  /* 3.03:1 on neutral-200 fill */
+    --color-brand-clay-text: #FFA359; /* 9.34:1 on ink */
+    --color-error-text: #FF9A9A;      /* 9.08:1 on ink */
+    --color-success-text: #7FE39A;    /* 11.72:1 on ink */
+    --color-warning-text: #FFD452;    /* 12.98:1 on ink */
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --color-brand-paper: #141413;
+      --color-brand-ink: #FAF9F5;
+      --color-neutral-0: #1E1E1C;
+      --color-neutral-50: #1E1E1C;
+      --color-neutral-100: #262624;
+      --color-neutral-150: #2C2C29;
+      --color-neutral-200: #3A3A37;
+      --color-neutral-300: #4A4A46;
+      --color-neutral-400: #8A8A86;
+      --color-neutral-500: #ADADB1;
+      --color-neutral-700: #D6D4CE;
+      --color-neutral-800: #E8E6E0;
+      --color-neutral-900: #FAF9F5;
+      --color-brand-clay: #FFA359;
+      --color-brand-clay-dark: #FF8A4C;
+      --color-text-muted: #ADADB1;
+      --color-text-subtle: #8A8A86;
+      --color-border-strong: #696964;
+      --color-border-on-fill: #84847E;
+      --color-brand-clay-text: #FFA359;
+      --color-error-text: #FF9A9A;
+      --color-success-text: #7FE39A;
+      --color-warning-text: #FFD452;
+    }
+  }
+  .theme-toggle {
+    position:fixed; top:18px; right:18px; z-index:10;
+    display:inline-flex; align-items:center; gap:8px;
+    padding:8px 14px; border-radius:999px; cursor:pointer;
+    border:1px solid var(--color-border-strong);
+    background:var(--color-neutral-0); color:var(--color-brand-ink);
+    font-family:var(--font-sans); font-size:12px; font-weight:600;
+    box-shadow:var(--shadow-sm);
+  }
+  .theme-toggle:hover { border-color:var(--color-brand-clay); }
+  .theme-toggle:focus-visible { outline:2px solid var(--color-brand-clay); outline-offset:2px; }
+  .ic, .sw, .ill, .font-card { background:var(--color-neutral-0); }
+
+  /* ---- Component showcase ---- */
+  .demo-row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .demo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .demo-stack { display:flex; flex-direction:column; gap:10px; }
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+  <span id="themeIcon">◐</span><span id="themeLabel">Dark</span>
+</button>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  var label = document.getElementById('themeLabel');
+  var icon = document.getElementById('themeIcon');
+  function apply(theme) {
+    if (theme === 'dark' || theme === 'light') root.setAttribute('data-theme', theme);
+    else root.removeAttribute('data-theme');
+    var isDark = theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    label.textContent = isDark ? 'Light' : 'Dark';
+    icon.textContent = isDark ? '☀' : '◐';
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('aibo-theme'); } catch (e) {}
+  apply(saved);
+  btn.addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur === 'dark' || (!cur && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = isDark ? 'light' : 'dark';
+    try { localStorage.setItem('aibo-theme', next); } catch (e) {}
+    apply(next);
+  });
+})();
+</script>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Design System</div>
+    <h1>Aibo Design System</h1>
+    <p class="lede"><a href="components.html" style="font-weight:600">Open the standalone component preview →</a></p>
+    <p class="lede">A clean, organized design system extracted from the app's raw asset dump —
+       standard SVG icons, design tokens, fonts, illustrations and reusable styles.</p>
+    <div class="stats">
+      <div class="stat"><b>240</b><span>icons</span></div>
+      <div class="stat"><b>18</b><span>style tokens</span></div>
+      <div class="stat"><b>4</b><span>font files</span></div>
+      <div class="stat"><b>17</b><span>illustrations</span></div>
+      <div class="stat"><b>13</b><span>junk removed</span></div>
+    </div>
+  </header>
+
+  <h2>Color</h2>
+  <p class="sub">Brand, accent, neutral and semantic palettes — all as CSS custom properties.</p>
+  <h3>Brand</h3><div class="sw-grid"><div class="sw"><div class="chip" style="background:#D97757"></div><div class="sw-meta"><b>clay</b><span>#D97757</span></div></div><div class="sw"><div class="chip" style="background:#BF360C"></div><div class="sw-meta"><b>clay-dark</b><span>#BF360C</span></div></div><div class="sw"><div class="chip" style="background:#FFA359"></div><div class="sw-meta"><b>ember</b><span>#FFA359</span></div></div><div class="sw"><div class="chip" style="background:#D47628"></div><div class="sw-meta"><b>amber</b><span>#D47628</span></div></div><div class="sw"><div class="chip" style="background:#141413"></div><div class="sw-meta"><b>ink</b><span>#141413</span></div></div><div class="sw"><div class="chip" style="background:#FAF9F5"></div><div class="sw-meta"><b>paper</b><span>#FAF9F5</span></div></div></div>
+  <h3 style="margin-top:28px">Accent</h3><div class="sw-grid"><div class="sw"><div class="chip" style="background:#1A85D4"></div><div class="sw-meta"><b>blue</b><span>#1A85D4</span></div></div><div class="sw"><div class="chip" style="background:#69B1FF"></div><div class="sw-meta"><b>blue-light</b><span>#69B1FF</span></div></div><div class="sw"><div class="chip" style="background:#693ACF"></div><div class="sw-meta"><b>violet</b><span>#693ACF</span></div></div><div class="sw"><div class="chip" style="background:#9D6AFB"></div><div class="sw-meta"><b>violet-light</b><span>#9D6AFB</span></div></div><div class="sw"><div class="chip" style="background:#17A5AF"></div><div class="sw-meta"><b>teal</b><span>#17A5AF</span></div></div><div class="sw"><div class="chip" style="background:#64D1DB"></div><div class="sw-meta"><b>teal-light</b><span>#64D1DB</span></div></div><div class="sw"><div class="chip" style="background:#199F43"></div><div class="sw-meta"><b>green</b><span>#199F43</span></div></div><div class="sw"><div class="chip" style="background:#5ECC71"></div><div class="sw-meta"><b>green-light</b><span>#5ECC71</span></div></div><div class="sw"><div class="chip" style="background:#D32A61"></div><div class="sw-meta"><b>pink</b><span>#D32A61</span></div></div><div class="sw"><div class="chip" style="background:#FF678D"></div><div class="sw-meta"><b>pink-light</b><span>#FF678D</span></div></div><div class="sw"><div class="chip" style="background:#A631BE"></div><div class="sw-meta"><b>magenta</b><span>#A631BE</span></div></div><div class="sw"><div class="chip" style="background:#D568EA"></div><div class="sw-meta"><b>magenta-light</b><span>#D568EA</span></div></div><div class="sw"><div class="chip" style="background:#D52C36"></div><div class="sw-meta"><b>red</b><span>#D52C36</span></div></div><div class="sw"><div class="chip" style="background:#FF6762"></div><div class="sw-meta"><b>red-light</b><span>#FF6762</span></div></div><div class="sw"><div class="chip" style="background:#D5A910"></div><div class="sw-meta"><b>yellow</b><span>#D5A910</span></div></div><div class="sw"><div class="chip" style="background:#FFD452"></div><div class="sw-meta"><b>yellow-light</b><span>#FFD452</span></div></div></div>
+  <h3 style="margin-top:28px">Neutral</h3><div class="sw-grid"><div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="sw-meta"><b>0</b><span>#FFFFFF</span></div></div><div class="sw"><div class="chip" style="background:#FEFEFE"></div><div class="sw-meta"><b>50</b><span>#FEFEFE</span></div></div><div class="sw"><div class="chip" style="background:#F5F5F5"></div><div class="sw-meta"><b>100</b><span>#F5F5F5</span></div></div><div class="sw"><div class="chip" style="background:#F1F1F1"></div><div class="sw-meta"><b>150</b><span>#F1F1F1</span></div></div><div class="sw"><div class="chip" style="background:#ECEAE7"></div><div class="sw-meta"><b>200</b><span>#ECEAE7</span></div></div><div class="sw"><div class="chip" style="background:#E3DACC"></div><div class="sw-meta"><b>300</b><span>#E3DACC</span></div></div><div class="sw"><div class="chip" style="background:#ADADB1"></div><div class="sw-meta"><b>400</b><span>#ADADB1</span></div></div><div class="sw"><div class="chip" style="background:#84848A"></div><div class="sw-meta"><b>500</b><span>#84848A</span></div></div><div class="sw"><div class="chip" style="background:#444746"></div><div class="sw-meta"><b>700</b><span>#444746</span></div></div><div class="sw"><div class="chip" style="background:#263238"></div><div class="sw-meta"><b>800</b><span>#263238</span></div></div><div class="sw"><div class="chip" style="background:#141413"></div><div class="sw-meta"><b>900</b><span>#141413</span></div></div><div class="sw"><div class="chip" style="background:#000000"></div><div class="sw-meta"><b>1000</b><span>#000000</span></div></div></div>
+  <h3 style="margin-top:28px">Semantic</h3><div class="sw-grid"><div class="sw"><div class="chip" style="background:#199F43"></div><div class="sw-meta"><b>success</b><span>#199F43</span></div></div><div class="sw"><div class="chip" style="background:#D5A910"></div><div class="sw-meta"><b>warning</b><span>#D5A910</span></div></div><div class="sw"><div class="chip" style="background:#D52C36"></div><div class="sw-meta"><b>error</b><span>#D52C36</span></div></div><div class="sw"><div class="chip" style="background:#1A85D4"></div><div class="sw-meta"><b>info</b><span>#1A85D4</span></div></div></div>
+
+  <h2>Typography</h2>
+  <p class="sub">Anthropic Sans for UI, Anthropic Serif for editorial, JetBrains Mono for code.</p>
+  <div class="font-grid">
+    <div class="font-card"><div class="font-name">Anthropic Sans</div><div class="font-role">UI / body</div><div class="font-sample" style="font-family:var(--font-sans)">The quick brown fox</div><code>fonts/anthropic_sans.ttf</code></div>
+    <div class="font-card"><div class="font-name">Anthropic Serif</div><div class="font-role">editorial / headings</div><div class="font-sample" style="font-family:var(--font-serif)">The quick brown fox</div><code>fonts/anthropic_serif.ttf</code></div>
+    <div class="font-card"><div class="font-name">JetBrains Mono</div><div class="font-role">code</div><div class="font-sample" style="font-family:var(--font-mono)">The quick brown fox</div><code>fonts/jetbrains_mono.ttf</code></div>
+    <div class="font-card"><div class="font-name">App Text</div><div class="font-role">system fallback</div><div class="font-sample" style="font-family:var(--font-sans)">The quick brown fox</div><code>fonts/app_text.ttf</code></div>
+  </div>
+  <h3 style="margin-top:32px">Type scale</h3>
+  <div class="type-row"><span class="type-token">text-xs</span><span style="font-size:12px;line-height:16px;font-weight:400">The quick brown fox jumps over the lazy dog</span><span class="type-meta">12 / 16 · 400</span></div><div class="type-row"><span class="type-token">text-sm</span><span style="font-size:14px;line-height:20px;font-weight:400">The quick brown fox jumps over the lazy dog</span><span class="type-meta">14 / 20 · 400</span></div><div class="type-row"><span class="type-token">text-base</span><span style="font-size:16px;line-height:24px;font-weight:400">The quick brown fox jumps over the lazy dog</span><span class="type-meta">16 / 24 · 400</span></div><div class="type-row"><span class="type-token">text-lg</span><span style="font-size:18px;line-height:28px;font-weight:500">The quick brown fox jumps over the lazy dog</span><span class="type-meta">18 / 28 · 500</span></div><div class="type-row"><span class="type-token">text-xl</span><span style="font-size:20px;line-height:28px;font-weight:500">The quick brown fox jumps over the lazy dog</span><span class="type-meta">20 / 28 · 500</span></div><div class="type-row"><span class="type-token">text-2xl</span><span style="font-size:24px;line-height:32px;font-weight:600">The quick brown fox jumps over the lazy dog</span><span class="type-meta">24 / 32 · 600</span></div><div class="type-row"><span class="type-token">text-3xl</span><span style="font-size:30px;line-height:36px;font-weight:600">The quick brown fox jumps over the lazy dog</span><span class="type-meta">30 / 36 · 600</span></div><div class="type-row"><span class="type-token">text-4xl</span><span style="font-size:36px;line-height:40px;font-weight:700">The quick brown fox jumps over the lazy dog</span><span class="type-meta">36 / 40 · 700</span></div>
+
+  <h2>Spacing &amp; shape</h2>
+  <p class="sub">4px base unit, consistent radii and stroke weights.</p>
+  <h3>Spacing</h3><div class="sp-row"><span class="sp-token">space-1</span><div class="sp-bar" style="width:4px"></div><span class="sp-val">4px</span></div><div class="sp-row"><span class="sp-token">space-2</span><div class="sp-bar" style="width:8px"></div><span class="sp-val">8px</span></div><div class="sp-row"><span class="sp-token">space-3</span><div class="sp-bar" style="width:12px"></div><span class="sp-val">12px</span></div><div class="sp-row"><span class="sp-token">space-4</span><div class="sp-bar" style="width:16px"></div><span class="sp-val">16px</span></div><div class="sp-row"><span class="sp-token">space-6</span><div class="sp-bar" style="width:24px"></div><span class="sp-val">24px</span></div><div class="sp-row"><span class="sp-token">space-8</span><div class="sp-bar" style="width:32px"></div><span class="sp-val">32px</span></div><div class="sp-row"><span class="sp-token">space-12</span><div class="sp-bar" style="width:48px"></div><span class="sp-val">48px</span></div><div class="sp-row"><span class="sp-token">space-16</span><div class="sp-bar" style="width:64px"></div><span class="sp-val">64px</span></div>
+  <h3 style="margin-top:28px">Radii</h3><div class="rad-grid"><div class="rad"><div class="rad-box" style="border-radius:4px"></div><span>radius-sm · 4px</span></div><div class="rad"><div class="rad-box" style="border-radius:5px"></div><span>radius-md · 5px</span></div><div class="rad"><div class="rad-box" style="border-radius:6px"></div><span>radius-lg · 6px</span></div><div class="rad"><div class="rad-box" style="border-radius:10px"></div><span>radius-xl · 10px</span></div><div class="rad"><div class="rad-box" style="border-radius:16px"></div><span>radius-2xl · 16px</span></div><div class="rad"><div class="rad-box" style="border-radius:9999px"></div><span>radius-full · 9999px</span></div></div>
+
+
+  <h2>Components</h2>
+  <p class="sub">Live examples built from <code>styles/components.css</code> + <code>tokens/tokens.css</code>. Every component follows the theme toggle.</p>
+
+  <h3>Buttons</h3>
+  <div class="demo-row">
+    <button class="btn btn--primary" type="button">Primary</button>
+    <button class="btn btn--secondary" type="button">Secondary</button>
+    <button class="btn btn--ghost" type="button">Ghost</button>
+    <button class="btn btn--danger" type="button">Danger</button>
+    <button class="btn btn--primary" type="button" disabled>Disabled</button>
+    <button class="btn btn--primary btn--sm" type="button">Small</button>
+    <button class="btn btn--primary btn--lg" type="button">Large</button>
+    <button class="btn btn--secondary btn--icon" type="button" aria-label="Add"><i class="ai ai-ui__edit" aria-hidden="true"></i></button>
+  </div>
+
+  <h3 style="margin-top:28px">Form fields</h3>
+  <div class="demo-grid">
+    <div class="field">
+      <label class="field__label" for="demo-name">Name</label>
+      <input class="input" id="demo-name" type="text" placeholder="e.g. Aibo workspace">
+      <span class="field__hint">Shown in the sidebar.</span>
+    </div>
+    <div class="field">
+      <label class="field__label" for="demo-email">Email</label>
+      <input class="input input--error" id="demo-email" type="email" value="not-an-email" aria-invalid="true">
+      <span class="field__error">Enter a valid email address.</span>
+    </div>
+    <div class="field">
+      <label class="field__label" for="demo-role">Role</label>
+      <select class="select" id="demo-role">
+        <option>Owner</option><option>Editor</option><option>Viewer</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="field__label" for="demo-note">Note</label>
+      <textarea class="textarea" id="demo-note" placeholder="Write a note…"></textarea>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px">Form validation states</h3>
+  <p class="sub">Error, success, warning and disabled states — the state class colours the control, the message and the icon together. Messages use <code>role="alert"</code> / <code>aria-describedby</code>.</p>
+  <div class="demo-grid">
+    <div class="field field--error">
+      <label class="field__label" for="val-email">Email <span class="field__required" aria-hidden="true">*</span></label>
+      <div class="input-wrap input-wrap--error">
+        <i class="ai ai-ui__globe input-wrap__icon" aria-hidden="true"></i>
+        <input class="input input--error" id="val-email" type="email" value="not-an-email" aria-invalid="true" aria-describedby="val-email-msg" required>
+      </div>
+      <span class="field__msg field__error" id="val-email-msg" role="alert"><i class="ai ai-notifications__block" aria-hidden="true"></i>Enter a valid email address.</span>
+    </div>
+    <div class="field field--success">
+      <label class="field__label" for="val-user">Username</label>
+      <div class="input-wrap input-wrap--success">
+        <i class="ai ai-ui__user_circle input-wrap__icon" aria-hidden="true"></i>
+        <input class="input input--success" id="val-user" type="text" value="aibo_team" aria-describedby="val-user-msg">
+      </div>
+      <span class="field__msg field__success" id="val-user-msg"><i class="ai ai-ui__ticked_lines" aria-hidden="true"></i>Username is available.</span>
+    </div>
+    <div class="field field--warning">
+      <label class="field__label" for="val-pass">Password</label>
+      <div class="input-wrap input-wrap--warning input-wrap--suffix">
+        <i class="ai ai-ui__ic_passkey input-wrap__icon" aria-hidden="true"></i>
+        <input class="input input--warning" id="val-pass" type="password" value="abc12345" aria-describedby="val-pass-msg">
+        <span class="input-wrap__suffix">8/12</span>
+      </div>
+      <span class="field__msg field__warning" id="val-pass-msg"><i class="ai ai-notifications__line_drop" aria-hidden="true"></i>Weak — add a symbol or a longer phrase.</span>
+    </div>
+    <div class="field">
+      <label class="field__label" for="val-disabled">Workspace ID</label>
+      <input class="input" id="val-disabled" type="text" value="ws_8f2a91" disabled>
+      <span class="field__hint">Assigned automatically — cannot be changed.</span>
+    </div>
+    <div class="field field--error">
+      <label class="field__label" for="val-role">Role</label>
+      <select class="select select--error" id="val-role" aria-invalid="true" aria-describedby="val-role-msg">
+        <option value="">Choose a role…</option><option>Owner</option><option>Editor</option>
+      </select>
+      <span class="field__msg field__error" id="val-role-msg" role="alert"><i class="ai ai-notifications__block" aria-hidden="true"></i>Select a role to continue.</span>
+    </div>
+    <div class="field field--error">
+      <label class="field__label" for="val-note">Note</label>
+      <textarea class="textarea textarea--error" id="val-note" aria-invalid="true" aria-describedby="val-note-msg" placeholder="Write a note…"></textarea>
+      <div class="field__row">
+        <span class="field__msg field__error" id="val-note-msg" role="alert"><i class="ai ai-notifications__block" aria-hidden="true"></i>This field is required.</span>
+        <span class="field__counter">0 / 200</span>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field__label" for="val-terms">Terms</label>
+      <label class="check check--error"><input type="checkbox" id="val-terms" aria-invalid="true" aria-describedby="val-terms-msg"> I accept the terms</label>
+      <span class="field__msg field__error" id="val-terms-msg" role="alert"><i class="ai ai-notifications__block" aria-hidden="true"></i>You must accept the terms.</span>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px">Cards</h3>
+  <div class="demo-grid">
+    <div class="card card--hover">
+      <h4 class="card__title">Project brief</h4>
+      <p class="card__body">A short description of the card content, using the body text token.</p>
+      <div class="card__footer">
+        <button class="btn btn--primary btn--sm" type="button">Open</button>
+        <button class="btn btn--ghost btn--sm" type="button">Dismiss</button>
+      </div>
+    </div>
+    <div class="card">
+      <h4 class="card__title">Usage</h4>
+      <p class="card__body">Cards use <code>--radius-2xl</code>, <code>--shadow-sm</code> and the accessible border token.</p>
+      <div class="card__footer">
+        <span class="badge badge--success">Ready</span>
+        <span class="badge badge--info">v6</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px">Badges</h3>
+  <div class="demo-row">
+    <span class="badge">Neutral</span>
+    <span class="badge badge--success">Success</span>
+    <span class="badge badge--warning">Warning</span>
+    <span class="badge badge--error">Error</span>
+    <span class="badge badge--info">Info</span>
+  </div>
+
+  <h3 style="margin-top:28px">Alerts</h3>
+  <div class="demo-stack">
+    <div class="alert alert--success"><i class="ai ai-ui__ticked_lines alert__icon" aria-hidden="true"></i><div><p class="alert__title">Saved</p><p class="alert__text">Your changes were stored.</p></div></div>
+    <div class="alert alert--warning"><i class="ai ai-notifications__line_drop alert__icon" aria-hidden="true"></i><div><p class="alert__title">Heads up</p><p class="alert__text">This action can't be undone.</p></div></div>
+    <div class="alert alert--error"><i class="ai ai-notifications__block alert__icon" aria-hidden="true"></i><div><p class="alert__title">Something went wrong</p><p class="alert__text">Check your connection and try again.</p></div></div>
+    <div class="alert alert--info"><i class="ai ai-ui__globe alert__icon" aria-hidden="true"></i><div><p class="alert__title">New</p><p class="alert__text">Dark mode is now available.</p></div></div>
+  </div>
+
+  <h3 style="margin-top:28px">Tabs</h3>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" type="button">Overview</button>
+    <button class="tab" role="tab" aria-selected="false" type="button">Activity</button>
+    <button class="tab" role="tab" aria-selected="false" type="button">Settings</button>
+  </div>
+
+  <h3 style="margin-top:28px">Avatars, toggles &amp; controls</h3>
+  <div class="demo-row">
+    <span class="avatar avatar--sm">AB</span>
+    <span class="avatar">AB</span>
+    <span class="avatar avatar--lg">AB</span>
+    <span class="avatar avatar--neutral">AB</span>
+    <label class="switch"><input type="checkbox" checked><span class="switch__track"></span><span>Notifications</span></label>
+    <label class="check"><input type="checkbox" checked> Remember me</label>
+    <label class="check"><input type="radio" name="demo-radio" checked> Option A</label>
+    <label class="check"><input type="radio" name="demo-radio"> Option B</label>
+    <span class="tooltip"><button class="btn btn--secondary btn--sm" type="button">Hover me</button><span class="tooltip__bubble">Tooltip text</span></span>
+  </div>
+
+  <h3 style="margin-top:28px">Progress, skeleton &amp; list</h3>
+  <div class="demo-grid">
+    <div>
+      <div class="progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"><div class="progress__bar" style="width:64%"></div></div>
+      <p class="sub" style="margin:8px 0 0">64% complete</p>
+    </div>
+    <div class="demo-stack">
+      <div class="skeleton" style="width:80%"></div>
+      <div class="skeleton" style="width:60%"></div>
+      <div class="skeleton" style="width:70%"></div>
+    </div>
+    <ul class="list">
+      <li class="list__item"><i class="ai ai-ui__file" aria-hidden="true"></i> design-system.zip</li>
+      <li class="list__item"><i class="ai ai-ui__code" aria-hidden="true"></i> tokens.css</li>
+      <li class="list__item"><i class="ai ai-ui__globe" aria-hidden="true"></i> preview.html</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:28px">Icon sizes</h3>
+  <div class="demo-row">
+    <i class="ai ai--sm ai-ui__code" aria-hidden="true"></i>
+    <i class="ai ai--md ai-ui__code" aria-hidden="true"></i>
+    <i class="ai ai--lg ai-ui__code" aria-hidden="true"></i>
+    <i class="ai ai--xl ai-ui__code" aria-hidden="true"></i>
+  </div>
+
+  <h2>Icons</h2>
+  <p class="sub">240 icons rendered from the Aibo Icons font (aibo-icons.ttf) across 16 categories.</p>
+  <section class="icon-block"><h3>Branding <em>1</em></h3><div class="icon-grid"><div class="ic" title="branding"><i class="ai ai-branding__branding" aria-hidden="true"></i><span>branding</span></div></div></section>
+<section class="icon-block"><h3>Brand link marks <em>8</em></h3><div class="icon-grid"><div class="ic" title="chrome"><i class="ai ai-brands__chrome" aria-hidden="true"></i><span>chrome</span></div><div class="ic" title="gmail"><i class="ai ai-brands__gmail" aria-hidden="true"></i><span>gmail</span></div><div class="ic" title="google_calendar"><i class="ai ai-brands__google_calendar" aria-hidden="true"></i><span>google_calendar</span></div><div class="ic" title="google_drive"><i class="ai ai-brands__google_drive" aria-hidden="true"></i><span>google_drive</span></div><div class="ic" title="linear"><i class="ai ai-brands__linear" aria-hidden="true"></i><span>linear</span></div><div class="ic" title="notion"><i class="ai ai-brands__notion" aria-hidden="true"></i><span>notion</span></div><div class="ic" title="outlook"><i class="ai ai-brands__outlook" aria-hidden="true"></i><span>outlook</span></div><div class="ic" title="slack"><i class="ai ai-brands__slack" aria-hidden="true"></i><span>slack</span></div></div></section>
+<section class="icon-block"><h3>Brand logos <em>4</em></h3><div class="icon-grid"><div class="ic" title="365_logo"><i class="ai ai-brands__365_logo" aria-hidden="true"></i><span>365_logo</span></div><div class="ic" title="google_docs"><i class="ai ai-brands__google_docs" aria-hidden="true"></i><span>google_docs</span></div><div class="ic" title="google_sheets"><i class="ai ai-brands__google_sheets" aria-hidden="true"></i><span>google_sheets</span></div><div class="ic" title="google_slides"><i class="ai ai-brands__google_slides" aria-hidden="true"></i><span>google_slides</span></div></div></section>
+<section class="icon-block"><h3>Payment brands <em>9</em></h3><div class="icon-grid"><div class="ic" title="amex"><i class="ai ai-brands__amex" aria-hidden="true"></i><span>amex</span></div><div class="ic" title="diners"><i class="ai ai-brands__diners" aria-hidden="true"></i><span>diners</span></div><div class="ic" title="discover"><i class="ai ai-brands__discover" aria-hidden="true"></i><span>discover</span></div><div class="ic" title="jcb"><i class="ai ai-brands__jcb" aria-hidden="true"></i><span>jcb</span></div><div class="ic" title="mastercard"><i class="ai ai-brands__mastercard" aria-hidden="true"></i><span>mastercard</span></div><div class="ic" title="request_wallet"><i class="ai ai-brands__request_wallet" aria-hidden="true"></i><span>request_wallet</span></div><div class="ic" title="setup_mark"><i class="ai ai-brands__setup_mark" aria-hidden="true"></i><span>setup_mark</span></div><div class="ic" title="unionpay"><i class="ai ai-brands__unionpay" aria-hidden="true"></i><span>unionpay</span></div><div class="ic" title="visa"><i class="ai ai-brands__visa" aria-hidden="true"></i><span>visa</span></div></div></section>
+<section class="icon-block"><h3>Plugin marks <em>1</em></h3><div class="icon-grid"><div class="ic" title="mark_salesforce"><i class="ai ai-brands__mark_salesforce" aria-hidden="true"></i><span>mark_salesforce</span></div></div></section>
+<section class="icon-block"><h3>Shop marks <em>1</em></h3><div class="icon-grid"><div class="ic" title="pay_mark"><i class="ai ai-brands__pay_mark" aria-hidden="true"></i><span>pay_mark</span></div></div></section>
+<section class="icon-block"><h3>Call controls <em>3</em></h3><div class="icon-grid"><div class="ic" title="answer"><i class="ai ai-call__answer" aria-hidden="true"></i><span>answer</span></div><div class="ic" title="answer_video"><i class="ai ai-call__answer_video" aria-hidden="true"></i><span>answer_video</span></div><div class="ic" title="decline"><i class="ai ai-call__decline" aria-hidden="true"></i><span>decline</span></div></div></section>
+<section class="icon-block"><h3>Channel glyphs — line <em>33</em></h3><div class="icon-grid"><div class="ic" title="all_channels"><i class="ai ai-channel_glyphs__all_channels" aria-hidden="true"></i><span>all_channels</span></div><div class="ic" title="bag"><i class="ai ai-channel_glyphs__bag" aria-hidden="true"></i><span>bag</span></div><div class="ic" title="bolt"><i class="ai ai-channel_glyphs__bolt" aria-hidden="true"></i><span>bolt</span></div><div class="ic" title="book"><i class="ai ai-channel_glyphs__book" aria-hidden="true"></i><span>book</span></div><div class="ic" title="box"><i class="ai ai-channel_glyphs__box" aria-hidden="true"></i><span>box</span></div><div class="ic" title="briefcase"><i class="ai ai-channel_glyphs__briefcase" aria-hidden="true"></i><span>briefcase</span></div><div class="ic" title="calendar"><i class="ai ai-channel_glyphs__calendar" aria-hidden="true"></i><span>calendar</span></div><div class="ic" title="car"><i class="ai ai-channel_glyphs__car" aria-hidden="true"></i><span>car</span></div><div class="ic" title="chart"><i class="ai ai-channel_glyphs__chart" aria-hidden="true"></i><span>chart</span></div><div class="ic" title="checklist"><i class="ai ai-channel_glyphs__checklist" aria-hidden="true"></i><span>checklist</span></div><div class="ic" title="code_window"><i class="ai ai-channel_glyphs__code_window" aria-hidden="true"></i><span>code_window</span></div><div class="ic" title="dollar_sign"><i class="ai ai-channel_glyphs__dollar_sign" aria-hidden="true"></i><span>dollar_sign</span></div><div class="ic" title="edit"><i class="ai ai-channel_glyphs__edit" aria-hidden="true"></i><span>edit</span></div><div class="ic" title="email"><i class="ai ai-channel_glyphs__email" aria-hidden="true"></i><span>email</span></div><div class="ic" title="folder"><i class="ai ai-channel_glyphs__folder" aria-hidden="true"></i><span>folder</span></div><div class="ic" title="food"><i class="ai ai-channel_glyphs__food" aria-hidden="true"></i><span>food</span></div><div class="ic" title="gift"><i class="ai ai-channel_glyphs__gift" aria-hidden="true"></i><span>gift</span></div><div class="ic" title="globe"><i class="ai ai-channel_glyphs__globe" aria-hidden="true"></i><span>globe</span></div><div class="ic" title="heart"><i class="ai ai-channel_glyphs__heart" aria-hidden="true"></i><span>heart</span></div><div class="ic" title="home"><i class="ai ai-channel_glyphs__home" aria-hidden="true"></i><span>home</span></div><div class="ic" title="map_pin"><i class="ai ai-channel_glyphs__map_pin" aria-hidden="true"></i><span>map_pin</span></div><div class="ic" title="mascot"><i class="ai ai-channel_glyphs__mascot" aria-hidden="true"></i><span>mascot</span></div><div class="ic" title="megaphone"><i class="ai ai-channel_glyphs__megaphone" aria-hidden="true"></i><span>megaphone</span></div><div class="ic" title="movie_camera"><i class="ai ai-channel_glyphs__movie_camera" aria-hidden="true"></i><span>movie_camera</span></div><div class="ic" title="music"><i class="ai ai-channel_glyphs__music" aria-hidden="true"></i><span>music</span></div><div class="ic" title="palette"><i class="ai ai-channel_glyphs__palette" aria-hidden="true"></i><span>palette</span></div><div class="ic" title="people"><i class="ai ai-channel_glyphs__people" aria-hidden="true"></i><span>people</span></div><div class="ic" title="plane"><i class="ai ai-channel_glyphs__plane" aria-hidden="true"></i><span>plane</span></div><div class="ic" title="scales"><i class="ai ai-channel_glyphs__scales" aria-hidden="true"></i><span>scales</span></div><div class="ic" title="search"><i class="ai ai-channel_glyphs__search" aria-hidden="true"></i><span>search</span></div><div class="ic" title="slides"><i class="ai ai-channel_glyphs__slides" aria-hidden="true"></i><span>slides</span></div><div class="ic" title="sprout"><i class="ai ai-channel_glyphs__sprout" aria-hidden="true"></i><span>sprout</span></div><div class="ic" title="stethoscope"><i class="ai ai-channel_glyphs__stethoscope" aria-hidden="true"></i><span>stethoscope</span></div></div></section>
+<section class="icon-block"><h3>Channel glyphs — wash <em>33</em></h3><div class="icon-grid"><div class="ic" title="all_channels"><i class="ai ai-channel_glyphs__all_channels_60" aria-hidden="true"></i><span>all_channels</span></div><div class="ic" title="bag"><i class="ai ai-channel_glyphs__bag_61" aria-hidden="true"></i><span>bag</span></div><div class="ic" title="bolt"><i class="ai ai-channel_glyphs__bolt_62" aria-hidden="true"></i><span>bolt</span></div><div class="ic" title="book"><i class="ai ai-channel_glyphs__book_63" aria-hidden="true"></i><span>book</span></div><div class="ic" title="box"><i class="ai ai-channel_glyphs__box_64" aria-hidden="true"></i><span>box</span></div><div class="ic" title="briefcase"><i class="ai ai-channel_glyphs__briefcase_65" aria-hidden="true"></i><span>briefcase</span></div><div class="ic" title="calendar"><i class="ai ai-channel_glyphs__calendar_66" aria-hidden="true"></i><span>calendar</span></div><div class="ic" title="car"><i class="ai ai-channel_glyphs__car_67" aria-hidden="true"></i><span>car</span></div><div class="ic" title="chart"><i class="ai ai-channel_glyphs__chart_68" aria-hidden="true"></i><span>chart</span></div><div class="ic" title="checklist"><i class="ai ai-channel_glyphs__checklist_69" aria-hidden="true"></i><span>checklist</span></div><div class="ic" title="code_window"><i class="ai ai-channel_glyphs__code_window_70" aria-hidden="true"></i><span>code_window</span></div><div class="ic" title="dollar_sign"><i class="ai ai-channel_glyphs__dollar_sign_71" aria-hidden="true"></i><span>dollar_sign</span></div><div class="ic" title="edit"><i class="ai ai-channel_glyphs__edit_72" aria-hidden="true"></i><span>edit</span></div><div class="ic" title="email"><i class="ai ai-channel_glyphs__email_73" aria-hidden="true"></i><span>email</span></div><div class="ic" title="folder"><i class="ai ai-channel_glyphs__folder_74" aria-hidden="true"></i><span>folder</span></div><div class="ic" title="food"><i class="ai ai-channel_glyphs__food_75" aria-hidden="true"></i><span>food</span></div><div class="ic" title="gift"><i class="ai ai-channel_glyphs__gift_76" aria-hidden="true"></i><span>gift</span></div><div class="ic" title="globe"><i class="ai ai-channel_glyphs__globe_77" aria-hidden="true"></i><span>globe</span></div><div class="ic" title="heart"><i class="ai ai-channel_glyphs__heart_78" aria-hidden="true"></i><span>heart</span></div><div class="ic" title="home"><i class="ai ai-channel_glyphs__home_79" aria-hidden="true"></i><span>home</span></div><div class="ic" title="map_pin"><i class="ai ai-channel_glyphs__map_pin_80" aria-hidden="true"></i><span>map_pin</span></div><div class="ic" title="mascot"><i class="ai ai-channel_glyphs__mascot_81" aria-hidden="true"></i><span>mascot</span></div><div class="ic" title="megaphone"><i class="ai ai-channel_glyphs__megaphone_82" aria-hidden="true"></i><span>megaphone</span></div><div class="ic" title="movie_camera"><i class="ai ai-channel_glyphs__movie_camera_83" aria-hidden="true"></i><span>movie_camera</span></div><div class="ic" title="music"><i class="ai ai-channel_glyphs__music_84" aria-hidden="true"></i><span>music</span></div><div class="ic" title="palette"><i class="ai ai-channel_glyphs__palette_85" aria-hidden="true"></i><span>palette</span></div><div class="ic" title="people"><i class="ai ai-channel_glyphs__people_86" aria-hidden="true"></i><span>people</span></div><div class="ic" title="plane"><i class="ai ai-channel_glyphs__plane_87" aria-hidden="true"></i><span>plane</span></div><div class="ic" title="scales"><i class="ai ai-channel_glyphs__scales_88" aria-hidden="true"></i><span>scales</span></div><div class="ic" title="search"><i class="ai ai-channel_glyphs__search_89" aria-hidden="true"></i><span>search</span></div><div class="ic" title="slides"><i class="ai ai-channel_glyphs__slides_90" aria-hidden="true"></i><span>slides</span></div><div class="ic" title="sprout"><i class="ai ai-channel_glyphs__sprout_91" aria-hidden="true"></i><span>sprout</span></div><div class="ic" title="stethoscope"><i class="ai ai-channel_glyphs__stethoscope_92" aria-hidden="true"></i><span>stethoscope</span></div></div></section>
+<section class="icon-block"><h3>File types — dark <em>50</em></h3><div class="icon-grid"><div class="ic" title="astro"><i class="ai ai-file_types__astro" aria-hidden="true"></i><span>astro</span></div><div class="ic" title="babel"><i class="ai ai-file_types__babel" aria-hidden="true"></i><span>babel</span></div><div class="ic" title="bash"><i class="ai ai-file_types__bash" aria-hidden="true"></i><span>bash</span></div><div class="ic" title="biome"><i class="ai ai-file_types__biome" aria-hidden="true"></i><span>biome</span></div><div class="ic" title="bootstrap"><i class="ai ai-file_types__bootstrap" aria-hidden="true"></i><span>bootstrap</span></div><div class="ic" title="browserslist"><i class="ai ai-file_types__browserslist" aria-hidden="true"></i><span>browserslist</span></div><div class="ic" title="bun"><i class="ai ai-file_types__bun" aria-hidden="true"></i><span>bun</span></div><div class="ic" title="c"><i class="ai ai-file_types__c" aria-hidden="true"></i><span>c</span></div><div class="ic" title="css"><i class="ai ai-file_types__css" aria-hidden="true"></i><span>css</span></div><div class="ic" title="database"><i class="ai ai-file_types__database" aria-hidden="true"></i><span>database</span></div><div class="ic" title="default"><i class="ai ai-file_types__default" aria-hidden="true"></i><span>default</span></div><div class="ic" title="docker"><i class="ai ai-file_types__docker" aria-hidden="true"></i><span>docker</span></div><div class="ic" title="eslint"><i class="ai ai-file_types__eslint" aria-hidden="true"></i><span>eslint</span></div><div class="ic" title="git"><i class="ai ai-file_types__git" aria-hidden="true"></i><span>git</span></div><div class="ic" title="go"><i class="ai ai-file_types__go" aria-hidden="true"></i><span>go</span></div><div class="ic" title="graphql"><i class="ai ai-file_types__graphql" aria-hidden="true"></i><span>graphql</span></div><div class="ic" title="html"><i class="ai ai-file_types__html" aria-hidden="true"></i><span>html</span></div><div class="ic" title="image"><i class="ai ai-file_types__image" aria-hidden="true"></i><span>image</span></div><div class="ic" title="javascript"><i class="ai ai-file_types__javascript" aria-hidden="true"></i><span>javascript</span></div><div class="ic" title="json"><i class="ai ai-file_types__json" aria-hidden="true"></i><span>json</span></div><div class="ic" title="markdown"><i class="ai ai-file_types__markdown" aria-hidden="true"></i><span>markdown</span></div><div class="ic" title="mcp"><i class="ai ai-file_types__mcp" aria-hidden="true"></i><span>mcp</span></div><div class="ic" title="npm"><i class="ai ai-file_types__npm" aria-hidden="true"></i><span>npm</span></div><div class="ic" title="oxc"><i class="ai ai-file_types__oxc" aria-hidden="true"></i><span>oxc</span></div><div class="ic" title="pdf"><i class="ai ai-file_types__pdf" aria-hidden="true"></i><span>pdf</span></div><div class="ic" title="postcss"><i class="ai ai-file_types__postcss" aria-hidden="true"></i><span>postcss</span></div><div class="ic" title="prettier"><i class="ai ai-file_types__prettier" aria-hidden="true"></i><span>prettier</span></div><div class="ic" title="python"><i class="ai ai-file_types__python" aria-hidden="true"></i><span>python</span></div><div class="ic" title="react"><i class="ai ai-file_types__react" aria-hidden="true"></i><span>react</span></div><div class="ic" title="ruby"><i class="ai ai-file_types__ruby" aria-hidden="true"></i><span>ruby</span></div><div class="ic" title="rust"><i class="ai ai-file_types__rust" aria-hidden="true"></i><span>rust</span></div><div class="ic" title="sass"><i class="ai ai-file_types__sass" aria-hidden="true"></i><span>sass</span></div><div class="ic" title="slides"><i class="ai ai-file_types__slides" aria-hidden="true"></i><span>slides</span></div><div class="ic" title="svelte"><i class="ai ai-file_types__svelte" aria-hidden="true"></i><span>svelte</span></div><div class="ic" title="svg"><i class="ai ai-file_types__svg" aria-hidden="true"></i><span>svg</span></div><div class="ic" title="svgo"><i class="ai ai-file_types__svgo" aria-hidden="true"></i><span>svgo</span></div><div class="ic" title="swift"><i class="ai ai-file_types__swift" aria-hidden="true"></i><span>swift</span></div><div class="ic" title="table"><i class="ai ai-file_types__table" aria-hidden="true"></i><span>table</span></div><div class="ic" title="tailwind"><i class="ai ai-file_types__tailwind" aria-hidden="true"></i><span>tailwind</span></div><div class="ic" title="terraform"><i class="ai ai-file_types__terraform" aria-hidden="true"></i><span>terraform</span></div><div class="ic" title="text"><i class="ai ai-file_types__text" aria-hidden="true"></i><span>text</span></div><div class="ic" title="typescript"><i class="ai ai-file_types__typescript" aria-hidden="true"></i><span>typescript</span></div><div class="ic" title="vite"><i class="ai ai-file_types__vite" aria-hidden="true"></i><span>vite</span></div><div class="ic" title="vue"><i class="ai ai-file_types__vue" aria-hidden="true"></i><span>vue</span></div><div class="ic" title="wasm"><i class="ai ai-file_types__wasm" aria-hidden="true"></i><span>wasm</span></div><div class="ic" title="webpack"><i class="ai ai-file_types__webpack" aria-hidden="true"></i><span>webpack</span></div><div class="ic" title="word"><i class="ai ai-file_types__word" aria-hidden="true"></i><span>word</span></div><div class="ic" title="yml"><i class="ai ai-file_types__yml" aria-hidden="true"></i><span>yml</span></div><div class="ic" title="zig"><i class="ai ai-file_types__zig" aria-hidden="true"></i><span>zig</span></div><div class="ic" title="zip"><i class="ai ai-file_types__zip" aria-hidden="true"></i><span>zip</span></div></div></section>
+<section class="icon-block"><h3>File types — light <em>53</em></h3><div class="icon-grid"><div class="ic" title="astro"><i class="ai ai-file_types__astro_143" aria-hidden="true"></i><span>astro</span></div><div class="ic" title="babel"><i class="ai ai-file_types__babel_144" aria-hidden="true"></i><span>babel</span></div><div class="ic" title="bash"><i class="ai ai-file_types__bash_145" aria-hidden="true"></i><span>bash</span></div><div class="ic" title="biome"><i class="ai ai-file_types__biome_146" aria-hidden="true"></i><span>biome</span></div><div class="ic" title="bootstrap"><i class="ai ai-file_types__bootstrap_147" aria-hidden="true"></i><span>bootstrap</span></div><div class="ic" title="browserslist"><i class="ai ai-file_types__browserslist_148" aria-hidden="true"></i><span>browserslist</span></div><div class="ic" title="bun"><i class="ai ai-file_types__bun_149" aria-hidden="true"></i><span>bun</span></div><div class="ic" title="c"><i class="ai ai-file_types__c_150" aria-hidden="true"></i><span>c</span></div><div class="ic" title="claude"><i class="ai ai-file_types__claude" aria-hidden="true"></i><span>claude</span></div><div class="ic" title="css"><i class="ai ai-file_types__css_152" aria-hidden="true"></i><span>css</span></div><div class="ic" title="database"><i class="ai ai-file_types__database_153" aria-hidden="true"></i><span>database</span></div><div class="ic" title="default"><i class="ai ai-file_types__default_154" aria-hidden="true"></i><span>default</span></div><div class="ic" title="docker"><i class="ai ai-file_types__docker_155" aria-hidden="true"></i><span>docker</span></div><div class="ic" title="eslint"><i class="ai ai-file_types__eslint_156" aria-hidden="true"></i><span>eslint</span></div><div class="ic" title="font"><i class="ai ai-file_types__font" aria-hidden="true"></i><span>font</span></div><div class="ic" title="git"><i class="ai ai-file_types__git_158" aria-hidden="true"></i><span>git</span></div><div class="ic" title="go"><i class="ai ai-file_types__go_159" aria-hidden="true"></i><span>go</span></div><div class="ic" title="graphql"><i class="ai ai-file_types__graphql_160" aria-hidden="true"></i><span>graphql</span></div><div class="ic" title="html"><i class="ai ai-file_types__html_161" aria-hidden="true"></i><span>html</span></div><div class="ic" title="image"><i class="ai ai-file_types__image_162" aria-hidden="true"></i><span>image</span></div><div class="ic" title="javascript"><i class="ai ai-file_types__javascript_163" aria-hidden="true"></i><span>javascript</span></div><div class="ic" title="json"><i class="ai ai-file_types__json_164" aria-hidden="true"></i><span>json</span></div><div class="ic" title="markdown"><i class="ai ai-file_types__markdown_165" aria-hidden="true"></i><span>markdown</span></div><div class="ic" title="mcp"><i class="ai ai-file_types__mcp_166" aria-hidden="true"></i><span>mcp</span></div><div class="ic" title="npm"><i class="ai ai-file_types__npm_167" aria-hidden="true"></i><span>npm</span></div><div class="ic" title="oxc"><i class="ai ai-file_types__oxc_168" aria-hidden="true"></i><span>oxc</span></div><div class="ic" title="pdf"><i class="ai ai-file_types__pdf_169" aria-hidden="true"></i><span>pdf</span></div><div class="ic" title="postcss"><i class="ai ai-file_types__postcss_170" aria-hidden="true"></i><span>postcss</span></div><div class="ic" title="prettier"><i class="ai ai-file_types__prettier_171" aria-hidden="true"></i><span>prettier</span></div><div class="ic" title="python"><i class="ai ai-file_types__python_172" aria-hidden="true"></i><span>python</span></div><div class="ic" title="react"><i class="ai ai-file_types__react_173" aria-hidden="true"></i><span>react</span></div><div class="ic" title="ruby"><i class="ai ai-file_types__ruby_174" aria-hidden="true"></i><span>ruby</span></div><div class="ic" title="rust"><i class="ai ai-file_types__rust_175" aria-hidden="true"></i><span>rust</span></div><div class="ic" title="sass"><i class="ai ai-file_types__sass_176" aria-hidden="true"></i><span>sass</span></div><div class="ic" title="slides"><i class="ai ai-file_types__slides_177" aria-hidden="true"></i><span>slides</span></div><div class="ic" title="stylelint"><i class="ai ai-file_types__stylelint" aria-hidden="true"></i><span>stylelint</span></div><div class="ic" title="svelte"><i class="ai ai-file_types__svelte_179" aria-hidden="true"></i><span>svelte</span></div><div class="ic" title="svg"><i class="ai ai-file_types__svg_180" aria-hidden="true"></i><span>svg</span></div><div class="ic" title="svgo"><i class="ai ai-file_types__svgo_181" aria-hidden="true"></i><span>svgo</span></div><div class="ic" title="swift"><i class="ai ai-file_types__swift_182" aria-hidden="true"></i><span>swift</span></div><div class="ic" title="table"><i class="ai ai-file_types__table_183" aria-hidden="true"></i><span>table</span></div><div class="ic" title="tailwind"><i class="ai ai-file_types__tailwind_184" aria-hidden="true"></i><span>tailwind</span></div><div class="ic" title="terraform"><i class="ai ai-file_types__terraform_185" aria-hidden="true"></i><span>terraform</span></div><div class="ic" title="text"><i class="ai ai-file_types__text_186" aria-hidden="true"></i><span>text</span></div><div class="ic" title="typescript"><i class="ai ai-file_types__typescript_187" aria-hidden="true"></i><span>typescript</span></div><div class="ic" title="vite"><i class="ai ai-file_types__vite_188" aria-hidden="true"></i><span>vite</span></div><div class="ic" title="vue"><i class="ai ai-file_types__vue_189" aria-hidden="true"></i><span>vue</span></div><div class="ic" title="wasm"><i class="ai ai-file_types__wasm_190" aria-hidden="true"></i><span>wasm</span></div><div class="ic" title="webpack"><i class="ai ai-file_types__webpack_191" aria-hidden="true"></i><span>webpack</span></div><div class="ic" title="word"><i class="ai ai-file_types__word_192" aria-hidden="true"></i><span>word</span></div><div class="ic" title="yml"><i class="ai ai-file_types__yml_193" aria-hidden="true"></i><span>yml</span></div><div class="ic" title="zig"><i class="ai ai-file_types__zig_194" aria-hidden="true"></i><span>zig</span></div><div class="ic" title="zip"><i class="ai ai-file_types__zip_195" aria-hidden="true"></i><span>zip</span></div></div></section>
+<section class="icon-block"><h3>Mascot <em>7</em></h3><div class="icon-grid"><div class="ic" title="icon_fg"><i class="ai ai-mascot__icon_fg" aria-hidden="true"></i><span>icon_fg</span></div><div class="ic" title="icon_mono"><i class="ai ai-mascot__icon_mono" aria-hidden="true"></i><span>icon_mono</span></div><div class="ic" title="notification_mark"><i class="ai ai-mascot__notification_mark" aria-hidden="true"></i><span>notification_mark</span></div><div class="ic" title="show_app_icon"><i class="ai ai-mascot__show_app_icon" aria-hidden="true"></i><span>show_app_icon</span></div><div class="ic" title="show_figure"><i class="ai ai-mascot__show_figure" aria-hidden="true"></i><span>show_figure</span></div><div class="ic" title="splash"><i class="ai ai-mascot__splash" aria-hidden="true"></i><span>splash</span></div><div class="ic" title="widget_preview"><i class="ai ai-mascot__widget_preview" aria-hidden="true"></i><span>widget_preview</span></div></div></section>
+<section class="icon-block"><h3>Notification marks <em>11</em></h3><div class="icon-grid"><div class="ic" title="block"><i class="ai ai-notifications__block" aria-hidden="true"></i><span>block</span></div><div class="ic" title="flower"><i class="ai ai-notifications__flower" aria-hidden="true"></i><span>flower</span></div><div class="ic" title="line_acorn"><i class="ai ai-notifications__line_acorn" aria-hidden="true"></i><span>line_acorn</span></div><div class="ic" title="line_bean"><i class="ai ai-notifications__line_bean" aria-hidden="true"></i><span>line_bean</span></div><div class="ic" title="line_drop"><i class="ai ai-notifications__line_drop" aria-hidden="true"></i><span>line_drop</span></div><div class="ic" title="line_flower5"><i class="ai ai-notifications__line_flower5" aria-hidden="true"></i><span>line_flower5</span></div><div class="ic" title="line_leaf"><i class="ai ai-notifications__line_leaf" aria-hidden="true"></i><span>line_leaf</span></div><div class="ic" title="line_stone"><i class="ai ai-notifications__line_stone" aria-hidden="true"></i><span>line_stone</span></div><div class="ic" title="line_tofu"><i class="ai ai-notifications__line_tofu" aria-hidden="true"></i><span>line_tofu</span></div><div class="ic" title="pebble"><i class="ai ai-notifications__pebble" aria-hidden="true"></i><span>pebble</span></div><div class="ic" title="tofu"><i class="ai ai-notifications__tofu" aria-hidden="true"></i><span>tofu</span></div></div></section>
+<section class="icon-block"><h3>Security <em>1</em></h3><div class="icon-grid"><div class="ic" title="manager_mark"><i class="ai ai-security__manager_mark" aria-hidden="true"></i><span>manager_mark</span></div></div></section>
+<section class="icon-block"><h3>Showcase <em>7</em></h3><div class="icon-grid"><div class="ic" title="app_icon"><i class="ai ai-showcase__app_icon" aria-hidden="true"></i><span>app_icon</span></div><div class="ic" title="claude_app_icon"><i class="ai ai-showcase__claude_app_icon" aria-hidden="true"></i><span>claude_app_icon</span></div><div class="ic" title="fan_clawd"><i class="ai ai-showcase__fan_clawd" aria-hidden="true"></i><span>fan_clawd</span></div><div class="ic" title="orbit_figma"><i class="ai ai-showcase__orbit_figma" aria-hidden="true"></i><span>orbit_figma</span></div><div class="ic" title="venue_garden"><i class="ai ai-showcase__venue_garden" aria-hidden="true"></i><span>venue_garden</span></div><div class="ic" title="venue_loft"><i class="ai ai-showcase__venue_loft" aria-hidden="true"></i><span>venue_loft</span></div><div class="ic" title="venue_rooftop"><i class="ai ai-showcase__venue_rooftop" aria-hidden="true"></i><span>venue_rooftop</span></div></div></section>
+<section class="icon-block"><h3>UI icons <em>18</em></h3><div class="icon-grid"><div class="ic" title="artifacts"><i class="ai ai-ui__artifacts" aria-hidden="true"></i><span>artifacts</span></div><div class="ic" title="code"><i class="ai ai-ui__code" aria-hidden="true"></i><span>code</span></div><div class="ic" title="edit"><i class="ai ai-ui__edit" aria-hidden="true"></i><span>edit</span></div><div class="ic" title="file"><i class="ai ai-ui__file" aria-hidden="true"></i><span>file</span></div><div class="ic" title="globe"><i class="ai ai-ui__globe" aria-hidden="true"></i><span>globe</span></div><div class="ic" title="ic_other_sign_in"><i class="ai ai-ui__ic_other_sign_in" aria-hidden="true"></i><span>ic_other_sign_in</span></div><div class="ic" title="ic_passkey"><i class="ai ai-ui__ic_passkey" aria-hidden="true"></i><span>ic_passkey</span></div><div class="ic" title="logo_dark"><i class="ai ai-ui__logo_dark" aria-hidden="true"></i><span>logo_dark</span></div><div class="ic" title="microphone"><i class="ai ai-ui__microphone" aria-hidden="true"></i><span>microphone</span></div><div class="ic" title="microphone_slash"><i class="ai ai-ui__microphone_slash" aria-hidden="true"></i><span>microphone_slash</span></div><div class="ic" title="pause_filled"><i class="ai ai-ui__pause_filled" aria-hidden="true"></i><span>pause_filled</span></div><div class="ic" title="play_filled"><i class="ai ai-ui__play_filled" aria-hidden="true"></i><span>play_filled</span></div><div class="ic" title="scroll"><i class="ai ai-ui__scroll" aria-hidden="true"></i><span>scroll</span></div><div class="ic" title="shapes"><i class="ai ai-ui__shapes" aria-hidden="true"></i><span>shapes</span></div><div class="ic" title="stop_filled"><i class="ai ai-ui__stop_filled" aria-hidden="true"></i><span>stop_filled</span></div><div class="ic" title="ticked_lines"><i class="ai ai-ui__ticked_lines" aria-hidden="true"></i><span>ticked_lines</span></div><div class="ic" title="user_circle"><i class="ai ai-ui__user_circle" aria-hidden="true"></i><span>user_circle</span></div><div class="ic" title="voice"><i class="ai ai-ui__voice" aria-hidden="true"></i><span>voice</span></div></div></section>
+
+  <h2>Illustrations</h2>
+  <p class="sub">Light and dark variants.</p>
+  <div class="ill-grid"><div class="ill"><img src="illustrations/dark_aibo_show_consent_card_1.webp" alt="dark_aibo_show_consent_card_1.webp" loading="lazy"><span>dark_aibo_show_consent_card_1.webp</span></div><div class="ill"><img src="illustrations/dark_aibo_show_consent_card_2.webp" alt="dark_aibo_show_consent_card_2.webp" loading="lazy"><span>dark_aibo_show_consent_card_2.webp</span></div><div class="ill"><img src="illustrations/dark_aibo_show_consent_card_3.webp" alt="dark_aibo_show_consent_card_3.webp" loading="lazy"><span>dark_aibo_show_consent_card_3.webp</span></div><div class="ill"><img src="illustrations/light_aibo_first_week_chrome_art.webp" alt="light_aibo_first_week_chrome_art.webp" loading="lazy"><span>light_aibo_first_week_chrome_art.webp</span></div><div class="ill"><img src="illustrations/light_aibo_show_consent_card_1.webp" alt="light_aibo_show_consent_card_1.webp" loading="lazy"><span>light_aibo_show_consent_card_1.webp</span></div><div class="ill"><img src="illustrations/light_aibo_show_consent_card_2.webp" alt="light_aibo_show_consent_card_2.webp" loading="lazy"><span>light_aibo_show_consent_card_2.webp</span></div><div class="ill"><img src="illustrations/light_aibo_show_consent_card_3.webp" alt="light_aibo_show_consent_card_3.webp" loading="lazy"><span>light_aibo_show_consent_card_3.webp</span></div><div class="ill"><img src="illustrations/light_aibo_show_logo_canva.webp" alt="light_aibo_show_logo_canva.webp" loading="lazy"><span>light_aibo_show_logo_canva.webp</span></div><div class="ill"><img src="illustrations/light_aibo_show_logo_dropbox.webp" alt="light_aibo_show_logo_dropbox.webp" loading="lazy"><span>light_aibo_show_logo_dropbox.webp</span></div><div class="ill"><img src="illustrations/light_aibo_show_logo_figma.webp" alt="light_aibo_show_logo_figma.webp" loading="lazy"><span>light_aibo_show_logo_figma.webp</span></div><div class="ill"><img src="illustrations/light_aibo_show_logo_notion.webp" alt="light_aibo_show_logo_notion.webp" loading="lazy"><span>light_aibo_show_logo_notion.webp</span></div><div class="ill"><img src="illustrations/light_aibo_show_logo_spotify.webp" alt="light_aibo_show_logo_spotify.webp" loading="lazy"><span>light_aibo_show_logo_spotify.webp</span></div><div class="ill"><img src="illustrations/light_aibo_show_logo_stripe.webp" alt="light_aibo_show_logo_stripe.webp" loading="lazy"><span>light_aibo_show_logo_stripe.webp</span></div><div class="ill"><img src="illustrations/light_aibo_show_orbit_canva.webp" alt="light_aibo_show_orbit_canva.webp" loading="lazy"><span>light_aibo_show_orbit_canva.webp</span></div><div class="ill"><img src="illustrations/light_aibo_show_orbit_doodle.webp" alt="light_aibo_show_orbit_doodle.webp" loading="lazy"><span>light_aibo_show_orbit_doodle.webp</span></div><div class="ill"><img src="illustrations/light_aibo_show_orbit_dropbox.webp" alt="light_aibo_show_orbit_dropbox.webp" loading="lazy"><span>light_aibo_show_orbit_dropbox.webp</span></div><div class="ill"><img src="illustrations/light_aibo_show_orbit_spotify.webp" alt="light_aibo_show_orbit_spotify.webp" loading="lazy"><span>light_aibo_show_orbit_spotify.webp</span></div></div>
+
+  <h2>Accessibility — contrast audit</h2>
+  <p class="sub">WCAG 2.1 AA: 4.5:1 for normal text, 3:1 for large text and non-text UI. 54 pairs checked across light and dark themes — all pass. Full data in <code>tokens/contrast-report.json</code>.</p>
+  <div class="table-wrap"><table><thead><tr><th>Theme</th><th>Pair</th><th>Foreground</th><th>Background</th><th>Ratio</th><th>Required</th><th>Result</th></tr></thead><tbody>
+<tr><td>light</td><td>body text</td><td><code>#141413</code></td><td><code>#FAF9F5</code></td><td>17.50:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>h1 / h2 (serif, large)</td><td><code>#141413</code></td><td><code>#FAF9F5</code></td><td>17.50:1</td><td>3.0:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>lede paragraph</td><td><code>#444746</code></td><td><code>#FAF9F5</code></td><td>8.92:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>eyebrow (clay as text)</td><td><code>#C0502B</code></td><td><code>#FAF9F5</code></td><td>4.51:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>section sub (14px)</td><td><code>#727278</code></td><td><code>#FAF9F5</code></td><td>4.54:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>stat label (13px)</td><td><code>#727278</code></td><td><code>#FAF9F5</code></td><td>4.54:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>h3 em (15px)</td><td><code>#717177</code></td><td><code>#FAF9F5</code></td><td>4.60:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>type token (12px mono)</td><td><code>#727278</code></td><td><code>#FAF9F5</code></td><td>4.54:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>type meta (11px mono)</td><td><code>#717177</code></td><td><code>#FAF9F5</code></td><td>4.60:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>spacing token (12px mono)</td><td><code>#727278</code></td><td><code>#FAF9F5</code></td><td>4.54:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>spacing value (11px mono)</td><td><code>#717177</code></td><td><code>#FAF9F5</code></td><td>4.60:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>radius label (11px)</td><td><code>#727278</code></td><td><code>#FAF9F5</code></td><td>4.54:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>table header (11px)</td><td><code>#727278</code></td><td><code>#FAF9F5</code></td><td>4.54:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>table cell</td><td><code>#141413</code></td><td><code>#FAF9F5</code></td><td>17.50:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>footer (12px)</td><td><code>#727278</code></td><td><code>#FAF9F5</code></td><td>4.54:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>card title (12px bold)</td><td><code>#141413</code></td><td><code>#FFFFFF</code></td><td>18.43:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>card meta (11px mono)</td><td><code>#727278</code></td><td><code>#FFFFFF</code></td><td>4.78:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>icon glyph (24px)</td><td><code>#141413</code></td><td><code>#FFFFFF</code></td><td>18.43:1</td><td>3.0:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>icon caption (10px)</td><td><code>#727278</code></td><td><code>#FFFFFF</code></td><td>4.78:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>illustration caption (10px)</td><td><code>#727278</code></td><td><code>#FFFFFF</code></td><td>4.78:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>font role (12px)</td><td><code>#727278</code></td><td><code>#FFFFFF</code></td><td>4.78:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>font card code (11px mono)</td><td><code>#717177</code></td><td><code>#FFFFFF</code></td><td>4.85:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>theme toggle label (12px)</td><td><code>#141413</code></td><td><code>#FFFFFF</code></td><td>18.43:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>card border</td><td><code>#9A8F7F</code></td><td><code>#FAF9F5</code></td><td>3.02:1</td><td>3.0:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>card border on card</td><td><code>#9A8F7F</code></td><td><code>#FFFFFF</code></td><td>3.18:1</td><td>3.0:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>radius box border</td><td><code>#918574</code></td><td><code>#ECEAE7</code></td><td>3.01:1</td><td>3.0:1</td><td>PASS</td></tr>
+<tr><td>light</td><td>spacing bar (clay)</td><td><code>#C0502B</code></td><td><code>#FAF9F5</code></td><td>4.51:1</td><td>3.0:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>body text</td><td><code>#FAF9F5</code></td><td><code>#141413</code></td><td>17.50:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>h1 / h2 (serif, large)</td><td><code>#FAF9F5</code></td><td><code>#141413</code></td><td>17.50:1</td><td>3.0:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>lede paragraph</td><td><code>#D6D4CE</code></td><td><code>#141413</code></td><td>12.44:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>eyebrow (clay as text)</td><td><code>#FFA359</code></td><td><code>#141413</code></td><td>9.34:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>section sub (14px)</td><td><code>#ADADB1</code></td><td><code>#141413</code></td><td>8.24:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>stat label (13px)</td><td><code>#ADADB1</code></td><td><code>#141413</code></td><td>8.24:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>h3 em (15px)</td><td><code>#8A8A86</code></td><td><code>#141413</code></td><td>5.32:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>type token (12px mono)</td><td><code>#ADADB1</code></td><td><code>#141413</code></td><td>8.24:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>type meta (11px mono)</td><td><code>#8A8A86</code></td><td><code>#141413</code></td><td>5.32:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>spacing token (12px mono)</td><td><code>#ADADB1</code></td><td><code>#141413</code></td><td>8.24:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>spacing value (11px mono)</td><td><code>#8A8A86</code></td><td><code>#141413</code></td><td>5.32:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>radius label (11px)</td><td><code>#ADADB1</code></td><td><code>#141413</code></td><td>8.24:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>table header (11px)</td><td><code>#ADADB1</code></td><td><code>#141413</code></td><td>8.24:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>table cell</td><td><code>#FAF9F5</code></td><td><code>#141413</code></td><td>17.50:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>footer (12px)</td><td><code>#ADADB1</code></td><td><code>#141413</code></td><td>8.24:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>card title (12px bold)</td><td><code>#FAF9F5</code></td><td><code>#1E1E1C</code></td><td>15.85:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>card meta (11px mono)</td><td><code>#ADADB1</code></td><td><code>#1E1E1C</code></td><td>7.47:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>icon glyph (24px)</td><td><code>#FAF9F5</code></td><td><code>#1E1E1C</code></td><td>15.85:1</td><td>3.0:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>icon caption (10px)</td><td><code>#ADADB1</code></td><td><code>#1E1E1C</code></td><td>7.47:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>illustration caption (10px)</td><td><code>#ADADB1</code></td><td><code>#1E1E1C</code></td><td>7.47:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>font role (12px)</td><td><code>#ADADB1</code></td><td><code>#1E1E1C</code></td><td>7.47:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>font card code (11px mono)</td><td><code>#8A8A86</code></td><td><code>#1E1E1C</code></td><td>4.82:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>theme toggle label (12px)</td><td><code>#FAF9F5</code></td><td><code>#1E1E1C</code></td><td>15.85:1</td><td>4.5:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>card border</td><td><code>#696964</code></td><td><code>#141413</code></td><td>3.34:1</td><td>3.0:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>card border on card</td><td><code>#696964</code></td><td><code>#1E1E1C</code></td><td>3.03:1</td><td>3.0:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>radius box border</td><td><code>#84847E</code></td><td><code>#3A3A37</code></td><td>3.03:1</td><td>3.0:1</td><td>PASS</td></tr>
+<tr><td>dark</td><td>spacing bar (clay)</td><td><code>#FFA359</code></td><td><code>#141413</code></td><td>9.34:1</td><td>3.0:1</td><td>PASS</td></tr>
+  </tbody></table></div>
+
+  <h2>Removed items</h2>
+  <p class="sub">13 files removed as junk, duplicates or non-design assets.</p>
+  <div class="table-wrap"><table><thead><tr><th>Item</th><th>Reason</th></tr></thead><tbody><tr><td><code>abc_vector_test</code></td><td>test/placeholder</td></tr><tr><td><code>aibo_mascot_splash_icon</code></td><td>not a vector or shape</td></tr><tr><td><code>aibo_shortcut_agent</code></td><td>not a vector or shape</td></tr><tr><td><code>aibo_shortcut_converse</code></td><td>not a vector or shape</td></tr><tr><td><code>aibo_shortcut_talk</code></td><td>not a vector or shape</td></tr><tr><td><code>aibo_shortcut_text</code></td><td>not a vector or shape</td></tr><tr><td><code>aibo_widget_preview_background</code></td><td>not a vector or shape</td></tr><tr><td><code>aibo_widget_talk_disc</code></td><td>not a vector or shape</td></tr><tr><td><code>file_type_icon_claude_dark</code></td><td>duplicate of file_type_icon_claude</td></tr><tr><td><code>file_type_icon_cpp</code></td><td>duplicate of file_type_icon_c</td></tr><tr><td><code>file_type_icon_cpp_dark</code></td><td>duplicate of file_type_icon_c_dark</td></tr><tr><td><code>glance_button_ripple</code></td><td>not a vector or shape</td></tr><tr><td><code>glance_ripple</code></td><td>not a vector or shape</td></tr></tbody></table></div>
+
+  <footer>Aibo Design System · generated from assets.zip · tokens in <code>tokens/tokens.css</code></footer>
+</div>
+</body>
+</html>

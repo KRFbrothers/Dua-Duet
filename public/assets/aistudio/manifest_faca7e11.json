@@ -1,0 +1,1376 @@
+{
+  "icons": [
+    {
+      "name": "ic_other_sign_in",
+      "category": "icons/ui",
+      "source": "adx_ic_other_sign_in"
+    },
+    {
+      "name": "ic_passkey",
+      "category": "icons/ui",
+      "source": "adx_ic_passkey"
+    },
+    {
+      "name": "all_channels",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_all_channels"
+    },
+    {
+      "name": "bag",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_bag"
+    },
+    {
+      "name": "bolt",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_bolt"
+    },
+    {
+      "name": "book",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_book"
+    },
+    {
+      "name": "box",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_box"
+    },
+    {
+      "name": "briefcase",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_briefcase"
+    },
+    {
+      "name": "calendar",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_calendar"
+    },
+    {
+      "name": "car",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_car"
+    },
+    {
+      "name": "chart",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_chart"
+    },
+    {
+      "name": "checklist",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_checklist"
+    },
+    {
+      "name": "code_window",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_code_window"
+    },
+    {
+      "name": "dollar_sign",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_dollar_sign"
+    },
+    {
+      "name": "edit",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_edit"
+    },
+    {
+      "name": "email",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_email"
+    },
+    {
+      "name": "folder",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_folder"
+    },
+    {
+      "name": "food",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_food"
+    },
+    {
+      "name": "gift",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_gift"
+    },
+    {
+      "name": "globe",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_globe"
+    },
+    {
+      "name": "heart",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_heart"
+    },
+    {
+      "name": "home",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_home"
+    },
+    {
+      "name": "map_pin",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_map_pin"
+    },
+    {
+      "name": "mascot",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_mascot"
+    },
+    {
+      "name": "megaphone",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_megaphone"
+    },
+    {
+      "name": "movie_camera",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_movie_camera"
+    },
+    {
+      "name": "music",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_music"
+    },
+    {
+      "name": "palette",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_palette"
+    },
+    {
+      "name": "people",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_people"
+    },
+    {
+      "name": "plane",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_plane"
+    },
+    {
+      "name": "scales",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_scales"
+    },
+    {
+      "name": "search",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_search"
+    },
+    {
+      "name": "slides",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_slides"
+    },
+    {
+      "name": "sprout",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_sprout"
+    },
+    {
+      "name": "stethoscope",
+      "category": "icons/channel-glyphs/line",
+      "source": "aibo_channel_glyph_line_stethoscope"
+    },
+    {
+      "name": "all_channels",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_all_channels"
+    },
+    {
+      "name": "bag",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_bag"
+    },
+    {
+      "name": "bolt",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_bolt"
+    },
+    {
+      "name": "book",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_book"
+    },
+    {
+      "name": "box",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_box"
+    },
+    {
+      "name": "briefcase",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_briefcase"
+    },
+    {
+      "name": "calendar",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_calendar"
+    },
+    {
+      "name": "car",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_car"
+    },
+    {
+      "name": "chart",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_chart"
+    },
+    {
+      "name": "checklist",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_checklist"
+    },
+    {
+      "name": "code_window",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_code_window"
+    },
+    {
+      "name": "dollar_sign",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_dollar_sign"
+    },
+    {
+      "name": "edit",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_edit"
+    },
+    {
+      "name": "email",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_email"
+    },
+    {
+      "name": "folder",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_folder"
+    },
+    {
+      "name": "food",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_food"
+    },
+    {
+      "name": "gift",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_gift"
+    },
+    {
+      "name": "globe",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_globe"
+    },
+    {
+      "name": "heart",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_heart"
+    },
+    {
+      "name": "home",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_home"
+    },
+    {
+      "name": "map_pin",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_map_pin"
+    },
+    {
+      "name": "mascot",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_mascot"
+    },
+    {
+      "name": "megaphone",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_megaphone"
+    },
+    {
+      "name": "movie_camera",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_movie_camera"
+    },
+    {
+      "name": "music",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_music"
+    },
+    {
+      "name": "palette",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_palette"
+    },
+    {
+      "name": "people",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_people"
+    },
+    {
+      "name": "plane",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_plane"
+    },
+    {
+      "name": "scales",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_scales"
+    },
+    {
+      "name": "search",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_search"
+    },
+    {
+      "name": "slides",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_slides"
+    },
+    {
+      "name": "sprout",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_sprout"
+    },
+    {
+      "name": "stethoscope",
+      "category": "icons/channel-glyphs/wash",
+      "source": "aibo_channel_glyph_wash_stethoscope"
+    },
+    {
+      "name": "chrome",
+      "category": "icons/brands/link-marks",
+      "source": "aibo_link_mark_chrome"
+    },
+    {
+      "name": "gmail",
+      "category": "icons/brands/link-marks",
+      "source": "aibo_link_mark_gmail"
+    },
+    {
+      "name": "google_calendar",
+      "category": "icons/brands/link-marks",
+      "source": "aibo_link_mark_google_calendar"
+    },
+    {
+      "name": "google_drive",
+      "category": "icons/brands/link-marks",
+      "source": "aibo_link_mark_google_drive"
+    },
+    {
+      "name": "linear",
+      "category": "icons/brands/link-marks",
+      "source": "aibo_link_mark_linear"
+    },
+    {
+      "name": "notion",
+      "category": "icons/brands/link-marks",
+      "source": "aibo_link_mark_notion"
+    },
+    {
+      "name": "outlook",
+      "category": "icons/brands/link-marks",
+      "source": "aibo_link_mark_outlook"
+    },
+    {
+      "name": "slack",
+      "category": "icons/brands/link-marks",
+      "source": "aibo_link_mark_slack"
+    },
+    {
+      "name": "icon_fg",
+      "category": "icons/mascot",
+      "source": "aibo_mascot_icon_fg"
+    },
+    {
+      "name": "icon_mono",
+      "category": "icons/mascot",
+      "source": "aibo_mascot_icon_mono"
+    },
+    {
+      "name": "notification_mark",
+      "category": "icons/mascot",
+      "source": "aibo_mascot_notification_mark"
+    },
+    {
+      "name": "show_app_icon",
+      "category": "icons/mascot",
+      "source": "aibo_mascot_show_app_icon"
+    },
+    {
+      "name": "show_figure",
+      "category": "icons/mascot",
+      "source": "aibo_mascot_show_figure"
+    },
+    {
+      "name": "splash",
+      "category": "icons/mascot",
+      "source": "aibo_mascot_splash"
+    },
+    {
+      "name": "widget_preview",
+      "category": "icons/mascot",
+      "source": "aibo_mascot_widget_preview"
+    },
+    {
+      "name": "365_logo",
+      "category": "icons/brands/logos",
+      "source": "aibo_microsoft_365_logo"
+    },
+    {
+      "name": "block",
+      "category": "icons/notifications",
+      "source": "aibo_notification_small_icon_block"
+    },
+    {
+      "name": "flower",
+      "category": "icons/notifications",
+      "source": "aibo_notification_small_icon_flower"
+    },
+    {
+      "name": "line_acorn",
+      "category": "icons/notifications",
+      "source": "aibo_notification_small_icon_line_acorn"
+    },
+    {
+      "name": "line_bean",
+      "category": "icons/notifications",
+      "source": "aibo_notification_small_icon_line_bean"
+    },
+    {
+      "name": "line_drop",
+      "category": "icons/notifications",
+      "source": "aibo_notification_small_icon_line_drop"
+    },
+    {
+      "name": "line_flower5",
+      "category": "icons/notifications",
+      "source": "aibo_notification_small_icon_line_flower5"
+    },
+    {
+      "name": "line_leaf",
+      "category": "icons/notifications",
+      "source": "aibo_notification_small_icon_line_leaf"
+    },
+    {
+      "name": "line_stone",
+      "category": "icons/notifications",
+      "source": "aibo_notification_small_icon_line_stone"
+    },
+    {
+      "name": "line_tofu",
+      "category": "icons/notifications",
+      "source": "aibo_notification_small_icon_line_tofu"
+    },
+    {
+      "name": "pebble",
+      "category": "icons/notifications",
+      "source": "aibo_notification_small_icon_pebble"
+    },
+    {
+      "name": "tofu",
+      "category": "icons/notifications",
+      "source": "aibo_notification_small_icon_tofu"
+    },
+    {
+      "name": "manager_mark",
+      "category": "icons/security",
+      "source": "aibo_password_manager_mark"
+    },
+    {
+      "name": "amex",
+      "category": "icons/brands/payment",
+      "source": "aibo_pay_brand_amex"
+    },
+    {
+      "name": "diners",
+      "category": "icons/brands/payment",
+      "source": "aibo_pay_brand_diners"
+    },
+    {
+      "name": "discover",
+      "category": "icons/brands/payment",
+      "source": "aibo_pay_brand_discover"
+    },
+    {
+      "name": "jcb",
+      "category": "icons/brands/payment",
+      "source": "aibo_pay_brand_jcb"
+    },
+    {
+      "name": "mastercard",
+      "category": "icons/brands/payment",
+      "source": "aibo_pay_brand_mastercard"
+    },
+    {
+      "name": "unionpay",
+      "category": "icons/brands/payment",
+      "source": "aibo_pay_brand_unionpay"
+    },
+    {
+      "name": "visa",
+      "category": "icons/brands/payment",
+      "source": "aibo_pay_brand_visa"
+    },
+    {
+      "name": "request_wallet",
+      "category": "icons/brands/payment",
+      "source": "aibo_pay_request_wallet"
+    },
+    {
+      "name": "setup_mark",
+      "category": "icons/brands/payment",
+      "source": "aibo_pay_setup_mark"
+    },
+    {
+      "name": "mark_salesforce",
+      "category": "icons/brands/plugins",
+      "source": "aibo_plugin_mark_salesforce"
+    },
+    {
+      "name": "pay_mark",
+      "category": "icons/brands/shop",
+      "source": "aibo_shop_pay_mark"
+    },
+    {
+      "name": "app_icon",
+      "category": "icons/showcase",
+      "source": "aibo_show_app_icon"
+    },
+    {
+      "name": "claude_app_icon",
+      "category": "icons/showcase",
+      "source": "aibo_show_claude_app_icon"
+    },
+    {
+      "name": "fan_clawd",
+      "category": "icons/showcase",
+      "source": "aibo_show_fan_clawd"
+    },
+    {
+      "name": "orbit_figma",
+      "category": "icons/showcase",
+      "source": "aibo_show_orbit_figma"
+    },
+    {
+      "name": "venue_garden",
+      "category": "icons/showcase",
+      "source": "aibo_show_venue_garden"
+    },
+    {
+      "name": "venue_loft",
+      "category": "icons/showcase",
+      "source": "aibo_show_venue_loft"
+    },
+    {
+      "name": "venue_rooftop",
+      "category": "icons/showcase",
+      "source": "aibo_show_venue_rooftop"
+    },
+    {
+      "name": "branding",
+      "category": "icons/branding",
+      "source": "aibo_splash_branding"
+    },
+    {
+      "name": "ticked_lines",
+      "category": "icons/ui",
+      "source": "aibo_two_ticked_lines"
+    },
+    {
+      "name": "artifacts",
+      "category": "icons/ui",
+      "source": "cds_icon_artifacts"
+    },
+    {
+      "name": "code",
+      "category": "icons/ui",
+      "source": "cds_icon_code"
+    },
+    {
+      "name": "edit",
+      "category": "icons/ui",
+      "source": "cds_icon_edit"
+    },
+    {
+      "name": "file",
+      "category": "icons/ui",
+      "source": "cds_icon_file"
+    },
+    {
+      "name": "globe",
+      "category": "icons/ui",
+      "source": "cds_icon_globe"
+    },
+    {
+      "name": "microphone",
+      "category": "icons/ui",
+      "source": "cds_icon_microphone"
+    },
+    {
+      "name": "microphone_slash",
+      "category": "icons/ui",
+      "source": "cds_icon_microphone_slash"
+    },
+    {
+      "name": "pause_filled",
+      "category": "icons/ui",
+      "source": "cds_icon_pause_filled"
+    },
+    {
+      "name": "play_filled",
+      "category": "icons/ui",
+      "source": "cds_icon_play_filled"
+    },
+    {
+      "name": "scroll",
+      "category": "icons/ui",
+      "source": "cds_icon_scroll"
+    },
+    {
+      "name": "shapes",
+      "category": "icons/ui",
+      "source": "cds_icon_shapes"
+    },
+    {
+      "name": "stop_filled",
+      "category": "icons/ui",
+      "source": "cds_icon_stop_filled"
+    },
+    {
+      "name": "user_circle",
+      "category": "icons/ui",
+      "source": "cds_icon_user_circle"
+    },
+    {
+      "name": "voice",
+      "category": "icons/ui",
+      "source": "cds_icon_voice"
+    },
+    {
+      "name": "astro",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_astro"
+    },
+    {
+      "name": "astro",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_astro_dark"
+    },
+    {
+      "name": "babel",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_babel"
+    },
+    {
+      "name": "babel",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_babel_dark"
+    },
+    {
+      "name": "bash",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_bash"
+    },
+    {
+      "name": "bash",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_bash_dark"
+    },
+    {
+      "name": "biome",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_biome"
+    },
+    {
+      "name": "biome",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_biome_dark"
+    },
+    {
+      "name": "bootstrap",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_bootstrap"
+    },
+    {
+      "name": "bootstrap",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_bootstrap_dark"
+    },
+    {
+      "name": "browserslist",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_browserslist"
+    },
+    {
+      "name": "browserslist",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_browserslist_dark"
+    },
+    {
+      "name": "bun",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_bun"
+    },
+    {
+      "name": "bun",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_bun_dark"
+    },
+    {
+      "name": "c",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_c"
+    },
+    {
+      "name": "c",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_c_dark"
+    },
+    {
+      "name": "claude",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_claude"
+    },
+    {
+      "name": "css",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_css"
+    },
+    {
+      "name": "css",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_css_dark"
+    },
+    {
+      "name": "database",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_database"
+    },
+    {
+      "name": "database",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_database_dark"
+    },
+    {
+      "name": "default",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_default"
+    },
+    {
+      "name": "default",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_default_dark"
+    },
+    {
+      "name": "docker",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_docker"
+    },
+    {
+      "name": "docker",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_docker_dark"
+    },
+    {
+      "name": "eslint",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_eslint"
+    },
+    {
+      "name": "eslint",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_eslint_dark"
+    },
+    {
+      "name": "font",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_font"
+    },
+    {
+      "name": "git",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_git"
+    },
+    {
+      "name": "git",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_git_dark"
+    },
+    {
+      "name": "go",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_go"
+    },
+    {
+      "name": "go",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_go_dark"
+    },
+    {
+      "name": "graphql",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_graphql"
+    },
+    {
+      "name": "graphql",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_graphql_dark"
+    },
+    {
+      "name": "html",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_html"
+    },
+    {
+      "name": "html",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_html_dark"
+    },
+    {
+      "name": "image",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_image"
+    },
+    {
+      "name": "image",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_image_dark"
+    },
+    {
+      "name": "javascript",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_javascript"
+    },
+    {
+      "name": "javascript",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_javascript_dark"
+    },
+    {
+      "name": "json",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_json"
+    },
+    {
+      "name": "json",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_json_dark"
+    },
+    {
+      "name": "markdown",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_markdown"
+    },
+    {
+      "name": "markdown",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_markdown_dark"
+    },
+    {
+      "name": "mcp",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_mcp"
+    },
+    {
+      "name": "mcp",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_mcp_dark"
+    },
+    {
+      "name": "npm",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_npm"
+    },
+    {
+      "name": "npm",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_npm_dark"
+    },
+    {
+      "name": "oxc",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_oxc"
+    },
+    {
+      "name": "oxc",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_oxc_dark"
+    },
+    {
+      "name": "pdf",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_pdf"
+    },
+    {
+      "name": "pdf",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_pdf_dark"
+    },
+    {
+      "name": "postcss",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_postcss"
+    },
+    {
+      "name": "postcss",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_postcss_dark"
+    },
+    {
+      "name": "prettier",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_prettier"
+    },
+    {
+      "name": "prettier",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_prettier_dark"
+    },
+    {
+      "name": "python",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_python"
+    },
+    {
+      "name": "python",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_python_dark"
+    },
+    {
+      "name": "react",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_react"
+    },
+    {
+      "name": "react",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_react_dark"
+    },
+    {
+      "name": "ruby",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_ruby"
+    },
+    {
+      "name": "ruby",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_ruby_dark"
+    },
+    {
+      "name": "rust",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_rust"
+    },
+    {
+      "name": "rust",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_rust_dark"
+    },
+    {
+      "name": "sass",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_sass"
+    },
+    {
+      "name": "sass",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_sass_dark"
+    },
+    {
+      "name": "slides",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_slides"
+    },
+    {
+      "name": "slides",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_slides_dark"
+    },
+    {
+      "name": "stylelint",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_stylelint"
+    },
+    {
+      "name": "svelte",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_svelte"
+    },
+    {
+      "name": "svelte",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_svelte_dark"
+    },
+    {
+      "name": "svg",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_svg"
+    },
+    {
+      "name": "svg",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_svg_dark"
+    },
+    {
+      "name": "svgo",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_svgo"
+    },
+    {
+      "name": "svgo",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_svgo_dark"
+    },
+    {
+      "name": "swift",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_swift"
+    },
+    {
+      "name": "swift",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_swift_dark"
+    },
+    {
+      "name": "table",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_table"
+    },
+    {
+      "name": "table",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_table_dark"
+    },
+    {
+      "name": "tailwind",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_tailwind"
+    },
+    {
+      "name": "tailwind",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_tailwind_dark"
+    },
+    {
+      "name": "terraform",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_terraform"
+    },
+    {
+      "name": "terraform",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_terraform_dark"
+    },
+    {
+      "name": "text",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_text"
+    },
+    {
+      "name": "text",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_text_dark"
+    },
+    {
+      "name": "typescript",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_typescript"
+    },
+    {
+      "name": "typescript",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_typescript_dark"
+    },
+    {
+      "name": "vite",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_vite"
+    },
+    {
+      "name": "vite",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_vite_dark"
+    },
+    {
+      "name": "vue",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_vue"
+    },
+    {
+      "name": "vue",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_vue_dark"
+    },
+    {
+      "name": "wasm",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_wasm"
+    },
+    {
+      "name": "wasm",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_wasm_dark"
+    },
+    {
+      "name": "webpack",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_webpack"
+    },
+    {
+      "name": "webpack",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_webpack_dark"
+    },
+    {
+      "name": "word",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_word"
+    },
+    {
+      "name": "word",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_word_dark"
+    },
+    {
+      "name": "yml",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_yml"
+    },
+    {
+      "name": "yml",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_yml_dark"
+    },
+    {
+      "name": "zig",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_zig"
+    },
+    {
+      "name": "zig",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_zig_dark"
+    },
+    {
+      "name": "zip",
+      "category": "icons/file-types/light",
+      "source": "file_type_icon_zip"
+    },
+    {
+      "name": "zip",
+      "category": "icons/file-types/dark",
+      "source": "file_type_icon_zip_dark"
+    },
+    {
+      "name": "answer",
+      "category": "icons/call",
+      "source": "ic_call_answer"
+    },
+    {
+      "name": "answer_video",
+      "category": "icons/call",
+      "source": "ic_call_answer_video"
+    },
+    {
+      "name": "decline",
+      "category": "icons/call",
+      "source": "ic_call_decline"
+    },
+    {
+      "name": "google_docs",
+      "category": "icons/brands/logos",
+      "source": "logo_google_docs"
+    },
+    {
+      "name": "google_sheets",
+      "category": "icons/brands/logos",
+      "source": "logo_google_sheets"
+    },
+    {
+      "name": "google_slides",
+      "category": "icons/brands/logos",
+      "source": "logo_google_slides"
+    },
+    {
+      "name": "logo_dark",
+      "category": "icons/ui",
+      "source": "sentry_logo_dark"
+    }
+  ],
+  "icon_count": 240,
+  "styles": [
+    {
+      "name": "aibo_link_mark_chrome__0",
+      "css": "background: linear-gradient(135deg, #1E8E3E 0%, #34A853 100%);"
+    },
+    {
+      "name": "aibo_link_mark_chrome__1",
+      "css": "background: linear-gradient(135deg, #FCC934 0%, #FBBC04 100%);"
+    },
+    {
+      "name": "aibo_link_mark_chrome__2",
+      "css": "background: linear-gradient(135deg, #D93025 0%, #EA4335 100%);"
+    },
+    {
+      "name": "aibo_link_mark_outlook__0",
+      "css": "background: linear-gradient(135deg, #35B8F1 0%, #28A8EA 100%);"
+    },
+    {
+      "name": "aibo_link_mark_outlook__1",
+      "css": "background: linear-gradient(135deg, #1784D9 0%, #107AD5 50%, #0A63C9 100%);"
+    },
+    {
+      "name": "aibo_pay_brand_jcb__0",
+      "css": "background: linear-gradient(135deg, #007B40 0%, #55B330 100%);"
+    },
+    {
+      "name": "aibo_pay_brand_jcb__1",
+      "css": "background: linear-gradient(135deg, #1D2970 0%, #006DBA 100%);"
+    },
+    {
+      "name": "aibo_pay_brand_jcb__2",
+      "css": "background: linear-gradient(135deg, #6E2B2F 0%, #E30138 100%);"
+    },
+    {
+      "name": "aibo_show_app_icon__0",
+      "css": "background: linear-gradient(135deg, #E2B08E 0%, #D49470 55%, #BE6F4F 85%, #9A4B33 100%);"
+    },
+    {
+      "name": "aibo_show_claude_app_icon__0",
+      "css": "background: linear-gradient(135deg, #DC6038 0%, #D97757 100%);"
+    },
+    {
+      "name": "aibo_show_claude_app_icon__1",
+      "css": "background: linear-gradient(135deg, #FFFFFF 0%, rgba(255,255,255,0.749) 100%);"
+    },
+    {
+      "name": "aibo_show_claude_app_icon__2",
+      "css": "background: linear-gradient(135deg, rgba(255,255,255,0.000) 0%, rgba(255,255,255,0.627) 100%);"
+    },
+    {
+      "name": "aibo_show_claude_app_icon__3",
+      "css": "background: linear-gradient(135deg, #FFFFFF 0%, rgba(255,255,255,0.000) 100%);"
+    },
+    {
+      "name": "aibo_activity_row_ground",
+      "css": "border-radius: 10px;"
+    },
+    {
+      "name": "aibo_shortcut_background",
+      "css": "background-color: #F5F5F5;"
+    },
+    {
+      "name": "bg_ccr_code_block",
+      "css": "border-radius: 6px;"
+    },
+    {
+      "name": "glance_progress_horizontal",
+      "css": "border-radius: 5px;"
+    },
+    {
+      "name": "sentry_edit_text_border",
+      "css": "border-radius: 4px; border: 1px solid #AAAAAA; padding: 8px 8px 8px 8px;"
+    }
+  ],
+  "style_count": 18,
+  "removed": [
+    {
+      "name": "abc_vector_test",
+      "reason": "test/placeholder"
+    },
+    {
+      "name": "aibo_mascot_splash_icon",
+      "reason": "not a vector or shape"
+    },
+    {
+      "name": "aibo_shortcut_agent",
+      "reason": "not a vector or shape"
+    },
+    {
+      "name": "aibo_shortcut_converse",
+      "reason": "not a vector or shape"
+    },
+    {
+      "name": "aibo_shortcut_talk",
+      "reason": "not a vector or shape"
+    },
+    {
+      "name": "aibo_shortcut_text",
+      "reason": "not a vector or shape"
+    },
+    {
+      "name": "aibo_widget_preview_background",
+      "reason": "not a vector or shape"
+    },
+    {
+      "name": "aibo_widget_talk_disc",
+      "reason": "not a vector or shape"
+    },
+    {
+      "name": "file_type_icon_claude_dark",
+      "reason": "duplicate of file_type_icon_claude"
+    },
+    {
+      "name": "file_type_icon_cpp",
+      "reason": "duplicate of file_type_icon_c"
+    },
+    {
+      "name": "file_type_icon_cpp_dark",
+      "reason": "duplicate of file_type_icon_c_dark"
+    },
+    {
+      "name": "glance_button_ripple",
+      "reason": "not a vector or shape"
+    },
+    {
+      "name": "glance_ripple",
+      "reason": "not a vector or shape"
+    }
+  ],
+  "removed_count": 13,
+  "components": [
+    "button",
+    "field",
+    "input",
+    "select",
+    "textarea",
+    "card",
+    "badge",
+    "alert",
+    "tabs",
+    "avatar",
+    "switch",
+    "check",
+    "tooltip",
+    "progress",
+    "skeleton",
+    "list",
+    "divider",
+    "form-validation"
+  ],
+  "component_count": 18,
+  "stylesheets": [
+    "components.html",
+    "fonts/aibo-icons.css",
+    "styles/components.css",
+    "styles/shapes.css",
+    "tokens/tokens.css"
+  ],
+  "pages": [
+    "index.html",
+    "components.html"
+  ],
+  "assets": {
+    "fonts": [
+      "fonts/aibo-icons.ttf",
+      "fonts/anthropic_sans.ttf",
+      "fonts/anthropic_serif.ttf",
+      "fonts/jetbrains_mono.ttf"
+    ],
+    "illustrations": "illustrations/*.webp (17)"
+  }
+}

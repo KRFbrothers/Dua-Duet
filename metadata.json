@@ -1,0 +1,6 @@
+{
+  "name": "Dua",
+  "description": "AI workspace with multi-agent teams, memory space, automations, and high-thinking Gemini chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

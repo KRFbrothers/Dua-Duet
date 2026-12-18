@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Dua</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-brand': '#D97757',
+        'on-accent': '#FFFFFF',
+        'viewer-bg': '#141413',
+        'viewer-text': '#FAF9F5',
+        'tile-mint': '#9BE3B8',
+        'tile-cyan': '#3EC0EA',
+        'tile-yellow': '#FFD452',
+        'tile-violet': '#9D6AFB',
+        'tile-ink': '#141413',
+        'tile-brown': '#9A8F7F',
+        'tile-red': '#D52C36',
+        'tile-blue': '#1A85D4',
+        'tile-pink': '#D32A61',
+        'widget-ocean': '#007A85',
+        'widget-ocean-deep': '#005560',
+        'widget-sea-mint': '#6FE9DA',
+        'widget-violet': '#693ACF',
+        'widget-forest': '#1B5E3A',
+        'widget-blush': '#FFD6DF',
+        'widget-lime': '#C6F279',
+        'widget-plum': '#A631BE',
+        'widget-tangerine': '#D97757',
+        'widget-gold': '#FFD452',
+        'widget-cobalt': '#1A70E5',
+        'widget-slate': '#263238',
+        'widget-sun': '#FFD23F',
+        'light-primary': '#D97757',
+        'light-on-primary': '#141413',
+        'light-accent-brand-text': '#A33F24',
+        'light-accent-soft': '#F6E3DB',
+        'light-action-black': '#141413',
+        'light-on-action': '#FFFFFF',
+        'light-canvas-bg': '#FAF9F5',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#141413',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-muted': '#ECEAE7',
+        'light-chrome-active': '#E3DACC',
+        'light-user-bubble-bg': '#F6E3DB',
+        'light-hairline-border': '#E3DACC',
+        'light-active-border': '#141413',
+        'light-text-primary': '#141413',
+        'light-text-secondary': '#5E5E63',
+        'light-status-success': '#0F6B2C',
+        'light-status-success-bg': '#E6F4EA',
+        'light-status-info': '#0B4F80',
+        'light-status-info-bg': '#E4F1FB',
+        'light-status-amber': '#8A6A00',
+        'light-status-amber-bg': '#FBF3D9',
+        'light-status-error': '#B3262E',
+        'light-on-error': '#FFFFFF',
+        'light-status-error-bg': '#FBE7E8',
+        'light-code-keyword': '#A33F24',
+        'light-code-string': '#8A6A00',
+        'light-code-type': '#0B4F80',
+        'light-code-number': '#693ACF',
+        'light-code-comment': '#5E5E63',
+        'light-terminal-bg': '#141413',
+        'light-terminal-text': '#FAF9F5',
+        'light-terminal-dim': '#ADADB1',
+        'light-terminal-success': '#5ECC71',
+        'light-terminal-error': '#FF6762',
+        'dark-primary': '#D97757',
+        'dark-on-primary': '#141413',
+        'dark-accent-brand-text': '#FFA359',
+        'dark-accent-soft': '#362219',
+        'dark-action-black': '#FAF9F5',
+        'dark-on-action': '#141413',
+        'dark-canvas-bg': '#141413',
+        'dark-surface': '#262522',
+        'dark-on-surface': '#FAF9F5',
+        'dark-surface-card': '#262522',
+        'dark-surface-muted': '#21201E',
+        'dark-chrome-active': '#34322E',
+        'dark-user-bubble-bg': '#362219',
+        'dark-hairline-border': '#363430',
+        'dark-active-border': '#FAF9F5',
+        'dark-text-primary': '#FAF9F5',
+        'dark-text-secondary': '#ADADB1',
+        'dark-status-success': '#5ECC71',
+        'dark-status-success-bg': '#12301C',
+        'dark-status-info': '#69B1FF',
+        'dark-status-info-bg': '#0E2A3D',
+        'dark-status-amber': '#FFD452',
+        'dark-status-amber-bg': '#33290A',
+        'dark-status-error': '#FF6762',
+        'dark-on-error': '#141413',
+        'dark-status-error-bg': '#3A1417',
+        'dark-code-keyword': '#FFA359',
+        'dark-code-string': '#FFD452',
+        'dark-code-type': '#69B1FF',
+        'dark-code-number': '#9D6AFB',
+        'dark-code-comment': '#ADADB1',
+        'dark-terminal-bg': '#141413',
+        'dark-terminal-text': '#FAF9F5',
+        'dark-terminal-dim': '#ADADB1',
+        'dark-terminal-success': '#5ECC71',
+        'dark-terminal-error': '#FF6762',
+      },
+      borderRadius: {
+        'DEFAULT': '22px',
+        'card': '22px',
+        'bubble': '22px',
+        'sheet': '28px',
+        'pill': '9999px',
+        'filter': '10px',
+        'doc': '18px',
+        'thumb': '12px',
+        'badge': '7px',
+        'code': '14px',
+        'inline-code': '6px',
+      },
+      spacing: {
+        'screen-horizontal': '16px',
+        'card-padding': '16px',
+        'top-bar-clearance': '84px',
+        'bottom-bar-clearance': '104px',
+        'fab-bottom-clearance': '148px',
+        'quickadd-bottom-clearance': '172px',
+        'nav-gap': '12px',
+        'list-gap': '20px',
+        'icon-text-gap': '12px',
+        'filter-gap': '16px',
+        'grid-gap': '12px',
+        'tile-padding': '14px',
+        'settings-row-x': '16px',
+        'settings-row-y': '14px',
+        'sheet-section-gap': '18px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'widget': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'code': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-serif': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-medium': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-large': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-medium': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-large': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-medium': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'widget-hero': ['34px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'widget-hero-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'widget-fine': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'code-medium': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'code-small': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'instant': '120ms',
+        'quick': '150ms',
+        'standard': '200ms',
+        'calm': '250ms',
+        'gentle': '400ms',
+      },
+      transitionDelay: {
+        'instant': '0ms',
+        'quick': '0ms',
+        'standard': '0ms',
+        'calm': '0ms',
+        'gentle': '0ms',
+      },
+      transitionTimingFunction: {
+        'instant': 'linear',
+        'quick': 'cubic-bezier(0.2, 0, 0, 1)',
+        'standard': 'cubic-bezier(0.2, 0, 0, 1)',
+        'calm': 'cubic-bezier(0.05, 0.7, 0.1, 1)',
+        'gentle': 'cubic-bezier(0.05, 0.7, 0.1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-canvas-bg text-light-text-primary font-body antialiased">
+
+  <div class="relative min-h-[884px] max-w-md mx-auto bg-light-canvas-bg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Subtle Top Scrim -->
+    <div class="fixed top-0 left-0 right-0 h-24 z-20 max-w-md mx-auto bg-gradient-to-b from-light-canvas-bg via-light-canvas-bg/90 to-transparent pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Floating Top Bar -->
+    <header class="fixed top-0 left-0 right-0 z-30 max-w-md mx-auto px-screen-horizontal pt-4 flex items-center justify-between pointer-events-none">
+      <!-- COMPONENT: button-icon -->
+      <a data-component-id="button-icon" data-component-type="button" data-component-variant="icon" href="../channels/Channels.html" aria-label="Open menu" class="pointer-events-auto inline-flex items-center justify-center w-11 h-11 rounded-pill bg-light-surface-card border border-light-hairline-border text-light-text-primary shadow-[0_2px_10px_rgba(20,20,19,0.06)] transition-standard duration-standard ease-standard hover:bg-light-surface-muted active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border">
+        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 17h16"></path>
+        </svg>
+      </a>
+
+      <!-- Center Brand Mark (48px) -->
+      <div class="pointer-events-auto inline-flex items-center justify-center w-12 h-12 rounded-pill bg-light-surface-card/95 backdrop-blur-md border border-light-hairline-border shadow-[0_6px_20px_rgba(20,20,19,0.06)]" aria-label="Dua">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-pill bg-accent-brand text-light-on-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12c2.5-3 5-3 7.5 0s5 3 7.5 0 2.5-2 3-2"></path>
+          </svg>
+        </span>
+      </div>
+
+      <!-- Right Utility + Profile Capsule [Grid | F] -->
+      <div class="pointer-events-auto inline-flex items-center gap-1 p-1 h-11 rounded-pill bg-light-surface-card/95 backdrop-blur-md border border-light-hairline-border shadow-[0_6px_20px_rgba(20,20,19,0.06)]">
+        <a href="../space-grid/SpaceGrid.html" aria-label="All tools" class="inline-flex items-center justify-center w-9 h-9 rounded-pill text-light-text-primary hover:bg-light-surface-muted transition-quick duration-quick ease-quick active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span>
+        </a>
+        <a href="../settings/Settings.html" aria-label="Account profile" class="inline-flex items-center justify-center w-9 h-9 rounded-pill bg-tile-mint border border-light-hairline-border text-light-text-primary hover:opacity-90 transition-quick duration-quick ease-quick active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border">
+          <span data-design-text-token="label-medium" class="font-label text-label-medium text-light-text-primary">F</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content (Simple & Plain) -->
+    <main class="min-h-[884px] px-screen-horizontal pt-top-bar-clearance pb-[184px] flex flex-col items-center justify-center text-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <div class="flex flex-col items-center gap-2.5 max-w-[320px]">
+        <h1 data-design-text-token="display-serif" class="font-display text-display-serif text-light-text-primary text-balance">
+          Good evening, Fareed
+        </h1>
+        <p data-design-text-token="body-medium" class="font-body text-body-medium text-light-text-secondary text-pretty">
+          Ask Dua anything or start a new chat.
+        </p>
+      </div>
+    </main>
+
+    <!-- Bottom Scrim -->
+    <div class="fixed bottom-0 left-0 right-0 h-36 z-20 max-w-md mx-auto bg-gradient-to-t from-light-canvas-bg via-light-canvas-bg/95 to-transparent pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Floating Quick-Composer Bar -->
+    <div class="fixed bottom-20 left-0 right-0 z-30 max-w-md mx-auto px-screen-horizontal">
+      <div class="h-14 pl-2 pr-1.5 rounded-pill bg-light-surface-card/95 backdrop-blur-md border border-light-hairline-border shadow-[0_6px_20px_rgba(20,20,19,0.06)] flex items-center gap-2">
+        <button type="button" aria-label="Add attachment" class="inline-flex items-center justify-center w-10 h-10 rounded-pill text-light-text-primary hover:bg-light-surface-muted transition-quick duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border shrink-0">
+          <span class="material-symbols-outlined text-[21px]" aria-hidden="true">add</span>
+        </button>
+        <input type="text" placeholder="Message Dua" aria-label="Message Dua" class="flex-1 min-w-0 bg-transparent border-0 p-0 font-body text-body-large text-light-text-primary placeholder:text-light-text-secondary focus:ring-0 focus:outline-none">
+        <button type="button" aria-label="Voice input" class="inline-flex items-center justify-center w-10 h-10 rounded-pill text-light-text-primary hover:bg-light-surface-muted transition-quick duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 1.67C7.7 1.67 5.83 3.53 5.83 5.83L5.83 8.54C5.83 10.84 7.7 12.71 10 12.71C12.3 12.71 14.17 10.84 14.17 8.54L14.17 5.83C14.17 3.53 12.3 1.67 10 1.67ZM10 2.92C11.61 2.92 12.92 4.22 12.92 5.83L12.92 8.54C12.92 10.16 11.61 11.46 10 11.46C8.39 11.46 7.08 10.16 7.08 8.54L7.08 5.83C7.08 4.22 8.39 2.92 10 2.92Z M16.25 8.54C16.25 11.88 13.45 14.58 10 14.58C9.66 14.58 9.38 14.86 9.38 15.21C9.38 15.55 9.66 15.83 10 15.83C14.14 15.83 17.5 12.57 17.5 8.54C17.5 8.2 17.22 7.92 16.88 7.92C16.53 7.92 16.25 8.2 16.25 8.54ZM10 14.58C6.55 14.58 3.75 11.88 3.75 8.54C3.75 8.2 3.47 7.92 3.13 7.92C2.78 7.92 2.5 8.2 2.5 8.54C2.5 12.57 5.86 15.83 10 15.83C10.34 15.83 10.62 15.55 10.62 15.21C10.62 14.86 10.34 14.58 10 14.58ZM9.38 15.21L9.38 17.71C9.38 18.05 9.66 18.33 10 18.33C10.34 18.33 10.62 18.05 10.62 17.71L10.62 15.21C10.62 14.86 10.34 14.58 10 14.58C9.66 14.58 9.38 14.86 9.38 15.21Z" fill="currentColor"></path>
+          </svg>
+        </button>
+        <!-- COMPONENT: button-icon-send -->
+        <button data-component-id="button-icon-send" data-component-type="button" data-component-variant="icon" type="button" aria-label="Voice mode" class="inline-flex items-center justify-center w-11 h-11 rounded-pill bg-light-action-black text-light-on-action transition-standard duration-standard ease-standard hover:opacity-90 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M2.5 9.58L2.5 10.42C2.5 10.76 2.78 11.04 3.13 11.04C3.47 11.04 3.75 10.76 3.75 10.42L3.75 9.58C3.75 9.24 3.47 8.96 3.13 8.96C2.78 8.96 2.5 9.24 2.5 9.58ZM6.04 7.5L6.04 12.5C6.04 12.84 6.32 13.12 6.67 13.12C7.01 13.12 7.29 12.84 7.29 12.5L7.29 7.5C7.29 7.16 7.01 6.88 6.67 6.88C6.32 6.88 6.04 7.16 6.04 7.5ZM9.38 3.13L9.38 16.88C9.38 17.22 9.66 17.5 10 17.5C10.34 17.5 10.62 17.22 10.62 16.88L10.62 3.13C10.62 2.78 10.34 2.5 10 2.5C9.66 2.5 9.38 2.78 9.38 3.13ZM12.71 7.5L12.71 12.5C12.71 12.84 12.99 13.12 13.33 13.12C13.68 13.12 13.96 12.84 13.96 12.5L13.96 7.5C13.96 7.16 13.68 6.88 13.33 6.88C12.99 6.88 12.71 7.16 12.71 7.5ZM16.25 9.58L16.25 10.42C16.25 10.76 16.53 11.04 16.88 11.04C17.22 11.04 17.5 10.76 17.5 10.42L17.5 9.58C17.5 9.24 17.22 8.96 16.88 8.96C16.53 8.96 16.25 9.24 16.25 9.58Z" fill="currentColor"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating 3+1 Bottom Navigation -->
+    <nav aria-label="Primary" class="fixed bottom-3 left-0 right-0 z-30 max-w-md mx-auto px-screen-horizontal flex items-center justify-between gap-nav-gap">
+      <div class="flex-1 h-14 px-1.5 rounded-pill bg-light-surface-card/95 backdrop-blur-md border border-light-hairline-border shadow-[0_6px_20px_rgba(20,20,19,0.06)] grid grid-cols-3 items-center gap-1">
+        <a href="../chat/Chat.html" aria-current="page" aria-label="Chat" class="h-11 rounded-pill bg-light-chrome-active flex items-center justify-center text-light-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3.5c-4.97 0-9 3.47-9 7.75 0 2.04.92 3.9 2.43 5.29-.22 1.24-.78 2.48-1.56 3.41-.24.28-.02.71.35.67 1.66-.17 3.31-.78 4.46-1.58 1.03.31 2.15.46 3.32.46 4.97 0 9-3.47 9-7.75S16.97 3.5 12 3.5z"></path>
+          </svg>
+        </a>
+        <a href="../automations-my/AutomationsMy.html" aria-label="Tasks" class="h-11 rounded-pill flex items-center justify-center text-light-text-secondary hover:text-light-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 7.5l2 2 3.5-3.5"></path>
+            <path d="M13 8h6.5"></path>
+            <circle cx="7" cy="16" r="2.25"></circle>
+            <path d="M13 16h6.5"></path>
+          </svg>
+        </a>
+        <a href="../space/Space.html" aria-label="Space" class="h-11 rounded-pill flex items-center justify-center text-light-text-secondary hover:text-light-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border">
+          <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M9.43 5.88L9.63 3.97L9.71 3.65L9.79 3.47C9.94 3.25 10.15 3.08 10.39 2.98L10.59 2.93L10.91 2.92L14.86 3.27L16.03 3.41L16.35 3.49L16.53 3.57C16.75 3.72 16.92 3.93 17.02 4.17L17.07 4.36L17.08 4.69L16.99 5.87L16.47 11.32L16.34 12.5L16.26 12.81L16.18 12.99C16.03 13.22 15.82 13.39 15.58 13.49L15.38 13.54L15.06 13.55L11.69 13.25L11.56 14.49L13.76 14.7L15.04 14.8L15.55 14.77L16.04 14.65C16.53 14.46 16.94 14.11 17.23 13.67L17.44 13.21L17.57 12.72L17.71 11.44L18.24 5.98L18.33 4.71L18.31 4.2L18.18 3.71C17.99 3.22 17.64 2.8 17.2 2.52L16.75 2.31L16.25 2.18L14.98 2.03L12.21 1.76L10.93 1.67L10.42 1.69L9.93 1.82C9.44 2.01 9.03 2.35 8.74 2.8L8.53 3.25L8.4 3.75L8.18 5.77L9.43 5.88Z M7.79 5.3L5.02 5.57L3.75 5.72L3.25 5.84L2.8 6.05C2.35 6.34 2.01 6.75 1.82 7.24L1.69 7.73L1.67 8.24L1.76 9.52L2.28 14.97L2.43 16.25L2.56 16.75L2.77 17.2C3.05 17.64 3.47 17.99 3.96 18.18L4.45 18.31L4.96 18.33L6.24 18.24L9.01 17.97L10.28 17.82L10.78 17.69L11.23 17.48C11.67 17.2 12.02 16.78 12.21 16.29L12.33 15.8L12.36 15.29L12.27 14.01L11.74 8.56L11.6 7.28L11.47 6.79L11.26 6.33C10.97 5.89 10.56 5.54 10.06 5.35L9.58 5.23L9.07 5.2L7.79 5.3ZM7.91 6.54L9.09 6.45L9.41 6.46L9.61 6.51C9.85 6.61 10.06 6.78 10.21 7L10.29 7.19L10.37 7.5L10.5 8.68L11.02 14.13L11.11 15.31L11.1 15.63L11.05 15.83C10.95 16.08 10.78 16.28 10.56 16.43L10.38 16.51L10.06 16.59L6.12 16.99L4.94 17.08L4.62 17.07L4.42 17.02C4.18 16.92 3.97 16.75 3.83 16.53L3.74 16.34L3.66 16.03L3.53 14.85L3 9.4L2.92 8.22L2.93 7.9L2.98 7.7C3.08 7.46 3.25 7.25 3.47 7.11L3.65 7.02L3.97 6.95L7.91 6.54Z" fill="currentColor"></path>
+          </svg>
+        </a>
+      </div>
+
+      <!-- COMPONENT: button-icon -->
+      <a data-component-id="button-icon" data-component-type="button" data-component-variant="icon" href="../agents/Agents.html" aria-label="Agents" class="inline-flex items-center justify-center w-14 h-14 rounded-pill bg-light-surface-card border border-light-hairline-border text-light-text-secondary hover:text-light-text-primary shadow-[0_6px_20px_rgba(20,20,19,0.06)] shrink-0 transition-standard duration-standard ease-standard hover:bg-light-surface-muted active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4v3"></path>
+          <rect x="5" y="7" width="14" height="11" rx="3.5"></rect>
+          <path d="M2.5 12.5h2.5"></path>
+          <path d="M19 12.5h2.5"></path>
+          <path d="M9.5 11.5v2"></path>
+          <path d="M14.5 11.5v2"></path>
+        </svg>
+      </a>
+    </nav>
+
+  </div>
+
+
+
+</body></html>

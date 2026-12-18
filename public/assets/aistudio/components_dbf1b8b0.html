@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aibo Design System — Components</title>
+<link rel="stylesheet" href="tokens/tokens.css">
+<link rel="stylesheet" href="fonts/aibo-icons.css">
+<link rel="stylesheet" href="styles/components.css">
+<style>
+  @font-face { font-family:'Anthropic Sans'; src:url('fonts/anthropic_sans.ttf'); font-weight:400; }
+  @font-face { font-family:'Anthropic Serif'; src:url('fonts/anthropic_serif.ttf'); font-weight:400; }
+  @font-face { font-family:'JetBrains Mono'; src:url('fonts/jetbrains_mono.ttf'); font-weight:400; }
+
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--color-brand-paper); color:var(--color-brand-ink);
+         font-family:var(--font-sans); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  .layout { display:flex; align-items:flex-start; }
+
+  /* sidebar */
+  .side { position:sticky; top:0; height:100vh; width:238px; flex:none;
+          padding:28px 18px 28px 24px; border-right:1px solid var(--color-neutral-200);
+          overflow:auto; }
+  .side__title { font-family:var(--font-serif); font-size:20px; letter-spacing:-.01em; }
+  .side__title span { display:block; font-family:var(--font-sans); font-size:11px;
+                      letter-spacing:.14em; text-transform:uppercase; font-weight:600;
+                      color:var(--color-brand-clay-text); margin-bottom:8px; }
+  .side__nav { display:flex; flex-direction:column; gap:2px; margin-top:22px; }
+  .side__nav a { text-decoration:none; font-size:13px; padding:6px 10px; border-radius:8px;
+                 color:var(--color-text-muted); }
+  .side__nav a:hover { background:var(--color-neutral-100); color:var(--color-brand-ink); }
+  .side__nav a:focus-visible { outline:2px solid var(--color-brand-clay); outline-offset:1px; }
+  .side__back { display:inline-block; margin-top:22px; font-size:12px; font-weight:600;
+                text-decoration:none; color:var(--color-brand-clay-text); }
+  .side__back:hover { text-decoration:underline; }
+
+  /* main */
+  .main { flex:1; min-width:0; padding:56px 56px 96px; }
+  .hero { border-bottom:1px solid var(--color-neutral-200); padding-bottom:32px; margin-bottom:40px; }
+  .eyebrow { font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+             color:var(--color-brand-clay-text); font-weight:600; }
+  h1 { font-family:var(--font-serif); font-size:44px; line-height:1.05; margin:12px 0 10px;
+       letter-spacing:-.02em; }
+  .lede { font-size:16px; line-height:1.6; color:var(--color-neutral-700); max-width:620px; margin:0; }
+  .stats { display:flex; gap:32px; margin-top:24px; flex-wrap:wrap; }
+  .stat b { display:block; font-size:26px; font-family:var(--font-serif); }
+  .stat span { font-size:12px; color:var(--color-text-muted); }
+
+  .sec { margin-bottom:40px; scroll-margin-top:24px; }
+  .sec h2 { font-family:var(--font-serif); font-size:26px; margin:0 0 4px; letter-spacing:-.01em; }
+  .sub { color:var(--color-text-muted); font-size:13px; margin:0 0 16px; line-height:1.5; }
+  .sub code, .lede code { font-family:var(--font-mono); font-size:12px; }
+
+  .panel { background:var(--color-neutral-0); border:1px solid var(--color-border-strong);
+           border-radius:var(--radius-2xl); overflow:hidden; box-shadow:var(--shadow-sm); }
+  .panel__demo { padding:24px; }
+  .panel__code { border-top:1px solid var(--color-neutral-200); }
+  .panel__code summary { cursor:pointer; padding:10px 24px; font-size:12px; font-weight:600;
+                         color:var(--color-text-muted); list-style:none; }
+  .panel__code summary::-webkit-details-marker { display:none; }
+  .panel__code summary::before { content:"\25B8  "; }
+  .panel__code[open] summary::before { content:"\25BE  "; }
+  .panel__code summary:hover { color:var(--color-brand-ink); }
+  .panel__code summary:focus-visible { outline:2px solid var(--color-brand-clay); outline-offset:-2px; }
+  .panel__code pre { margin:0; padding:14px 24px 18px; overflow-x:auto;
+                     background:var(--color-neutral-100); font-family:var(--font-mono);
+                     font-size:12px; line-height:1.65; }
+
+  .demo-row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .demo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px; }
+  .demo-stack { display:flex; flex-direction:column; gap:10px; }
+
+  footer { margin-top:64px; padding-top:20px; border-top:1px solid var(--color-neutral-200);
+           font-size:12px; color:var(--color-text-muted); }
+
+  @media (max-width: 900px) {
+    .layout { display:block; }
+    .side { position:static; height:auto; width:auto; border-right:none;
+            border-bottom:1px solid var(--color-neutral-200); padding:20px 24px; }
+    .side__nav { flex-direction:row; flex-wrap:wrap; gap:4px; margin-top:14px; }
+    .side__back { margin-top:10px; }
+    .main { padding:32px 24px 72px; }
+    h1 { font-size:34px; }
+  }
+:root[data-theme="dark"] {
+    --color-brand-paper: #141413;
+    --color-brand-ink: #FAF9F5;
+    --color-neutral-0: #1E1E1C;
+    --color-neutral-50: #1E1E1C;
+    --color-neutral-100: #262624;
+    --color-neutral-150: #2C2C29;
+    --color-neutral-200: #3A3A37;
+    --color-neutral-300: #4A4A46;
+    --color-neutral-400: #8A8A86;
+    --color-neutral-500: #ADADB1;
+    --color-neutral-700: #D6D4CE;
+    --color-neutral-800: #E8E6E0;
+    --color-neutral-900: #FAF9F5;
+    --color-brand-clay: #FFA359;
+    --color-brand-clay-dark: #FF8A4C;
+    /* WCAG AA verified dark values */
+    --color-text-muted: #ADADB1;      /* 8.24:1 on ink, 7.47:1 on card */
+    --color-text-subtle: #8A8A86;     /* 5.32:1 on ink, 4.82:1 on card */
+    --color-border-strong: #696964;   /* 3.34:1 on ink, 3.03:1 on card */
+    --color-border-on-fill: #84847E;  /* 3.03:1 on neutral-200 fill */
+    --color-brand-clay-text: #FFA359; /* 9.34:1 on ink */
+    --color-error-text: #FF9A9A;      /* 9.08:1 on ink */
+    --color-success-text: #7FE39A;    /* 11.72:1 on ink */
+    --color-warning-text: #FFD452;    /* 12.98:1 on ink */
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --color-brand-paper: #141413;
+      --color-brand-ink: #FAF9F5;
+      --color-neutral-0: #1E1E1C;
+      --color-neutral-50: #1E1E1C;
+      --color-neutral-100: #262624;
+      --color-neutral-150: #2C2C29;
+      --color-neutral-200: #3A3A37;
+      --color-neutral-300: #4A4A46;
+      --color-neutral-400: #8A8A86;
+      --color-neutral-500: #ADADB1;
+      --color-neutral-700: #D6D4CE;
+      --color-neutral-800: #E8E6E0;
+      --color-neutral-900: #FAF9F5;
+      --color-brand-clay: #FFA359;
+      --color-brand-clay-dark: #FF8A4C;
+      --color-text-muted: #ADADB1;
+      --color-text-subtle: #8A8A86;
+      --color-border-strong: #696964;
+      --color-border-on-fill: #84847E;
+      --color-brand-clay-text: #FFA359;
+      --color-error-text: #FF9A9A;
+      --color-success-text: #7FE39A;
+      --color-warning-text: #FFD452;
+    }
+  }
+
+  .theme-toggle {
+    position:fixed; top:18px; right:18px; z-index:10;
+    display:inline-flex; align-items:center; gap:8px;
+    padding:8px 14px; border-radius:999px; cursor:pointer;
+    border:1px solid var(--color-border-strong);
+    background:var(--color-neutral-0); color:var(--color-brand-ink);
+    font-family:var(--font-sans); font-size:12px; font-weight:600;
+    box-shadow:var(--shadow-sm);
+  }
+  .theme-toggle:hover { border-color:var(--color-brand-clay); }
+  .theme-toggle:focus-visible { outline:2px solid var(--color-brand-clay); outline-offset:2px; }
+
+
+  /* search + copy */
+  .side__search { width:100%; margin-top:18px; padding:8px 10px; border-radius:8px;
+                  border:1px solid var(--color-border-strong); background:var(--color-neutral-0);
+                  color:var(--color-brand-ink); font-family:var(--font-sans); font-size:13px; }
+  .side__search::placeholder { color:var(--color-text-muted); }
+  .side__search:focus-visible { outline:2px solid var(--color-brand-clay); outline-offset:1px; }
+  .side__empty { display:none; font-size:12px; color:var(--color-text-muted); padding:8px 10px; }
+  .side__empty.is-visible { display:block; }
+  .sec.is-hidden { display:none; }
+  .panel__code { position:relative; }
+  .panel__code > summary { display:flex; align-items:center; justify-content:space-between; }
+  .copy-btn { margin-left:auto; padding:4px 10px; border-radius:6px;
+              border:1px solid var(--color-border-strong); background:var(--color-neutral-0);
+              color:var(--color-text-muted); font-family:var(--font-sans); font-size:11px;
+              font-weight:600; cursor:pointer; }
+  .copy-btn:hover { color:var(--color-brand-ink); border-color:var(--color-brand-clay); }
+  .copy-btn:focus-visible { outline:2px solid var(--color-brand-clay); outline-offset:1px; }
+  .copy-btn.is-copied { color:var(--color-success-text); border-color:var(--color-success-text); }
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+  <span id="themeIcon">◐</span><span id="themeLabel">Dark</span>
+</button>
+<div class="layout">
+  <aside class="side">
+    <div class="side__title"><span>Aibo Design System</span>Components</div>
+    <input class="side__search" id="compSearch" type="search" placeholder="Search components…" aria-label="Search components">
+    <p class="side__empty" id="compEmpty">No components match.</p>
+    <nav class="side__nav" aria-label="Component sections">
+        <a href="#buttons">Buttons</a>
+        <a href="#fields">Form fields</a>
+        <a href="#validation">Form validation states</a>
+        <a href="#cards">Cards</a>
+        <a href="#badges">Badges</a>
+        <a href="#alerts">Alerts</a>
+        <a href="#tabs">Tabs</a>
+        <a href="#avatars">Avatars</a>
+        <a href="#controls">Toggle, checkbox &amp; radio</a>
+        <a href="#tooltip">Tooltip</a>
+        <a href="#progress">Progress</a>
+        <a href="#skeleton">Skeleton</a>
+        <a href="#list">List</a>
+        <a href="#divider">Divider</a>
+        <a href="#icons">Icon sizes</a>
+        <a href="#live-validation">Live validation demo</a>
+    </nav>
+    <a class="side__back" href="index.html">← Full design system</a>
+  </aside>
+  <main class="main">
+    <header class="hero">
+      <div class="eyebrow">Component preview</div>
+      <h1>Components</h1>
+      <p class="lede">Every component from <code>styles/components.css</code> rendered live —
+        buttons, fields, validation states, cards, badges, alerts, tabs and controls.
+        Each block has its HTML snippet; everything follows the theme toggle.</p>
+      <div class="stats">
+        <div class="stat"><b>16</b><span>component groups</span></div>
+        <div class="stat"><b>18</b><span>CSS components</span></div>
+        <div class="stat"><b>240</b><span>icon glyphs</span></div>
+      </div>
+    </header>
+      <section class="sec" id="buttons">
+        <h2>Buttons</h2>
+        <p class="sub">Primary, secondary, ghost and danger variants, three sizes and an icon-only button.</p>
+        <div class="panel">
+          <div class="panel__demo"><div class="demo-row">
+  <button class="btn btn--primary" type="button">Primary</button>
+  <button class="btn btn--secondary" type="button">Secondary</button>
+  <button class="btn btn--ghost" type="button">Ghost</button>
+  <button class="btn btn--danger" type="button">Danger</button>
+  <button class="btn btn--primary" type="button" disabled>Disabled</button>
+</div>
+<div class="demo-row" style="margin-top:12px">
+  <button class="btn btn--primary btn--sm" type="button">Small</button>
+  <button class="btn btn--primary" type="button">Medium</button>
+  <button class="btn btn--primary btn--lg" type="button">Large</button>
+  <button class="btn btn--secondary btn--icon" type="button" aria-label="Edit"><i class="ai ai-ui__edit" aria-hidden="true"></i></button>
+</div></div>
+          <details class="panel__code"><summary>HTML</summary><pre><code>&lt;button class=&quot;btn btn--primary&quot;&gt;Primary&lt;/button&gt;
+&lt;button class=&quot;btn btn--secondary&quot;&gt;Secondary&lt;/button&gt;
+&lt;button class=&quot;btn btn--ghost&quot;&gt;Ghost&lt;/button&gt;
+&lt;button class=&quot;btn btn--danger&quot;&gt;Danger&lt;/button&gt;
+&lt;button class=&quot;btn btn--primary&quot; disabled&gt;Disabled&lt;/button&gt;
+
+&lt;button class=&quot;btn btn--primary btn--sm&quot;&gt;Small&lt;/button&gt;
+&lt;button class=&quot;btn btn--primary btn--lg&quot;&gt;Large&lt;/button&gt;
+&lt;button class=&quot;btn btn--secondary btn--icon&quot; aria-label=&quot;Edit&quot;&gt;
+  &lt;i class=&quot;ai ai-ui__edit&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+&lt;/button&gt;</code></pre></details>
+        </div>
+      </section>
+      <section class="sec" id="fields">
+        <h2>Form fields</h2>
+        <p class="sub">Text input, select and textarea with label and hint.</p>
+        <div class="panel">
+          <div class="panel__demo"><div class="demo-grid">
+  <div class="field">
+    <label class="field__label" for="cp-name">Name</label>
+    <input class="input" id="cp-name" type="text" placeholder="e.g. Aibo workspace">
+    <span class="field__hint">Shown in the sidebar.</span>
+  </div>
+  <div class="field">
+    <label class="field__label" for="cp-email">Email</label>
+    <input class="input" id="cp-email" type="email" placeholder="you@example.com">
+  </div>
+  <div class="field">
+    <label class="field__label" for="cp-role">Role</label>
+    <select class="select" id="cp-role">
+      <option>Owner</option><option>Editor</option><option>Viewer</option>
+    </select>
+  </div>
+  <div class="field">
+    <label class="field__label" for="cp-note">Note</label>
+    <textarea class="textarea" id="cp-note" placeholder="Write a note…"></textarea>
+  </div>
+</div></div>
+          <details class="panel__code"><summary>HTML</summary><pre><code>&lt;div class=&quot;field&quot;&gt;
+  &lt;label class=&quot;field__label&quot; for=&quot;name&quot;&gt;Name&lt;/label&gt;
+  &lt;input class=&quot;input&quot; id=&quot;name&quot; type=&quot;text&quot; placeholder=&quot;e.g. Aibo workspace&quot;&gt;
+  &lt;span class=&quot;field__hint&quot;&gt;Shown in the sidebar.&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;field&quot;&gt;
+  &lt;label class=&quot;field__label&quot; for=&quot;role&quot;&gt;Role&lt;/label&gt;
+  &lt;select class=&quot;select&quot; id=&quot;role&quot;&gt;
+    &lt;option&gt;Owner&lt;/option&gt;&lt;option&gt;Editor&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;field&quot;&gt;
+  &lt;label class=&quot;field__label&quot; for=&quot;note&quot;&gt;Note&lt;/label&gt;
+  &lt;textarea class=&quot;textarea&quot; id=&quot;note&quot;&gt;&lt;/textarea&gt;
+&lt;/div&gt;</code></pre></details>
+        </div>
+      </section>
+      <section class="sec" id="validation">
+        <h2>Form validation states</h2>
+        <p class="sub">Error, success, warning and disabled states — the state class colours the control, the message and the icon together.</p>
+        <div class="panel">
+          <div class="panel__demo"><div class="demo-grid">
+  <div class="field field--error">
+    <label class="field__label" for="cp-v-email">Email <span class="field__required" aria-hidden="true">*</span></label>
+    <div class="input-wrap input-wrap--error">
+      <i class="ai ai-ui__globe input-wrap__icon" aria-hidden="true"></i>
+      <input class="input input--error" id="cp-v-email" type="email" value="not-an-email" aria-invalid="true" aria-describedby="cp-v-email-msg">
+    </div>
+    <span class="field__msg field__error" id="cp-v-email-msg" role="alert"><i class="ai ai-notifications__block" aria-hidden="true"></i>Enter a valid email address.</span>
+  </div>
+
+  <div class="field field--success">
+    <label class="field__label" for="cp-v-user">Username</label>
+    <div class="input-wrap input-wrap--success">
+      <i class="ai ai-ui__user_circle input-wrap__icon" aria-hidden="true"></i>
+      <input class="input input--success" id="cp-v-user" type="text" value="aibo_team" aria-describedby="cp-v-user-msg">
+    </div>
+    <span class="field__msg field__success" id="cp-v-user-msg"><i class="ai ai-ui__ticked_lines" aria-hidden="true"></i>Username is available.</span>
+  </div>
+
+  <div class="field field--warning">
+    <label class="field__label" for="cp-v-pass">Password</label>
+    <div class="input-wrap input-wrap--warning input-wrap--suffix">
+      <i class="ai ai-ui__ic_passkey input-wrap__icon" aria-hidden="true"></i>
+      <input class="input input--warning" id="cp-v-pass" type="password" value="abc12345" aria-describedby="cp-v-pass-msg">
+      <span class="input-wrap__suffix">8/12</span>
+    </div>
+    <span class="field__msg field__warning" id="cp-v-pass-msg"><i class="ai ai-notifications__line_drop" aria-hidden="true"></i>Weak — add a symbol or a longer phrase.</span>
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="cp-v-id">Workspace ID</label>
+    <input class="input" id="cp-v-id" type="text" value="ws_8f2a91" disabled>
+    <span class="field__hint">Assigned automatically — cannot be changed.</span>
+  </div>
+
+  <div class="field field--error">
+    <label class="field__label" for="cp-v-role">Role</label>
+    <select class="select select--error" id="cp-v-role" aria-invalid="true" aria-describedby="cp-v-role-msg">
+      <option value="">Choose a role…</option><option>Owner</option><option>Editor</option>
+    </select>
+    <span class="field__msg field__error" id="cp-v-role-msg" role="alert"><i class="ai ai-notifications__block" aria-hidden="true"></i>Select a role to continue.</span>
+  </div>
+
+  <div class="field field--error">
+    <label class="field__label" for="cp-v-note">Note</label>
+    <textarea class="textarea textarea--error" id="cp-v-note" aria-invalid="true" aria-describedby="cp-v-note-msg" placeholder="Write a note…"></textarea>
+    <div class="field__row">
+      <span class="field__msg field__error" id="cp-v-note-msg" role="alert"><i class="ai ai-notifications__block" aria-hidden="true"></i>This field is required.</span>
+      <span class="field__counter">0 / 200</span>
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="cp-v-terms">Terms</label>
+    <label class="check check--error"><input type="checkbox" id="cp-v-terms" aria-invalid="true" aria-describedby="cp-v-terms-msg"> I accept the terms</label>
+    <span class="field__msg field__error" id="cp-v-terms-msg" role="alert"><i class="ai ai-notifications__block" aria-hidden="true"></i>You must accept the terms.</span>
+  </div>
+</div></div>
+          <details class="panel__code"><summary>HTML</summary><pre><code>&lt;div class=&quot;field field--error&quot;&gt;
+  &lt;label class=&quot;field__label&quot; for=&quot;email&quot;&gt;Email &lt;span class=&quot;field__required&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+  &lt;div class=&quot;input-wrap input-wrap--error&quot;&gt;
+    &lt;i class=&quot;ai ai-ui__globe input-wrap__icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+    &lt;input class=&quot;input input--error&quot; id=&quot;email&quot; type=&quot;email&quot; aria-invalid=&quot;true&quot;
+           aria-describedby=&quot;email-msg&quot;&gt;
+  &lt;/div&gt;
+  &lt;span class=&quot;field__msg field__error&quot; id=&quot;email-msg&quot; role=&quot;alert&quot;&gt;
+    &lt;i class=&quot;ai ai-notifications__block&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;Enter a valid email address.
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre></details>
+        </div>
+      </section>
+      <section class="sec" id="cards">
+        <h2>Cards</h2>
+        <p class="sub">Surface, title, body and footer. Add <code>card--hover</code> for the lift effect.</p>
+        <div class="panel">
+          <div class="panel__demo"><div class="demo-grid">
+  <div class="card card--hover">
+    <h4 class="card__title">Project brief</h4>
+    <p class="card__body">A short description of the card content, using the body text token.</p>
+    <div class="card__footer">
+      <button class="btn btn--primary btn--sm" type="button">Open</button>
+      <button class="btn btn--ghost btn--sm" type="button">Dismiss</button>
+    </div>
+  </div>
+  <div class="card">
+    <h4 class="card__title">Usage</h4>
+    <p class="card__body">Cards use <code>--radius-2xl</code>, <code>--shadow-sm</code> and the accessible border token.</p>
+    <div class="card__footer">
+      <span class="badge badge--success">Ready</span>
+      <span class="badge badge--info">v8</span>
+    </div>
+  </div>
+</div></div>
+          <details class="panel__code"><summary>HTML</summary><pre><code>&lt;div class=&quot;card&quot;&gt;
+  &lt;h4 class=&quot;card__title&quot;&gt;Project brief&lt;/h4&gt;
+  &lt;p class=&quot;card__body&quot;&gt;A short description of the card content.&lt;/p&gt;
+  &lt;div class=&quot;card__footer&quot;&gt;
+    &lt;button class=&quot;btn btn--primary btn--sm&quot;&gt;Open&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+        </div>
+      </section>
+      <section class="sec" id="badges">
+        <h2>Badges</h2>
+        <p class="sub">Compact status labels in the semantic palette.</p>
+        <div class="panel">
+          <div class="panel__demo"><div class="demo-row">
+  <span class="badge">Neutral</span>
+  <span class="badge badge--success">Success</span>
+  <span class="badge badge--warning">Warning</span>
+  <span class="badge badge--error">Error</span>
+  <span class="badge badge--info">Info</span>
+</div></div>
+          <details class="panel__code"><summary>HTML</summary><pre><code>&lt;span class=&quot;badge&quot;&gt;Neutral&lt;/span&gt;
+&lt;span class=&quot;badge badge--success&quot;&gt;Success&lt;/span&gt;
+&lt;span class=&quot;badge badge--warning&quot;&gt;Warning&lt;/span&gt;
+&lt;span class=&quot;badge badge--error&quot;&gt;Error&lt;/span&gt;
+&lt;span class=&quot;badge badge--info&quot;&gt;Info&lt;/span&gt;</code></pre></details>
+        </div>
+      </section>
+      <section class="sec" id="alerts">
+        <h2>Alerts</h2>
+        <p class="sub">Inline feedback blocks with icon, title and text.</p>
+        <div class="panel">
+          <div class="panel__demo"><div class="demo-stack">
+  <div class="alert alert--success"><i class="ai ai-ui__ticked_lines alert__icon" aria-hidden="true"></i><div><p class="alert__title">Saved</p><p class="alert__text">Your changes were stored.</p></div></div>
+  <div class="alert alert--warning"><i class="ai ai-notifications__line_drop alert__icon" aria-hidden="true"></i><div><p class="alert__title">Heads up</p><p class="alert__text">This action can't be undone.</p></div></div>
+  <div class="alert alert--error"><i class="ai ai-notifications__block alert__icon" aria-hidden="true"></i><div><p class="alert__title">Something went wrong</p><p class="alert__text">Check your connection and try again.</p></div></div>
+  <div class="alert alert--info"><i class="ai ai-ui__globe alert__icon" aria-hidden="true"></i><div><p class="alert__title">New</p><p class="alert__text">Dark mode is now available.</p></div></div>
+</div></div>
+          <details class="panel__code"><summary>HTML</summary><pre><code>&lt;div class=&quot;alert alert--success&quot;&gt;
+  &lt;i class=&quot;ai ai-ui__ticked_lines alert__icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+  &lt;div&gt;
+    &lt;p class=&quot;alert__title&quot;&gt;Saved&lt;/p&gt;
+    &lt;p class=&quot;alert__text&quot;&gt;Your changes were stored.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+        </div>
+      </section>
+      <section class="sec" id="tabs">
+        <h2>Tabs</h2>
+        <p class="sub">Horizontal tab bar driven by <code>aria-selected</code>. Click to switch.</p>
+        <div class="panel">
+          <div class="panel__demo"><div class="tabs" role="tablist" aria-label="Example tabs">
+  <button class="tab" role="tab" aria-selected="true" type="button">Overview</button>
+  <button class="tab" role="tab" aria-selected="false" type="button">Activity</button>
+  <button class="tab" role="tab" aria-selected="false" type="button">Settings</button>
+</div></div>
+          <details class="panel__code"><summary>HTML</summary><pre><code>&lt;div class=&quot;tabs&quot; role=&quot;tablist&quot;&gt;
+  &lt;button class=&quot;tab&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot;&gt;Overview&lt;/button&gt;
+  &lt;button class=&quot;tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot;&gt;Activity&lt;/button&gt;
+  &lt;button class=&quot;tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot;&gt;Settings&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+        </div>
+      </section>
+      <section class="sec" id="avatars">
+        <h2>Avatars</h2>
+        <p class="sub">Initials avatar in three sizes plus a neutral variant.</p>
+        <div class="panel">
+          <div class="panel__demo"><div class="demo-row">
+  <span class="avatar avatar--sm">AB</span>
+  <span class="avatar">AB</span>
+  <span class="avatar avatar--lg">AB</span>
+  <span class="avatar avatar--neutral">AB</span>
+</div></div>
+          <details class="panel__code"><summary>HTML</summary><pre><code>&lt;span class=&quot;avatar avatar--sm&quot;&gt;AB&lt;/span&gt;
+&lt;span class=&quot;avatar&quot;&gt;AB&lt;/span&gt;
+&lt;span class=&quot;avatar avatar--lg&quot;&gt;AB&lt;/span&gt;
+&lt;span class=&quot;avatar avatar--neutral&quot;&gt;AB&lt;/span&gt;</code></pre></details>
+        </div>
+      </section>
+      <section class="sec" id="controls">
+        <h2>Toggle, checkbox &amp; radio</h2>
+        <p class="sub">The switch is a styled checkbox, so it works without JavaScript.</p>
+        <div class="panel">
+          <div class="panel__demo"><div class="demo-row">
+  <label class="switch"><input type="checkbox" checked><span class="switch__track"></span><span>Notifications</span></label>
+  <label class="check"><input type="checkbox" checked> Remember me</label>
+  <label class="check"><input type="radio" name="cp-radio" checked> Option A</label>
+  <label class="check"><input type="radio" name="cp-radio"> Option B</label>
+</div></div>
+          <details class="panel__code"><summary>HTML</summary><pre><code>&lt;label class=&quot;switch&quot;&gt;
+  &lt;input type=&quot;checkbox&quot; checked&gt;
+  &lt;span class=&quot;switch__track&quot;&gt;&lt;/span&gt;
+  &lt;span&gt;Notifications&lt;/span&gt;
+&lt;/label&gt;
+
+&lt;label class=&quot;check&quot;&gt;&lt;input type=&quot;checkbox&quot; checked&gt; Remember me&lt;/label&gt;
+&lt;label class=&quot;check&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;choice&quot; checked&gt; Option A&lt;/label&gt;</code></pre></details>
+        </div>
+      </section>
+      <section class="sec" id="tooltip">
+        <h2>Tooltip</h2>
+        <p class="sub">Appears on hover or keyboard focus.</p>
+        <div class="panel">
+          <div class="panel__demo"><div class="demo-row">
+  <span class="tooltip"><button class="btn btn--secondary btn--sm" type="button">Hover me</button><span class="tooltip__bubble">Tooltip text</span></span>
+</div></div>
+          <details class="panel__code"><summary>HTML</summary><pre><code>&lt;span class=&quot;tooltip&quot;&gt;
+  &lt;button class=&quot;btn btn--secondary btn--sm&quot;&gt;Hover me&lt;/button&gt;
+  &lt;span class=&quot;tooltip__bubble&quot;&gt;Tooltip text&lt;/span&gt;
+&lt;/span&gt;</code></pre></details>
+        </div>
+      </section>
+      <section class="sec" id="progress">
+        <h2>Progress</h2>
+        <p class="sub">Determinate progress bar with ARIA progressbar semantics.</p>
+        <div class="panel">
+          <div class="panel__demo"><div class="progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Upload progress"><div class="progress__bar" style="width:64%"></div></div>
+<p class="sub" style="margin:8px 0 0">64% complete</p></div>
+          <details class="panel__code"><summary>HTML</summary><pre><code>&lt;div class=&quot;progress&quot; role=&quot;progressbar&quot; aria-valuenow=&quot;64&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
+  &lt;div class=&quot;progress__bar&quot; style=&quot;width:64%&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+        </div>
+      </section>
+      <section class="sec" id="skeleton">
+        <h2>Skeleton</h2>
+        <p class="sub">Loading placeholder; animation stops under <code>prefers-reduced-motion</code>.</p>
+        <div class="panel">
+          <div class="panel__demo"><div class="demo-stack" style="max-width:420px">
+  <div class="skeleton" style="width:80%"></div>
+  <div class="skeleton" style="width:60%"></div>
+  <div class="skeleton" style="width:70%"></div>
+</div></div>
+          <details class="panel__code"><summary>HTML</summary><pre><code>&lt;div class=&quot;skeleton&quot; style=&quot;width:80%&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;skeleton&quot; style=&quot;width:60%&quot;&gt;&lt;/div&gt;</code></pre></details>
+        </div>
+      </section>
+      <section class="sec" id="list">
+        <h2>List</h2>
+        <p class="sub">Divided list with leading icon.</p>
+        <div class="panel">
+          <div class="panel__demo"><ul class="list" style="max-width:420px">
+  <li class="list__item"><i class="ai ai-ui__file" aria-hidden="true"></i> design-system.zip</li>
+  <li class="list__item"><i class="ai ai-ui__code" aria-hidden="true"></i> tokens.css</li>
+  <li class="list__item"><i class="ai ai-ui__globe" aria-hidden="true"></i> preview.html</li>
+</ul></div>
+          <details class="panel__code"><summary>HTML</summary><pre><code>&lt;ul class=&quot;list&quot;&gt;
+  &lt;li class=&quot;list__item&quot;&gt;&lt;i class=&quot;ai ai-ui__file&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt; design-system.zip&lt;/li&gt;
+  &lt;li class=&quot;list__item&quot;&gt;&lt;i class=&quot;ai ai-ui__code&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt; tokens.css&lt;/li&gt;
+&lt;/ul&gt;</code></pre></details>
+        </div>
+      </section>
+      <section class="sec" id="divider">
+        <h2>Divider</h2>
+        <p class="sub">A single horizontal rule.</p>
+        <div class="panel">
+          <div class="panel__demo"><p class="sub" style="margin:0">Above</p>
+<hr class="divider">
+<p class="sub" style="margin:0">Below</p></div>
+          <details class="panel__code"><summary>HTML</summary><pre><code>&lt;hr class=&quot;divider&quot;&gt;</code></pre></details>
+        </div>
+      </section>
+      <section class="sec" id="icons">
+        <h2>Icon sizes</h2>
+        <p class="sub">Icons come from the Aibo Icons font — <code>.ai--sm</code>, <code>--md</code>, <code>--lg</code>, <code>--xl</code>.</p>
+        <div class="panel">
+          <div class="panel__demo"><div class="demo-row" style="gap:20px">
+  <i class="ai ai--sm ai-ui__code" aria-hidden="true"></i>
+  <i class="ai ai--md ai-ui__code" aria-hidden="true"></i>
+  <i class="ai ai--lg ai-ui__code" aria-hidden="true"></i>
+  <i class="ai ai--xl ai-ui__code" aria-hidden="true"></i>
+</div></div>
+          <details class="panel__code"><summary>HTML</summary><pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;fonts/aibo-icons.css&quot;&gt;
+
+&lt;i class=&quot;ai ai--sm ai-ui__code&quot;&gt;&lt;/i&gt;
+&lt;i class=&quot;ai ai--md ai-ui__code&quot;&gt;&lt;/i&gt;
+&lt;i class=&quot;ai ai--lg ai-ui__code&quot;&gt;&lt;/i&gt;
+&lt;i class=&quot;ai ai--xl ai-ui__code&quot;&gt;&lt;/i&gt;</code></pre></details>
+        </div>
+      </section>
+      <section class="sec" id="live-validation">
+        <h2>Live validation demo</h2>
+        <p class="sub">Type into the fields — validation runs on every keystroke and updates the border, message and icon. Email format, password strength, username pattern, note counter and terms checkbox are all client-side checks.</p>
+        <div class="panel">
+          <div class="panel__demo"><form class="demo-grid" id="liveForm" novalidate>
+  <div class="field" data-live="email">
+    <label class="field__label" for="live-email">Email <span class="field__required" aria-hidden="true">*</span></label>
+    <div class="input-wrap">
+      <i class="ai ai-ui__globe input-wrap__icon" aria-hidden="true"></i>
+      <input class="input" id="live-email" type="email" placeholder="you@example.com" aria-describedby="live-email-msg" required>
+    </div>
+    <span class="field__msg" id="live-email-msg" aria-live="polite"></span>
+  </div>
+
+  <div class="field" data-live="password">
+    <label class="field__label" for="live-pass">Password <span class="field__required" aria-hidden="true">*</span></label>
+    <div class="input-wrap input-wrap--suffix">
+      <i class="ai ai-ui__ic_passkey input-wrap__icon" aria-hidden="true"></i>
+      <input class="input" id="live-pass" type="password" placeholder="At least 8 characters" aria-describedby="live-pass-msg" required>
+      <span class="input-wrap__suffix" id="live-pass-count">0/12</span>
+    </div>
+    <span class="field__msg" id="live-pass-msg" aria-live="polite"></span>
+  </div>
+
+  <div class="field" data-live="username">
+    <label class="field__label" for="live-user">Username</label>
+    <div class="input-wrap">
+      <i class="ai ai-ui__user_circle input-wrap__icon" aria-hidden="true"></i>
+      <input class="input" id="live-user" type="text" placeholder="letters, numbers, _" aria-describedby="live-user-msg">
+    </div>
+    <span class="field__msg" id="live-user-msg" aria-live="polite"></span>
+  </div>
+
+  <div class="field" data-live="note">
+    <label class="field__label" for="live-note">Note</label>
+    <textarea class="textarea" id="live-note" placeholder="Write a note…" maxlength="200" aria-describedby="live-note-msg"></textarea>
+    <div class="field__row">
+      <span class="field__msg" id="live-note-msg" aria-live="polite"></span>
+      <span class="field__counter" id="live-note-count">0 / 200</span>
+    </div>
+  </div>
+
+  <div class="field" data-live="terms">
+    <label class="field__label" for="live-terms">Terms</label>
+    <label class="check"><input type="checkbox" id="live-terms" aria-describedby="live-terms-msg"> I accept the terms</label>
+    <span class="field__msg" id="live-terms-msg" aria-live="polite"></span>
+  </div>
+</form></div>
+          <details class="panel__code"><summary>HTML</summary><pre><code>&lt;input class=&quot;input input--error&quot; id=&quot;email&quot; type=&quot;email&quot; aria-invalid=&quot;true&quot;
+       aria-describedby=&quot;email-msg&quot;&gt;
+&lt;span class=&quot;field__msg field__error&quot; id=&quot;email-msg&quot; role=&quot;alert&quot;&gt;
+  &lt;i class=&quot;ai ai-notifications__block&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;Enter a valid email address.
+&lt;/span&gt;
+
+&lt;script&gt;
+// on input: add .field--error / .input--error / .field__error + aria-invalid
+input.addEventListener(&#x27;input&#x27;, function () { /* ... */ });
+&lt;/script&gt;</code></pre></details>
+        </div>
+      </section>
+    <footer>Aibo Design System · component preview · styles in <code>styles/components.css</code></footer>
+  </main>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  var label = document.getElementById('themeLabel');
+  var icon = document.getElementById('themeIcon');
+  function apply(theme) {
+    if (theme === 'dark' || theme === 'light') root.setAttribute('data-theme', theme);
+    else root.removeAttribute('data-theme');
+    var isDark = theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    label.textContent = isDark ? 'Light' : 'Dark';
+    icon.textContent = isDark ? '\u2600' : '\u25d0';
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('aibo-theme'); } catch (e) {}
+  apply(saved);
+  btn.addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur === 'dark' || (!cur && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = isDark ? 'light' : 'dark';
+    try { localStorage.setItem('aibo-theme', next); } catch (e) {}
+    apply(next);
+  });
+})();
+(function () {
+  document.querySelectorAll('.tabs').forEach(function (group) {
+    group.querySelectorAll('.tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        group.querySelectorAll('.tab').forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
+        tab.setAttribute('aria-selected', 'true');
+      });
+    });
+  });
+})();
+(function () {
+  var form = document.getElementById('liveForm');
+  if (!form) return;
+
+  var IC = {
+    error: '<i class="ai ai-notifications__block" aria-hidden="true"></i>',
+    success: '<i class="ai ai-ui__ticked_lines" aria-hidden="true"></i>',
+    warning: '<i class="ai ai-notifications__line_drop" aria-hidden="true"></i>'
+  };
+
+  function apply(field, state, message) {
+    var wrap = field.querySelector('.input-wrap');
+    var control = field.querySelector('.input, .textarea, .select');
+    var msg = field.querySelector('.field__msg');
+
+    field.classList.remove('field--error', 'field--success', 'field--warning');
+    if (wrap) wrap.classList.remove('input-wrap--error', 'input-wrap--success', 'input-wrap--warning');
+    if (control) control.classList.remove('input--error', 'input--success', 'input--warning');
+    if (msg) {
+      msg.classList.remove('field__error', 'field__success', 'field__warning');
+      msg.removeAttribute('role');
+      msg.innerHTML = '';
+    }
+    if (control) control.removeAttribute('aria-invalid');
+
+    if (!state) return;
+
+    field.classList.add('field--' + state);
+    if (wrap) wrap.classList.add('input-wrap--' + state);
+    if (control) control.classList.add('input--' + state);
+    if (msg) {
+      msg.classList.add('field__' + state);
+      msg.innerHTML = IC[state] + message;
+      if (state === 'error') msg.setAttribute('role', 'alert');
+    }
+    if (control && state === 'error') control.setAttribute('aria-invalid', 'true');
+  }
+
+  /* ---- email ---- */
+  var email = document.getElementById('live-email');
+  var emailField = email.closest('.field');
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function checkEmail() {
+    var v = email.value.trim();
+    if (!v) { apply(emailField, '', ''); return; }
+    if (!EMAIL_RE.test(v)) apply(emailField, 'error', 'Enter a valid email address.');
+    else apply(emailField, 'success', 'Looks like a valid email.');
+  }
+  email.addEventListener('input', checkEmail);
+  email.addEventListener('blur', function () {
+    if (!email.value.trim()) apply(emailField, 'error', 'Email is required.');
+  });
+
+  /* ---- password ---- */
+  var pass = document.getElementById('live-pass');
+  var passField = pass.closest('.field');
+  var passCount = document.getElementById('live-pass-count');
+  function checkPass() {
+    var v = pass.value;
+    passCount.textContent = v.length + '/12';
+    if (!v) { apply(passField, '', ''); return; }
+    if (v.length < 8) apply(passField, 'error', 'Password must be at least 8 characters.');
+    else if (!/[0-9]/.test(v) && !/[^A-Za-z0-9]/.test(v)) apply(passField, 'warning', 'Weak \u2014 add a number or symbol.');
+    else apply(passField, 'success', 'Strong password.');
+  }
+  pass.addEventListener('input', checkPass);
+
+  /* ---- username ---- */
+  var user = document.getElementById('live-user');
+  var userField = user.closest('.field');
+  var USER_RE = /^[A-Za-z0-9_]{3,20}$/;
+  function checkUser() {
+    var v = user.value.trim();
+    if (!v) { apply(userField, '', ''); return; }
+    if (!USER_RE.test(v)) apply(userField, 'error', '3\u201320 characters: letters, numbers, _.');
+    else apply(userField, 'success', 'Username is available.');
+  }
+  user.addEventListener('input', checkUser);
+
+  /* ---- note + counter ---- */
+  var note = document.getElementById('live-note');
+  var noteField = note.closest('.field');
+  var noteCount = document.getElementById('live-note-count');
+  function checkNote() {
+    var v = note.value;
+    noteCount.textContent = v.length + ' / 200';
+    if (!v) { apply(noteField, '', ''); return; }
+    if (v.length < 3) apply(noteField, 'warning', 'Add a little more detail.');
+    else if (v.length >= 180) apply(noteField, 'warning', 'Approaching the 200 character limit.');
+    else apply(noteField, 'success', 'Looks good.');
+  }
+  note.addEventListener('input', checkNote);
+
+  /* ---- terms ---- */
+  var terms = document.getElementById('live-terms');
+  var termsField = terms.closest('.field');
+  function checkTerms() {
+    if (terms.checked) apply(termsField, 'success', 'Thanks \u2014 terms accepted.');
+    else apply(termsField, 'error', 'You must accept the terms.');
+  }
+  terms.addEventListener('change', checkTerms);
+})();
+
+(function () {
+  var input = document.getElementById('compSearch');
+  var empty = document.getElementById('compEmpty');
+  if (!input) return;
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side__nav a'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.sec'));
+  function filter() {
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+    secs.forEach(function (sec) {
+      var text = (sec.textContent || '').toLowerCase();
+      var hit = !q || text.indexOf(q) !== -1;
+      sec.classList.toggle('is-hidden', !hit);
+      if (hit) shown++;
+    });
+    links.forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      var sec = document.getElementById(id);
+      a.style.display = (!q || (sec && !sec.classList.contains('is-hidden'))) ? '' : 'none';
+    });
+    if (empty) empty.classList.toggle('is-visible', shown === 0);
+  }
+  input.addEventListener('input', filter);
+})();
+(function () {
+  document.querySelectorAll('.panel__code').forEach(function (details) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-btn';
+    btn.textContent = 'Copy';
+    btn.setAttribute('aria-label', 'Copy HTML snippet');
+    var sum = details.querySelector('summary');
+    if (sum) sum.appendChild(btn); else details.appendChild(btn);
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var code = details.querySelector('pre code');
+      if (!code) return;
+      var text = code.textContent;
+      function done() {
+        btn.textContent = 'Copied!';
+        btn.classList.add('is-copied');
+        setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('is-copied'); }, 1500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+      } else { fallback(text, done); }
+    });
+  });
+  function fallback(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+})();
+</script>
+</body>
+</html>

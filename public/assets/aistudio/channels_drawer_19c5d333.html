@@ -1,0 +1,410 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Channels Drawer — Dua</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-brand': '#D97757',
+        'on-accent': '#FFFFFF',
+        'viewer-bg': '#141413',
+        'viewer-text': '#FAF9F5',
+        'tile-mint': '#9BE3B8',
+        'tile-cyan': '#3EC0EA',
+        'tile-yellow': '#FFD452',
+        'tile-violet': '#9D6AFB',
+        'tile-ink': '#141413',
+        'tile-brown': '#9A8F7F',
+        'tile-red': '#D52C36',
+        'tile-blue': '#1A85D4',
+        'tile-pink': '#D32A61',
+        'widget-ocean': '#007A85',
+        'widget-ocean-deep': '#005560',
+        'widget-sea-mint': '#6FE9DA',
+        'widget-violet': '#693ACF',
+        'widget-forest': '#1B5E3A',
+        'widget-blush': '#FFD6DF',
+        'widget-lime': '#C6F279',
+        'widget-plum': '#A631BE',
+        'widget-tangerine': '#D97757',
+        'widget-gold': '#FFD452',
+        'widget-cobalt': '#1A70E5',
+        'widget-slate': '#263238',
+        'widget-sun': '#FFD23F',
+        'light-primary': '#D97757',
+        'light-on-primary': '#141413',
+        'light-accent-brand-text': '#A33F24',
+        'light-accent-soft': '#F6E3DB',
+        'light-action-black': '#141413',
+        'light-on-action': '#FFFFFF',
+        'light-canvas-bg': '#FAF9F5',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#141413',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-muted': '#ECEAE7',
+        'light-chrome-active': '#E3DACC',
+        'light-user-bubble-bg': '#F6E3DB',
+        'light-hairline-border': '#E3DACC',
+        'light-active-border': '#141413',
+        'light-text-primary': '#141413',
+        'light-text-secondary': '#5E5E63',
+        'light-status-success': '#0F6B2C',
+        'light-status-success-bg': '#E6F4EA',
+        'light-status-info': '#0B4F80',
+        'light-status-info-bg': '#E4F1FB',
+        'light-status-amber': '#8A6A00',
+        'light-status-amber-bg': '#FBF3D9',
+        'light-status-error': '#B3262E',
+        'light-on-error': '#FFFFFF',
+        'light-status-error-bg': '#FBE7E8',
+        'light-code-keyword': '#A33F24',
+        'light-code-string': '#8A6A00',
+        'light-code-type': '#0B4F80',
+        'light-code-number': '#693ACF',
+        'light-code-comment': '#5E5E63',
+        'light-terminal-bg': '#141413',
+        'light-terminal-text': '#FAF9F5',
+        'light-terminal-dim': '#ADADB1',
+        'light-terminal-success': '#5ECC71',
+        'light-terminal-error': '#FF6762',
+        'dark-primary': '#D97757',
+        'dark-on-primary': '#141413',
+        'dark-accent-brand-text': '#FFA359',
+        'dark-accent-soft': '#362219',
+        'dark-action-black': '#FAF9F5',
+        'dark-on-action': '#141413',
+        'dark-canvas-bg': '#141413',
+        'dark-surface': '#262522',
+        'dark-on-surface': '#FAF9F5',
+        'dark-surface-card': '#262522',
+        'dark-surface-muted': '#21201E',
+        'dark-chrome-active': '#34322E',
+        'dark-user-bubble-bg': '#362219',
+        'dark-hairline-border': '#363430',
+        'dark-active-border': '#FAF9F5',
+        'dark-text-primary': '#FAF9F5',
+        'dark-text-secondary': '#ADADB1',
+        'dark-status-success': '#5ECC71',
+        'dark-status-success-bg': '#12301C',
+        'dark-status-info': '#69B1FF',
+        'dark-status-info-bg': '#0E2A3D',
+        'dark-status-amber': '#FFD452',
+        'dark-status-amber-bg': '#33290A',
+        'dark-status-error': '#FF6762',
+        'dark-on-error': '#141413',
+        'dark-status-error-bg': '#3A1417',
+        'dark-code-keyword': '#FFA359',
+        'dark-code-string': '#FFD452',
+        'dark-code-type': '#69B1FF',
+        'dark-code-number': '#9D6AFB',
+        'dark-code-comment': '#ADADB1',
+        'dark-terminal-bg': '#141413',
+        'dark-terminal-text': '#FAF9F5',
+        'dark-terminal-dim': '#ADADB1',
+        'dark-terminal-success': '#5ECC71',
+        'dark-terminal-error': '#FF6762',
+      },
+      borderRadius: {
+        'DEFAULT': '22px',
+        'card': '22px',
+        'bubble': '22px',
+        'sheet': '28px',
+        'pill': '9999px',
+        'filter': '10px',
+        'doc': '18px',
+        'thumb': '12px',
+        'badge': '7px',
+        'code': '14px',
+        'inline-code': '6px',
+      },
+      spacing: {
+        'screen-horizontal': '16px',
+        'card-padding': '16px',
+        'top-bar-clearance': '84px',
+        'bottom-bar-clearance': '104px',
+        'fab-bottom-clearance': '148px',
+        'quickadd-bottom-clearance': '172px',
+        'nav-gap': '12px',
+        'list-gap': '20px',
+        'icon-text-gap': '12px',
+        'filter-gap': '16px',
+        'grid-gap': '12px',
+        'tile-padding': '14px',
+        'settings-row-x': '16px',
+        'settings-row-y': '14px',
+        'sheet-section-gap': '18px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'widget': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'code': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-serif': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-medium': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-large': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-medium': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-large': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-medium': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'widget-hero': ['34px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'widget-hero-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'widget-fine': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'code-medium': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'code-small': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'instant': '120ms',
+        'quick': '150ms',
+        'standard': '200ms',
+        'calm': '250ms',
+        'gentle': '400ms',
+      },
+      transitionDelay: {
+        'instant': '0ms',
+        'quick': '0ms',
+        'standard': '0ms',
+        'calm': '0ms',
+        'gentle': '0ms',
+      },
+      transitionTimingFunction: {
+        'instant': 'linear',
+        'quick': 'cubic-bezier(0.2, 0, 0, 1)',
+        'standard': 'cubic-bezier(0.2, 0, 0, 1)',
+        'calm': 'cubic-bezier(0.05, 0.7, 0.1, 1)',
+        'gentle': 'cubic-bezier(0.05, 0.7, 0.1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-canvas-bg text-light-text-primary font-body antialiased">
+
+  <div class="relative min-h-[884px] max-w-md mx-auto bg-light-canvas-bg flex overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Left Navigation Drawer -->
+    <aside aria-label="Channels" class="w-4/5 max-w-xs min-h-[884px] px-screen-horizontal pt-6 pb-8 flex flex-col gap-5 shrink-0" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+      <!-- Drawer Brand Header -->
+      <header class="flex items-center gap-3 pb-4 border-b border-light-hairline-border">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-pill bg-accent-brand text-light-on-primary shrink-0" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12c2.5-3 5-3 7.5 0s5 3 7.5 0 2.5-2 3-2"></path>
+          </svg>
+        </span>
+        <h1 data-design-text-token="display-serif" class="font-display text-title-large text-light-text-primary">
+          Dua
+        </h1>
+      </header>
+
+      <!-- Selected Root Channel (Outline Selection) -->
+      <a href="#everything" aria-current="page" class="flex items-center gap-3 p-3.5 rounded-card bg-light-surface-muted border border-light-active-border/55 text-light-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-thumb bg-tile-brown text-on-accent shrink-0" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 396 396" fill="none" aria-hidden="true">
+            <g transform="translate(-52 -77)">
+              <path d="M252 108 L432 198 L248 292 L68 202 Z" fill="none" stroke="currentColor" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"></path>
+              <path d="M66 276 L250 366 L434 272" fill="none" stroke="currentColor" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"></path>
+              <path d="M70 352 L252 442 L430 348" fill="none" stroke="currentColor" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"></path>
+            </g>
+          </svg>
+        </span>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary">
+            Everything
+          </span>
+          <span data-design-text-token="label-medium" class="font-label text-label-medium text-light-text-secondary">
+            Your main channel
+          </span>
+        </div>
+      </a>
+
+      <!-- Nested Sub-Channels -->
+      <nav aria-label="Sub-channels" class="flex flex-col gap-3 pl-3">
+        <a href="#dua-langgraph" class="flex items-center gap-3 min-h-[44px] py-1 px-2 -mx-2 rounded-doc text-light-text-primary hover:bg-light-surface-muted transition-quick duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border">
+          <span class="w-3.5 h-4 border-l border-b border-light-hairline-border rounded-bl-thumb shrink-0 -mt-2" aria-hidden="true"></span>
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-thumb bg-tile-yellow text-light-text-primary shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 364.7 364.7" fill="none" aria-hidden="true">
+              <g transform="translate(-67.7 -82.3)">
+                <path d="M250.4 422.1 L223.6 402.2 L198.9 382.4 L176.3 362.7 L155.9 343.3 L137.8 324.0 L122.1 305.0 L108.8 286.2 L98.1 267.6 L90.0 249.2 L84.5 231.0 L81.8 213.0 L81.8 195.1 L84.6 177.5 L90.2 160.2 L90.4 160.1 L97.9 145.6 L107.2 133.3 L118.0 123.3 L130.1 115.7 L143.0 110.4 L156.5 107.6 L170.3 107.2 L184.2 109.3 L197.8 113.7 L210.8 120.5 L222.9 129.7 L233.8 141.4 L243.0 155.5 L250.2 172.2 L250.4 172.1 L257.5 155.2 L266.5 140.8 L277.0 129.0 L288.8 119.8 L301.6 113.1 L315.0 108.9 L328.8 107.2 L342.7 108.0 L356.4 111.0 L369.6 116.4 L381.9 124.0 L393.0 133.8 L402.6 145.9 L410.2 160.2 L410.4 160.1 L415.9 177.2 L418.4 194.6 L418.2 212.3 L415.1 230.3 L409.4 248.7 L401.1 267.3 L390.3 286.2 L377.1 305.4 L361.5 324.6 L343.7 344.0 L323.6 363.4 L301.4 383.0 L276.8 402.6 L250.2 422.2" fill="none" stroke="currentColor" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"></path>
+              </g>
+            </svg>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary">
+              dua-langgraph
+            </span>
+            <span data-design-text-token="label-medium" class="font-label text-label-medium text-light-text-secondary">
+              Multi super power
+            </span>
+          </div>
+        </a>
+
+        <a href="#dua-adk" class="flex items-center gap-3 min-h-[44px] py-1 px-2 -mx-2 rounded-doc text-light-text-primary hover:bg-light-surface-muted transition-quick duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border">
+          <span class="w-3.5 h-4 border-l border-b border-light-hairline-border rounded-bl-thumb shrink-0 -mt-2" aria-hidden="true"></span>
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-thumb bg-tile-pink text-on-accent shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 355 355" fill="none" aria-hidden="true">
+              <g transform="translate(-91 -78.6)">
+                <path d="M369.4 275.717 c1.01 24.89 1.32 37.34 1.63 49.8 .17 6.23 .34 12.45 .55 20.24 .13 3.89 .28 8.17 .44 13.03 l.03 .92 c0 .4 .01 .79 .02 1.2 .04 .8 -.06 1.67 -.14 2.54 -.23 1.73 -.66 3.5 -1.41 5.2 -.71 1.71 -1.71 3.37 -2.98 4.87 a18.6 18.6 0 0 1 -4.57 4 c-1.78 1.11 -3.67 1.95 -5.59 2.4 -.48 .14 -.96 .23 -1.44 .3 s-.96 .16 -1.43 .21 c-.92 .06 -2 .12 -2.58 .1 h-7.77 c-4.87 -.01 -9.16 -.02 -13.05 -.03 -7.79 -.04 -14.03 -.07 -20.26 -.09 -12.47 -.07 -24.94 -.14 -49.88 -.14 -49.88 0 -49.88 .8 -99.76 .8 -12.47 .02 -21.82 .04 -29.62 .05 -1.95 0 -3.8 .02 -5.58 .02 h-.66 c-.2 0 -.58 -.01 -.86 -.02 -.6 -.04 -1.2 -.03 -1.79 -.13 -.59 -.09 -1.17 -.16 -1.75 -.28 -.57 -.14 -1.13 -.29 -1.69 -.43 -4.41 -1.39 -8.07 -4.12 -10.57 -7.66 a20.8 20.8 0 0 1 -2.85 -5.88 c-.14 -.54 -.28 -1.07 -.42 -1.62 -.09 -.55 -.18 -1.1 -.26 -1.66 -.09 -.56 -.09 -1.13 -.13 -1.7 -.01 -.26 -.03 -.62 -.03 -.81 v-11.34 c.02 -7.79 .05 -17.15 .08 -29.62 .22 -49.89 1.43 -49.89 1.65 -99.78 .11 -24.93 .07 -37.4 .03 -49.86 0 -3.12 -.02 -6.23 -.03 -9.54 v-5.19 c0 -2.35 .47 -4.87 1.48 -7.29 a19.5 19.5 0 0 1 4.7 -6.74 c2.11 -2 4.86 -3.6 8.02 -4.49 .79 -.24 1.61 -.37 2.45 -.52 .43 -.04 .87 -.09 1.31 -.13 .2 -.02 .48 -.05 .62 -.05 h.48 c1.29 -.05 2.63 -.09 4 -.12 2.75 -.07 5.67 -.15 8.79 -.24 l99.78 -2.76 c49.92 -1.31 49.94 -.83 99.87 -2.14 1.56 -.04 3.07 -.08 4.54 -.12 1.64 -.05 3.69 -.01 5.43 .43 1.78 .4 3.47 1.01 4.96 1.85 .77 .38 1.45 .88 2.15 1.34 .64 .52 1.32 1 1.88 1.58 2.35 2.21 4.01 4.87 4.95 7.6 .24 .68 .46 1.36 .59 2.05 .08 .34 .15 .68 .22 1.02 .05 .37 .09 .73 .14 1.09 .04 .34 .1 .77 .1 1.04 v.76 c.02 .5 .03 .99 .04 1.48 .15 7.81 .28 14.06 .4 20.31 .27 12.5 .53 24.99 .82 50 .42 36.93 -1.79 41.91 -4.7 41.94 s-4.83 -4.89 -5.24 -41.72 c-.28 -24.9 -.67 -37.34 -1.06 -49.77 -.18 -6.22 -.35 -12.44 -.57 -20.21 l-.03 -1.48 c-.01 -.48 0 -1.1 -.07 -1.25 -.04 -.25 -.06 -.5 -.16 -.83 l-.11 -.47 -.17 -.46 a8.5 8.5 0 0 0 -2.25 -3.46 c-1.06 -1.03 -2.47 -1.81 -4.07 -2.19 -.83 -.21 -1.57 -.22 -2.7 -.21 q-2.19 .06 -4.53 .12 c-49.86 1.31 -49.9 .19 -99.76 1.5 q-49.86 1.209 -99.73 2.43 c-3.12 .09 -6.04 .17 -8.79 .25 a1977 1977 0 0 0 -4.95 .15 l-.62 .07 c-.41 .01 -.83 .17 -1.24 .22 -1.61 .45 -3.02 1.24 -4.12 2.24 -1.09 1.01 -1.89 2.2 -2.41 3.41 a9.5 9.5 0 0 0 -.76 3.67 c0 .17 -.02 .26 -.01 .5 v.66 c.02 .44 .02 .87 .03 1.3 .01 .86 .03 1.7 .04 2.52 .06 3.31 .12 6.43 .18 9.55 .25 12.47 .5 24.94 .39 49.88 -.22 49.89 -1.14 49.89 -1.36 99.78 -.06 12.47 -.11 21.81 -.14 29.61 -.02 3.9 -.04 7.4 -.06 10.71 0 .39 -.01 .87 0 1.19 .01 .27 .03 .55 .04 .82 .08 .54 .13 1.07 .29 1.58 .28 1.02 .69 2 1.27 2.88 1.18 1.73 2.89 3.18 5.02 3.87 .53 .17 1.08 .33 1.65 .4 .28 .05 .57 .09 .87 .09 .31 .01 .53 .05 1.04 .04 h5.58 c7.79 0 17.14 0 29.61 .01 q49.91 -.07 99.82 -.13 c24.97 0 37.46 -.21 49.94 -.42 6.24 -.09 12.49 -.18 20.29 -.29 3.9 -.03 8.19 -.06 13.07 -.1 2.44 0 5.02 -.02 7.78 -.03 h.52 c.17 0 .37 0 .45 -.01 .22 -.01 .43 -.03 .65 -.04 .22 .01 .43 -.06 .65 -.09 .22 -.04 .44 -.05 .65 -.12 .88 -.18 1.72 -.58 2.54 -1.06 .83 -.48 1.52 -1.12 2.1 -1.8 .6 -.67 1.04 -1.43 1.38 -2.2 .37 -.76 .52 -1.56 .66 -2.33 0 -.41 .11 -.75 .06 -1.19 v-.63 c-.02 -.3 -.03 -.59 -.05 -.89 -.21 -4.88 -.39 -9.17 -.56 -13.07 l-.91 -20.28 c-.54 -12.48 -1.07 -24.97 -2.15 -49.93 -1.5 -36.88 1.56 -34.75 4.47 -34.86 2.91 -.12 5.68 -2.48 7.17 34.34 z" fill="currentColor" stroke="currentColor" stroke-width="16" stroke-linejoin="round"></path>
+                <path d="M424.31 176.655 c-13.62 8.64 -14.04 7.99 -27.66 16.63 -13.63 8.65 -13.77 8.42 -27.4 17.06 -13.63 8.65 -13.2 9.32 -26.83 17.97 s-13.45 8.93 -27.08 17.57 c-13.63 8.65 -14.28 7.63 -27.91 16.28 -13.62 8.65 -13.42 8.97 -27.04 17.61 -6.8 4.35 -10.2 6.53 -13.6 8.71 -.85 .55 -1.7 1.09 -2.6 1.68 -.29 .18 -.58 .37 -.87 .56 -.44 .28 -.9 .53 -1.38 .76 -.97 .45 -2.05 .76 -3.21 .88 -2.3 .25 -5 -.29 -7.33 -2.09 -.58 -.44 -1.12 -.98 -1.65 -1.57 -.31 -.35 -.63 -.72 -.96 -1.09 -.59 -.67 -1.21 -1.38 -1.88 -2.14 -10.66 -12.14 -10.3 -12.46 -20.97 -24.6 -10.66 -12.14 -11.04 -11.81 -21.71 -23.95 -7.88 -8.97 -7.24 -11.66 -5.05 -13.58 s4.64 -1.95 12.52 7.02 c10.65 12.12 11.4 11.46 22.04 23.58 10.65 12.13 9.81 12.87 20.46 24.99 1.08 1.23 2.02 2.3 2.86 3.26 .25 .23 .56 .3 .83 .29 .14 0 .26 -.04 .38 -.09 .06 -.03 .11 -.05 .16 -.09 .16 -.1 .31 -.19 .46 -.28 l2.63 -1.62 c3.43 -2.12 6.87 -4.24 13.68 -8.56 13.63 -8.65 12.97 -9.68 26.6 -18.33 s14.12 -7.88 27.75 -16.52 q13.65 -8.61 27.3 -17.21 t27.2 -17.42 c13.65 -8.66 13.19 -9.37 26.84 -18.03 s13.51 -8.86 27.16 -17.52 c10.08 -6.39 11.05 -3.5 12.61 -1.04 s3.71 4.48 -6.37 10.88 z" fill="currentColor" stroke="currentColor" stroke-width="16" stroke-linejoin="round"></path>
+              </g>
+            </svg>
+          </span>
+          <span data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary">
+            dua-adk
+          </span>
+        </a>
+
+        <a href="#dua-gen-ai" class="flex items-center gap-3 min-h-[44px] py-1 px-2 -mx-2 rounded-doc text-light-text-primary hover:bg-light-surface-muted transition-quick duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border">
+          <span class="w-3.5 h-4 border-l border-b border-light-hairline-border rounded-bl-thumb shrink-0 -mt-2" aria-hidden="true"></span>
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-thumb bg-light-surface-muted border border-light-hairline-border text-light-text-primary shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 437.9 437.9" fill="none" aria-hidden="true">
+              <g transform="translate(-8.9 -31)">
+                <path d="M152.98 204.01 c-.07 0 -.15 .03 -.19 .05 h-.01 l1.49 -.89 .02 .04 .08 .14 c.1 .18 .2 .36 .3 .53 .38 .69 .71 1.3 1 1.87 .57 1.13 1 2.05 1.42 2.97 .84 1.85 1.68 3.7 3.76 7.16 4.15 6.93 3.62 7.24 7.77 14.17 s5.45 6.15 9.6 13.08 3.41 7.37 7.56 14.31 c2.07 3.47 3.31 5.08 4.55 6.69 .31 .4 .61 .81 .94 1.24 .16 .22 .32 .44 .49 .67 .08 .12 .17 .24 .26 .36 l.13 .19 .18 .27 c.7 1.03 1.42 2.21 1.82 3.68 s.58 3.22 .17 5.13 c-.41 1.92 -1.22 3.46 -2.25 4.64 -.23 .29 -.46 .57 -.68 .84 -.12 .14 -.24 .28 -.36 .41 -.24 .26 -.46 .51 -.67 .74 -.86 .93 -1.59 1.64 -2.32 2.35 -1.46 1.42 -2.93 2.84 -5.4 6.03 -4.95 6.38 -4 7.11 -8.96 13.49 q-4.96 6.37 -9.93 12.74 c-4.95 6.38 -5.89 5.65 -10.84 12.03 s-4.01 7.12 -8.96 13.5 -5.52 5.94 -10.48 12.33 c-4.95 6.38 -4.47 6.75 -9.43 13.14 -4.95 6.38 -5.32 6.1 -10.27 12.48 s-5.51 5.95 -10.46 12.33 -5.12 6.25 -10.07 12.63 -4.58 6.67 -9.54 13.05 c-4.95 6.38 -5.3 6.12 -10.25 12.5 -1.24 1.6 -2.15 2.81 -2.9 3.83 -.37 .51 -.7 .97 -1.02 1.41 -.16 .22 -.31 .43 -.45 .64 l-.22 .31 c-.09 .12 -.04 .08 -.07 .12 -.18 .39 -.29 .68 -.72 1.24 -.25 .26 -.29 .53 -.2 .71 .08 .18 .25 .27 .43 .31 s.38 .04 .59 -.05 c.2 -.09 .38 -.23 .61 -.33 .07 -.03 .14 -.07 .17 -.1 .19 -.12 .33 -.24 .42 -.35 l.06 -.08 s-.03 0 .07 -.06 l.32 -.19 c.42 -.25 .83 -.49 1.24 -.73 1.65 -.97 3.39 -1.98 6.73 -3.63 7.24 -3.58 7.32 -3.43 14.55 -7.01 7.24 -3.59 7.6 -2.85 14.85 -6.43 q7.24 -3.58 14.48 -7.17 c7.24 -3.58 7.44 -3.18 14.68 -6.77 7.24 -3.58 6.66 -4.74 13.9 -8.33 7.24 -3.58 7.36 -3.35 14.6 -6.93 7.24 -3.59 6.97 -4.14 14.21 -7.72 7.24 -3.59 7.32 -3.42 14.56 -7 s7.7 -2.65 14.94 -6.23 6.9 -4.27 14.14 -7.85 c7.24 -3.59 7.11 -3.86 14.35 -7.44 7.24 -3.59 7.37 -3.32 14.61 -6.9 q7.21 -3.64 14.43 -7.28 c7.24 -3.59 7.8 -2.47 15.04 -6.05 7.24 -3.59 7.11 -3.86 14.35 -7.44 7.24 -3.59 7.04 -3.99 14.28 -7.57 q7.23 -3.61 14.46 -7.21 c1.81 -.9 3.16 -1.57 4.29 -2.13 .14 -.08 .25 -.13 .34 -.2 .16 -.15 .31 -.48 0 -.85 -.94 -1.2 -1.65 -2.1 -2.24 -2.85 -.8 -.98 -1.44 -1.76 -2.09 -2.54 -1.29 -1.55 -2.59 -3.11 -5.04 -6.32 q-4.86 -6.46 -9.72 -12.91 t-9.9 -12.77 c-4.91 -6.42 -4.44 -6.78 -9.35 -13.19 l-2.68 -3.5 c-.53 -.68 -1.03 -1.37 -1.4 -2.12 -1.54 -3.01 -1.46 -6.73 .24 -9.69 l2.68 -4.78 c3.95 -7.05 3.07 -7.54 7.03 -14.59 3.95 -7.05 4.14 -6.95 8.09 -14 3.95 -7.04 4.72 -6.61 8.67 -13.65 q3.9 -7.07 7.79 -14.15 3.97 -7.03 7.95 -14.07 c3.95 -7.05 3.62 -7.24 7.57 -14.28 s4.44 -6.77 8.39 -13.81 c3.95 -7.05 4.31 -6.85 8.26 -13.89 3.95 -7.05 3.76 -7.16 7.71 -14.21 3.95 -7.04 3.42 -7.34 7.37 -14.39 s3.57 -7.26 7.53 -14.31 c3.95 -7.05 3.81 -7.13 7.76 -14.17 1.98 -3.52 3.15 -5.18 4.32 -6.84 .39 -.59 .34 -.38 .44 -.47 .08 -.04 .16 -.09 .24 -.16 .17 -.14 .35 -.35 .5 -.63 .35 -.55 0 -.9 -.28 -.95 a.67 .67 0 0 0 -.49 .07 c-.14 .09 -.32 .21 -.55 .36 -.22 .13 -.38 .23 -.53 .31 -.98 .59 -1.76 1.05 -2.55 1.52 -1.74 1.03 -3.47 2.07 -6.92 4.18 -6.89 4.23 -7.11 3.87 -14 8.09 -6.89 4.23 -6.76 4.44 -13.65 8.67 l-13.82 8.4 c-6.89 4.23 -6.55 4.78 -13.44 9.01 s-7.43 3.35 -14.32 7.58 -6.59 4.71 -13.48 8.94 -7.21 3.72 -14.1 7.95 q-6.88 4.239 -13.75 8.49 c-6.89 4.23 -6.07 5.57 -12.96 9.8 s-7.55 3.15 -14.44 7.38 -6.57 4.74 -13.46 8.97 -6.8 4.38 -13.69 8.61 q-6.91 4.19 -13.83 8.37 c-6.89 4.23 -7.22 3.7 -14.11 7.93 -6.9 4.23 -6.72 4.52 -13.62 8.76 q-6.93 4.179 -13.86 8.37 c-5.27 3.24 -5.9 .82 -7.53 -1.83 -1.63 -2.66 -3.52 -4.34 1.75 -7.58 6.88 -4.22 6.75 -4.44 13.63 -8.66 s6.73 -4.47 13.61 -8.7 6.74 -4.46 13.62 -8.69 c6.89 -4.23 7.3 -3.55 14.19 -7.77 6.88 -4.23 6.98 -4.08 13.86 -8.3 6.88 -4.23 6.81 -4.34 13.69 -8.57 6.88 -4.22 6.65 -4.6 13.54 -8.82 6.88 -4.22 7.08 -3.9 13.96 -8.12 q6.89 -4.21 13.78 -8.43 c6.88 -4.23 6.4 -5.02 13.28 -9.25 q6.91 -4.18 13.83 -8.36 c6.89 -4.23 7.56 -3.12 14.45 -7.35 6.88 -4.23 6.37 -5.05 13.26 -9.28 6.88 -4.23 7.06 -3.94 13.94 -8.16 6.88 -4.23 6.62 -4.66 13.5 -8.89 s7.31 -3.52 14.2 -7.75 c3.44 -2.11 5.11 -3.26 6.78 -4.41 .42 -.29 .83 -.57 1.28 -.88 .47 -.31 .97 -.64 1.52 -1.01 2.01 -1.27 4.46 -2.84 7.72 -4.8 .79 -.36 1.56 -.79 2.17 -.9 .32 -.08 .62 -.16 .92 -.24 .31 -.09 .51 -.06 .76 -.1 .47 -.03 .92 -.08 1.32 -.09 .36 .03 .67 .03 1 .09 1.28 .17 2.61 .67 3.75 1.49 1.13 .82 2.19 1.88 3 3.41 a9.8 9.8 0 0 1 1.14 5.68 c0 .27 -.07 .59 -.12 .9 s-.1 .6 -.15 .89 c-.16 .61 -.35 1.24 -.55 1.81 -.53 1.22 -1.15 2.32 -1.71 3.32 -1.06 1.95 -1.9 3.52 -2.75 5.08 -.93 1.79 -1.86 3.58 -3.84 7.11 -3.95 7.04 -4.47 6.75 -8.42 13.8 -3.95 7.04 -3.64 7.22 -7.59 14.26 -3.95 7.05 -3.52 7.29 -7.48 14.33 -3.95 7.05 -3.35 7.39 -7.3 14.43 -3.95 7.05 -5.1 6.4 -9.05 13.45 -3.95 7.04 -3.6 7.24 -7.55 14.29 s-3.76 7.15 -7.71 14.2 -4.32 6.84 -8.27 13.89 -3.26 7.44 -7.21 14.48 c-3.95 7.05 -4.2 6.91 -8.15 13.95 -3.95 7.05 -3.75 7.16 -7.7 14.2 -3.95 7.05 -4.24 6.89 -8.2 13.93 -.56 1.01 -1.04 1.88 -1.45 2.64 -.2 .38 -.39 .74 -.57 1.07 -.08 .15 -.15 .29 -.22 .43 v.05 c-.04 .17 .06 .28 .16 .35 .05 .04 .11 .05 .16 .08 .64 .8 1.37 1.73 2.24 2.87 4.91 6.42 4.68 6.59 9.59 13.01 l9.8 12.85 c4.91 6.42 5.32 6.1 10.23 12.52 2.45 3.21 3.61 4.87 4.77 6.52 .58 .82 1.17 1.65 1.9 2.68 .37 .51 .79 1.07 1.25 1.7 .65 .86 1.38 1.82 2.21 2.92 2.33 3.12 2.51 6.01 2.22 8.26 -.33 2.26 -1.23 3.94 -2.38 5.34 -.6 .69 -1.25 1.3 -2.07 1.86 -.41 .28 -.89 .53 -1.36 .79 -.5 .25 -1.02 .5 -1.57 .77 l-4.55 2.24 c-7.24 3.59 -7.04 4 -14.28 7.58 -7.24 3.59 -7.51 3.04 -14.75 6.62 a24497 24497 0 0 0 -14.49 7.16 c-7.24 3.59 -7.51 3.05 -14.75 6.64 s-6.91 4.25 -14.15 7.83 q-7.23 3.6 -14.47 7.2 c-7.24 3.59 -7.06 3.96 -14.3 7.54 -7.24 3.59 -7.62 2.82 -14.87 6.41 -7.24 3.58 -6.89 4.29 -14.13 7.87 s-7.37 3.31 -14.61 6.89 -7.48 3.1 -14.72 6.68 c-7.24 3.59 -7.44 3.19 -14.68 6.78 q-7.21 3.64 -14.42 7.27 c-7.24 3.58 -7.01 4.05 -14.25 7.63 -7.24 3.59 -7.58 2.91 -14.82 6.5 -7.24 3.58 -7.11 3.84 -14.35 7.43 s-7 4.07 -14.24 7.66 c-3.4 1.68 -5.15 2.67 -6.84 3.62 -.42 .24 -.84 .47 -1.27 .72 l-.33 .19 c-.16 .08 -.32 .17 -.48 .26 -.46 .24 -.93 .48 -1.42 .74 -1.97 1.03 -4.3 2.22 -7.35 3.74 -.19 .07 -.48 .19 -.83 .33 -.18 .07 -.37 .14 -.57 .22 s-.41 .17 -.59 .19 c-.38 .07 -.74 .14 -1.1 .21 -.18 .03 -.35 .07 -.52 .1 h-.42 c-.54 0 -1.08 0 -1.53 -.02 -.78 -.13 -1.44 -.24 -2.04 -.45 -1.28 -.46 -2.58 -1.2 -3.58 -2.22 -.51 -.5 -1 -1.04 -1.4 -1.69 -.44 -.62 -.81 -1.34 -1.12 -2.15 -.32 -.8 -.54 -1.71 -.66 -2.68 l-.06 -.73 v-.72 c0 -.26 .03 -.46 .05 -.71 .02 -.23 .03 -.47 .11 -.78 .2 -1.13 .54 -2.3 1.16 -3.45 .53 -1.15 1.51 -2.22 2.25 -3.16 a990 990 0 0 0 3.97 -4.88 c.75 -.89 1.5 -1.79 2.44 -2.91 .81 -.97 1.75 -2.15 2.99 -3.75 4.96 -6.39 5.48 -5.98 10.44 -12.36 4.95 -6.38 3.85 -7.24 8.8 -13.63 4.96 -6.39 5.35 -6.08 10.31 -12.46 4.96 -6.39 5.68 -5.83 10.64 -12.21 4.96 -6.39 3.97 -7.15 8.92 -13.54 4.96 -6.39 5.25 -6.16 10.21 -12.54 q4.93 -6.411 9.87 -12.81 c4.96 -6.39 5.5 -5.97 10.46 -12.35 4.95 -6.38 4.77 -6.52 9.73 -12.91 l9.87 -12.81 c4.96 -6.39 4.28 -6.91 9.24 -13.3 q4.03 -5.22 8.07 -10.44 c.02 -.07 0 -.12 -.02 -.17 -.59 -1.03 -1.07 -1.85 -1.55 -2.67 -1.01 -1.75 -2.02 -3.5 -4.09 -6.97 -4.15 -6.93 -3.04 -7.6 -7.19 -14.53 -4.15 -6.94 -4.68 -6.62 -8.84 -13.57 s-3.6 -7.28 -7.76 -14.22 c-2.08 -3.47 -3.42 -5.03 -4.76 -6.58 -.67 -.78 -1.34 -1.55 -2.11 -2.57 -.38 -.51 -.79 -1.08 -1.23 -1.74 -.24 -.4 -.34 -.43 -.95 -1.59 -.45 -.95 -.8 -2.01 -.97 -3.16 -.44 -3.55 .9 -5.99 2.15 -7.29 1.3 -1.32 2.54 -1.58 3.31 -1.43 .8 .16 1.24 .7 1.62 1.32 .37 .63 .7 1.34 1.11 2 s.84 1.32 1.2 1.96 c.18 .32 .36 .63 .53 .93 .09 .14 .17 .29 .26 .43 l.05 .07 s.06 .1 .3 .27 c.22 .18 .66 .21 .39 .2 z" fill="currentColor" stroke="currentColor" stroke-width="16" stroke-linejoin="round"></path>
+              </g>
+            </svg>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary">
+              dua-gen-ai
+            </span>
+            <span data-design-text-token="label-medium" class="font-label text-label-medium text-light-text-secondary truncate">
+              Dua Warm Android tokens
+            </span>
+          </div>
+        </a>
+
+        <a href="#duet" class="flex items-center gap-3 min-h-[44px] py-1 px-2 -mx-2 rounded-doc text-light-text-primary hover:bg-light-surface-muted transition-quick duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border">
+          <span class="w-3.5 h-4 border-l border-b border-light-hairline-border rounded-bl-thumb shrink-0 -mt-2" aria-hidden="true"></span>
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-thumb bg-light-surface-muted border border-light-hairline-border text-light-text-primary shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[18px]">task_alt</span>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary">
+              duet
+            </span>
+            <span data-design-text-token="label-medium" class="font-label text-label-medium text-light-text-secondary">
+              Design Dua Warm
+            </span>
+          </div>
+        </a>
+
+        <!-- New Channel Action -->
+        <button type="button" class="inline-flex items-center gap-3 min-h-[44px] pl-6 pr-3 rounded-pill text-light-text-primary hover:bg-light-surface-muted transition-quick duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border self-start mt-1">
+          <span class="material-symbols-outlined text-[20px] text-light-accent-brand-text" aria-hidden="true">add</span>
+          <span data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary">
+            New channel
+          </span>
+        </button>
+
+        <!-- Workspace Destinations (Agents, Space, Computer) -->
+        <div class="mt-2 pt-3 border-t border-light-hairline-border flex flex-col gap-1.5">
+          <a href="../agents/Agents.html" class="flex items-center gap-3 min-h-[44px] py-1 px-2 -mx-2 rounded-doc text-light-text-primary hover:bg-light-surface-muted transition-quick duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-thumb bg-light-surface-muted border border-light-hairline-border text-light-text-primary shrink-0" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 4v3"></path>
+                <rect x="5" y="7" width="14" height="11" rx="3.5"></rect>
+                <path d="M2.5 12.5h2.5"></path>
+                <path d="M19 12.5h2.5"></path>
+                <path d="M9.5 11.5v2"></path>
+                <path d="M14.5 11.5v2"></path>
+              </svg>
+            </span>
+            <span data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary">
+              Agents
+            </span>
+          </a>
+
+          <a href="../space/Space.html" class="flex items-center gap-3 min-h-[44px] py-1 px-2 -mx-2 rounded-doc text-light-text-primary hover:bg-light-surface-muted transition-quick duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-thumb bg-light-surface-muted border border-light-hairline-border text-light-text-primary shrink-0" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3L3 8l9 5 9-5-9-5z"></path>
+                <path d="M3 12l9 5 9-5"></path>
+                <path d="M3 16l9 5 9-5"></path>
+              </svg>
+            </span>
+            <span data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary">
+              Space
+            </span>
+          </a>
+
+          <a href="../computer/Computer.html" class="flex items-center gap-3 min-h-[44px] py-1 px-2 -mx-2 rounded-doc text-light-text-primary hover:bg-light-surface-muted transition-quick duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-thumb bg-light-surface-muted border border-light-hairline-border text-light-text-primary shrink-0" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                <path d="M8 20h8"></path>
+                <path d="M12 16v4"></path>
+              </svg>
+            </span>
+            <span data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary">
+              Computer
+            </span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Bottom Drawer Bar: Settings + Chat Pill -->
+      <div class="mt-auto pt-4 flex items-center justify-between gap-3">
+        <a href="../settings/Settings.html" aria-label="Settings" class="inline-flex items-center justify-center w-11 h-11 rounded-pill bg-light-surface-card border border-light-hairline-border text-light-text-primary shadow-[0_3px_9px_rgba(40,71,53,0.10)] hover:bg-light-surface-muted transition-quick duration-quick ease-quick active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        </a>
+
+        <a href="../chat/Chat.html" class="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-pill bg-accent-brand text-light-on-primary shadow-[0_4px_12px_rgba(20,20,19,0.12)] hover:opacity-95 transition-standard duration-standard ease-standard active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border shrink-0">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">edit_square</span>
+          <span data-design-text-token="title-medium" class="font-title text-title-medium">Chat</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Peeking Active Chat Surface on the Right (Full Mobile Width, Clipped Cleanly) -->
+    <div aria-hidden="true" class="w-80 shrink-0 min-h-[884px] my-2 bg-light-surface-card border-l border-t border-b border-light-hairline-border rounded-l-sheet p-4 flex flex-col justify-between shadow-[0_4px_12px_rgba(40,71,53,0.10)]" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <div class="flex flex-col gap-4">
+        <div class="inline-flex items-center justify-center w-11 h-11 rounded-pill bg-light-surface-card border border-light-hairline-border text-light-text-primary shadow-[0_3px_9px_rgba(40,71,53,0.10)]">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </div>
+
+        <div class="bg-light-surface-muted rounded-bubble p-card-padding flex flex-col gap-2">
+          <p data-design-text-token="body-large" class="font-body text-body-large text-light-text-primary">
+            The Dua Warm design system is now live on the canvas with all light and dark roles verified.
+          </p>
+        </div>
+
+        <div class="bg-light-surface-muted rounded-bubble p-card-padding">
+          <p data-design-text-token="body-large" class="font-body text-body-large text-light-text-primary">
+            Colors, Lato typography, spacing, and motion tokens are applied across DuaTheme.kt.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <div class="h-12 rounded-pill bg-light-surface-card border border-light-hairline-border shadow-[0_4px_12px_rgba(40,71,53,0.10)] flex items-center px-3 gap-2">
+          <span class="material-symbols-outlined text-[20px] text-light-text-secondary">add</span>
+          <span data-design-text-token="body-medium" class="font-body text-body-medium text-light-text-secondary">Message Dua</span>
+        </div>
+        <div class="h-14 rounded-pill bg-light-surface-card border border-light-hairline-border shadow-[0_4px_12px_rgba(40,71,53,0.10)] flex items-center px-1.5">
+          <span class="inline-flex items-center justify-center w-24 h-11 rounded-pill bg-light-surface-muted border border-light-active-border/55 text-light-text-primary">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">chat_bubble</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+
+</body></html>

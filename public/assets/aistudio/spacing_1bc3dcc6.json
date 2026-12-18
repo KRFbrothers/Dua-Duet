@@ -1,0 +1,33 @@
+{
+  "base_unit": 4,
+  "scale": {
+    "space-1": 4,
+    "space-2": 8,
+    "space-3": 12,
+    "space-4": 16,
+    "space-6": 24,
+    "space-8": 32,
+    "space-12": 48,
+    "space-16": 64
+  },
+  "radii": {
+    "radius-sm": 4,
+    "radius-md": 5,
+    "radius-lg": 6,
+    "radius-xl": 10,
+    "radius-2xl": 16,
+    "radius-full": 9999
+  },
+  "stroke": {
+    "hairline": 1,
+    "thin": 1.6,
+    "regular": 2.5,
+    "bold": 5
+  },
+  "icon_sizes": {
+    "sm": 16,
+    "md": 20,
+    "lg": 24,
+    "xl": 32
+  }
+}

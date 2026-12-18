@@ -1,0 +1,712 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agents — Dua</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-brand': '#D97757',
+        'on-accent': '#FFFFFF',
+        'viewer-bg': '#141413',
+        'viewer-text': '#FAF9F5',
+        'tile-mint': '#9BE3B8',
+        'tile-cyan': '#3EC0EA',
+        'tile-yellow': '#FFD452',
+        'tile-violet': '#9D6AFB',
+        'tile-ink': '#141413',
+        'tile-brown': '#9A8F7F',
+        'tile-red': '#D52C36',
+        'tile-blue': '#1A85D4',
+        'tile-pink': '#D32A61',
+        'widget-ocean': '#007A85',
+        'widget-ocean-deep': '#005560',
+        'widget-sea-mint': '#6FE9DA',
+        'widget-violet': '#693ACF',
+        'widget-forest': '#1B5E3A',
+        'widget-blush': '#FFD6DF',
+        'widget-lime': '#C6F279',
+        'widget-plum': '#A631BE',
+        'widget-tangerine': '#D97757',
+        'widget-gold': '#FFD452',
+        'widget-cobalt': '#1A70E5',
+        'widget-slate': '#263238',
+        'widget-sun': '#FFD23F',
+        'light-primary': '#D97757',
+        'light-on-primary': '#141413',
+        'light-accent-brand-text': '#A33F24',
+        'light-accent-soft': '#F6E3DB',
+        'light-action-black': '#141413',
+        'light-on-action': '#FFFFFF',
+        'light-canvas-bg': '#FAF9F5',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#141413',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-muted': '#ECEAE7',
+        'light-chrome-active': '#E3DACC',
+        'light-user-bubble-bg': '#F6E3DB',
+        'light-hairline-border': '#E3DACC',
+        'light-active-border': '#141413',
+        'light-text-primary': '#141413',
+        'light-text-secondary': '#5E5E63',
+        'light-status-success': '#0F6B2C',
+        'light-status-success-bg': '#E6F4EA',
+        'light-status-info': '#0B4F80',
+        'light-status-info-bg': '#E4F1FB',
+        'light-status-amber': '#8A6A00',
+        'light-status-amber-bg': '#FBF3D9',
+        'light-status-error': '#B3262E',
+        'light-on-error': '#FFFFFF',
+        'light-status-error-bg': '#FBE7E8',
+        'light-code-keyword': '#A33F24',
+        'light-code-string': '#8A6A00',
+        'light-code-type': '#0B4F80',
+        'light-code-number': '#693ACF',
+        'light-code-comment': '#5E5E63',
+        'light-terminal-bg': '#141413',
+        'light-terminal-text': '#FAF9F5',
+        'light-terminal-dim': '#ADADB1',
+        'light-terminal-success': '#5ECC71',
+        'light-terminal-error': '#FF6762',
+        'dark-primary': '#D97757',
+        'dark-on-primary': '#141413',
+        'dark-accent-brand-text': '#FFA359',
+        'dark-accent-soft': '#362219',
+        'dark-action-black': '#FAF9F5',
+        'dark-on-action': '#141413',
+        'dark-canvas-bg': '#141413',
+        'dark-surface': '#262522',
+        'dark-on-surface': '#FAF9F5',
+        'dark-surface-card': '#262522',
+        'dark-surface-muted': '#21201E',
+        'dark-chrome-active': '#34322E',
+        'dark-user-bubble-bg': '#362219',
+        'dark-hairline-border': '#363430',
+        'dark-active-border': '#FAF9F5',
+        'dark-text-primary': '#FAF9F5',
+        'dark-text-secondary': '#ADADB1',
+        'dark-status-success': '#5ECC71',
+        'dark-status-success-bg': '#12301C',
+        'dark-status-info': '#69B1FF',
+        'dark-status-info-bg': '#0E2A3D',
+        'dark-status-amber': '#FFD452',
+        'dark-status-amber-bg': '#33290A',
+        'dark-status-error': '#FF6762',
+        'dark-on-error': '#141413',
+        'dark-status-error-bg': '#3A1417',
+        'dark-code-keyword': '#FFA359',
+        'dark-code-string': '#FFD452',
+        'dark-code-type': '#69B1FF',
+        'dark-code-number': '#9D6AFB',
+        'dark-code-comment': '#ADADB1',
+        'dark-terminal-bg': '#141413',
+        'dark-terminal-text': '#FAF9F5',
+        'dark-terminal-dim': '#ADADB1',
+        'dark-terminal-success': '#5ECC71',
+        'dark-terminal-error': '#FF6762',
+      },
+      borderRadius: {
+        'DEFAULT': '22px',
+        'card': '22px',
+        'bubble': '22px',
+        'sheet': '28px',
+        'pill': '9999px',
+        'filter': '10px',
+        'doc': '18px',
+        'thumb': '12px',
+        'badge': '7px',
+        'code': '14px',
+        'inline-code': '6px',
+      },
+      spacing: {
+        'screen-horizontal': '16px',
+        'card-padding': '16px',
+        'top-bar-clearance': '84px',
+        'bottom-bar-clearance': '104px',
+        'fab-bottom-clearance': '148px',
+        'quickadd-bottom-clearance': '172px',
+        'nav-gap': '12px',
+        'list-gap': '20px',
+        'icon-text-gap': '12px',
+        'filter-gap': '16px',
+        'grid-gap': '12px',
+        'tile-padding': '14px',
+        'settings-row-x': '16px',
+        'settings-row-y': '14px',
+        'sheet-section-gap': '18px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'widget': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'code': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-serif': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-medium': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-large': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-medium': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-large': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-medium': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'widget-hero': ['34px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'widget-hero-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'widget-fine': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'code-medium': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'code-small': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'instant': '120ms',
+        'quick': '150ms',
+        'standard': '200ms',
+        'calm': '250ms',
+        'gentle': '400ms',
+      },
+      transitionDelay: {
+        'instant': '0ms',
+        'quick': '0ms',
+        'standard': '0ms',
+        'calm': '0ms',
+        'gentle': '0ms',
+      },
+      transitionTimingFunction: {
+        'instant': 'linear',
+        'quick': 'cubic-bezier(0.2, 0, 0, 1)',
+        'standard': 'cubic-bezier(0.2, 0, 0, 1)',
+        'calm': 'cubic-bezier(0.05, 0.7, 0.1, 1)',
+        'gentle': 'cubic-bezier(0.05, 0.7, 0.1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-canvas-bg text-light-text-primary font-body antialiased">
+
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-canvas-bg flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="px-screen-horizontal pt-5 pb-3 flex items-center justify-between">
+      <h1 data-design-text-token="display-serif" class="font-display text-display-serif text-light-text-primary">
+        Agents
+      </h1>
+
+      <!-- COMPONENT: button-icon-fab -->
+      <button data-component-id="button-icon-fab" data-component-type="button" data-component-variant="icon" type="button" aria-label="Create new agent" class="inline-flex items-center justify-center w-11 h-11 rounded-pill bg-accent-brand text-light-on-primary shadow-[0_2px_10px_rgba(20,20,19,0.08)] transition-standard duration-standard ease-standard hover:opacity-95 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 5v14"></path>
+          <path d="M5 12h14"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Underline Primary Tabs -->
+    <nav aria-label="Agent sections" class="px-screen-horizontal border-b border-light-hairline-border">
+      <div role="tablist" class="flex items-center gap-6">
+        <button role="tab" type="button" id="tab-agents" data-tab="agents" aria-selected="true" aria-controls="panel-agents" class="relative pb-2.5 font-title text-title-medium text-light-text-primary border-b-2 border-accent-brand transition-quick duration-quick ease-quick focus-visible:outline-none">
+          <span data-design-text-token="title-medium">Agents</span>
+        </button>
+        <button role="tab" type="button" id="tab-teams" data-tab="teams" aria-selected="false" aria-controls="panel-teams" class="relative pb-2.5 font-title text-title-medium text-light-text-secondary hover:text-light-text-primary border-b-2 border-transparent transition-quick duration-quick ease-quick focus-visible:outline-none">
+          <span data-design-text-token="title-medium">Agent Teams</span>
+        </button>
+        <button role="tab" type="button" id="tab-automations" data-tab="automations" aria-selected="false" aria-controls="panel-automations" class="relative pb-2.5 font-title text-title-medium text-light-text-secondary hover:text-light-text-primary border-b-2 border-transparent transition-quick duration-quick ease-quick focus-visible:outline-none">
+          <span data-design-text-token="title-medium">Automations</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-screen-horizontal pt-4 pb-10 flex flex-col gap-4">
+
+      <!-- Search + Filter Row -->
+      <div class="flex items-center gap-2.5">
+        <label class="flex-1 h-11 px-4 rounded-pill bg-light-surface-muted/70 border border-light-hairline-border flex items-center gap-2.5 focus-within:bg-light-surface-card focus-within:border-light-active-border transition-quick duration-quick ease-quick">
+          <svg class="w-[18px] h-[18px] text-light-text-secondary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input id="agent-search" type="search" placeholder="Search agents" aria-label="Search" class="flex-1 min-w-0 bg-transparent border-0 p-0 font-body text-body-medium text-light-text-primary placeholder:text-light-text-secondary focus:ring-0 focus:outline-none">
+        </label>
+
+        <button id="filter-btn" type="button" aria-label="Filter" class="inline-flex items-center justify-center w-10 h-10 rounded-pill text-light-text-primary hover:bg-light-surface-muted transition-quick duration-quick ease-quick active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16"></path>
+            <path d="M8 5v4"></path>
+            <path d="M4 12h16"></path>
+            <path d="M16 10v4"></path>
+            <path d="M4 17h16"></path>
+            <path d="M11 15v4"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- PANEL 1: Agents -->
+      <section id="panel-agents" role="tabpanel" aria-labelledby="tab-agents" class="flex flex-col gap-3">
+
+        <!-- Agent: Content Creator -->
+        <article data-component-id="card-agent" data-component-type="card" data-component-variant="default" data-search="Content Creator expert content strategist multi-platform" class="rounded-card bg-light-surface-muted p-card-padding flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-pill bg-light-status-amber-bg flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-8 h-8 text-light-text-primary" viewBox="0 0 32 32" fill="none">
+              <rect x="6" y="10" width="14" height="10" rx="5" fill="#FFFFFF" stroke="currentColor" stroke-width="1.7"></rect>
+              <circle cx="10.5" cy="15" r="1.1" fill="currentColor"></circle>
+              <circle cx="15" cy="15" r="1.1" fill="currentColor"></circle>
+              <rect x="17" y="14" width="10" height="7" rx="1.6" fill="#FBF3D9" stroke="currentColor" stroke-width="1.5"></rect>
+              <path d="M19.5 16.5h5M19.5 19h3" stroke="#D97757" stroke-width="1.4" stroke-linecap="round"></path>
+            </svg>
+          </div>
+
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <h2 data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary truncate">
+              Content Creator
+            </h2>
+            <p data-design-text-token="body-medium" class="font-body text-body-medium text-light-text-secondary line-clamp-2 text-pretty">
+              Expert content strategist and creator for multi-platform...
+            </p>
+          </div>
+
+          <button type="button" class="px-5 py-2 rounded-pill bg-light-surface-card border border-light-hairline-border text-light-text-primary font-label text-label-medium hover:bg-light-surface-muted active:scale-[0.96] transition-quick duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border shrink-0">
+            <span data-design-text-token="label-medium">Chat</span>
+          </button>
+        </article>
+
+        <!-- Agent: Image Prompt Engineer -->
+        <article data-component-id="card-agent" data-component-type="card" data-component-variant="default" data-search="Image Prompt Engineer photography prompt engineer" class="rounded-card bg-light-surface-muted p-card-padding flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-pill bg-light-status-info-bg flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-8 h-8 text-light-text-primary" viewBox="0 0 32 32" fill="none">
+              <rect x="6" y="10" width="14" height="10" rx="5" fill="#FFFFFF" stroke="currentColor" stroke-width="1.7"></rect>
+              <circle cx="10.5" cy="15" r="1.1" fill="currentColor"></circle>
+              <circle cx="15" cy="15" r="1.1" fill="currentColor"></circle>
+              <rect x="17" y="14" width="10" height="7" rx="1.6" fill="#E4F1FB" stroke="currentColor" stroke-width="1.5"></rect>
+              <path d="M22 15.6l.6 1.2 1.3.2-1 .9.2 1.3-1.1-.6-1.1.6.2-1.3-1-.9 1.3-.2.6-1.2z" fill="#693ACF"></path>
+            </svg>
+          </div>
+
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <h2 data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary truncate">
+              Image Prompt Engineer
+            </h2>
+            <p data-design-text-token="body-medium" class="font-body text-body-medium text-light-text-secondary line-clamp-2 text-pretty">
+              Expert photography prompt engineer speciali...
+            </p>
+          </div>
+
+          <button type="button" class="px-5 py-2 rounded-pill bg-light-surface-card border border-light-hairline-border text-light-text-primary font-label text-label-medium hover:bg-light-surface-muted active:scale-[0.96] transition-quick duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border shrink-0">
+            <span data-design-text-token="label-medium">Chat</span>
+          </button>
+        </article>
+
+        <!-- Agent: Visual Storyteller -->
+        <article data-component-id="card-agent" data-component-type="card" data-component-variant="default" data-search="Visual Storyteller visual communication specialist" class="rounded-card bg-light-surface-muted p-card-padding flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-pill bg-light-status-error-bg flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-8 h-8 text-light-text-primary" viewBox="0 0 32 32" fill="none">
+              <rect x="6.5" y="9" width="13" height="12" rx="3" fill="#FFFFFF" stroke="currentColor" stroke-width="1.7"></rect>
+              <path d="M6.5 13h13" stroke="currentColor" stroke-width="1.4"></path>
+              <circle cx="10.5" cy="16.5" r="1.1" fill="currentColor"></circle>
+              <circle cx="15.5" cy="16.5" r="1.1" fill="currentColor"></circle>
+              <rect x="17" y="15" width="9.5" height="6.5" rx="1.5" fill="#FBE7E8" stroke="currentColor" stroke-width="1.4"></rect>
+            </svg>
+          </div>
+
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <h2 data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary truncate">
+              Visual Storyteller
+            </h2>
+            <p data-design-text-token="body-medium" class="font-body text-body-medium text-light-text-secondary line-clamp-2 text-pretty">
+              Expert visual communication specialis...
+            </p>
+          </div>
+
+          <button type="button" class="px-5 py-2 rounded-pill bg-light-surface-card border border-light-hairline-border text-light-text-primary font-label text-label-medium hover:bg-light-surface-muted active:scale-[0.96] transition-quick duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border shrink-0">
+            <span data-design-text-token="label-medium">Chat</span>
+          </button>
+        </article>
+
+        <!-- Agent: Short-Video Editing Coach -->
+        <article data-component-id="card-agent" data-component-type="card" data-component-variant="default" data-search="Short-Video Editing Coach video editing" class="rounded-card bg-light-surface-muted p-card-padding flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-pill bg-light-status-info-bg flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-8 h-8 text-light-text-primary" viewBox="0 0 32 32" fill="none">
+              <rect x="7" y="8.5" width="13" height="14" rx="5.5" fill="#FFFFFF" stroke="currentColor" stroke-width="1.7"></rect>
+              <circle cx="11.5" cy="14" r="1.1" fill="currentColor"></circle>
+              <circle cx="15.5" cy="14" r="1.1" fill="currentColor"></circle>
+              <rect x="17" y="15" width="9" height="7" rx="1.6" fill="#FFFFFF" stroke="currentColor" stroke-width="1.5"></rect>
+              <path d="M20.5 17l3 1.5-3 1.5v-3z" fill="#B3262E"></path>
+            </svg>
+          </div>
+
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <h2 data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary truncate">
+              Short-Video Editing Coach
+            </h2>
+            <p data-design-text-token="body-medium" class="font-body text-body-medium text-light-text-secondary line-clamp-2 text-pretty">
+              Hands-on short-video editing coach covering th...
+            </p>
+          </div>
+
+          <button type="button" class="px-5 py-2 rounded-pill bg-light-surface-card border border-light-hairline-border text-light-text-primary font-label text-label-medium hover:bg-light-surface-muted active:scale-[0.96] transition-quick duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border shrink-0">
+            <span data-design-text-token="label-medium">Chat</span>
+          </button>
+        </article>
+
+      </section>
+
+      <!-- PANEL 2: Agent Teams -->
+      <section id="panel-teams" role="tabpanel" aria-labelledby="tab-teams" class="flex flex-col gap-3" hidden>
+
+        <!-- Team 1: Full-Stack Delivery Guild -->
+        <article data-component-id="card-team" data-component-type="card" data-component-variant="default" data-search="ENGINEERING Full-Stack Delivery Guild engineering-ai full stack delivery" class="rounded-card bg-light-surface-muted p-card-padding flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0 flex flex-col gap-0.5">
+              <span data-design-text-token="label-medium" class="font-label text-label-medium uppercase tracking-wider text-light-text-secondary">
+                ENGINEERING
+              </span>
+              <h2 data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary">
+                Full-Stack Delivery Guild
+              </h2>
+            </div>
+
+            <button type="button" class="px-5 py-2 rounded-pill bg-light-surface-card border border-light-hairline-border text-light-text-primary font-label text-label-medium hover:bg-light-surface-muted active:scale-[0.96] transition-quick duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border shrink-0">
+              <span data-design-text-token="label-medium">Create</span>
+            </button>
+          </div>
+
+          <p data-design-text-token="body-medium" class="font-body text-body-medium text-light-text-secondary line-clamp-2 text-pretty">
+            A recurring Engineering &amp; AI Delivery workflow — the collaboration room behind &#34;Full-Stack Del...
+          </p>
+
+          <div class="flex items-center justify-between">
+            <div class="flex items-center -space-x-1.5" aria-hidden="true">
+              <span class="w-7 h-7 rounded-pill bg-light-status-error-bg border-2 border-light-surface-card inline-flex items-center justify-center text-light-text-primary">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="7" width="12" height="10" rx="3"></rect><circle cx="10" cy="12" r="1" fill="currentColor"></circle><circle cx="14" cy="12" r="1" fill="currentColor"></circle></svg>
+              </span>
+              <span class="w-7 h-7 rounded-pill bg-light-status-info-bg border-2 border-light-surface-card inline-flex items-center justify-center text-light-text-primary">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="7" width="12" height="10" rx="3"></rect><circle cx="10" cy="12" r="1" fill="currentColor"></circle><circle cx="14" cy="12" r="1" fill="currentColor"></circle></svg>
+              </span>
+              <span class="w-7 h-7 rounded-pill bg-light-status-success-bg border-2 border-light-surface-card inline-flex items-center justify-center text-light-text-primary">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="7" width="12" height="10" rx="3"></rect><circle cx="10" cy="12" r="1" fill="currentColor"></circle><circle cx="14" cy="12" r="1" fill="currentColor"></circle></svg>
+              </span>
+              <span class="w-7 h-7 rounded-pill bg-light-status-amber-bg border-2 border-light-surface-card inline-flex items-center justify-center text-light-text-primary">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="7" width="12" height="10" rx="3"></rect><circle cx="10" cy="12" r="1" fill="currentColor"></circle><circle cx="14" cy="12" r="1" fill="currentColor"></circle></svg>
+              </span>
+              <span class="w-7 h-7 rounded-pill bg-light-chrome-active border-2 border-light-surface-muted inline-flex items-center justify-center font-label text-label-medium text-light-text-primary">
+                +1
+              </span>
+            </div>
+
+            <div class="inline-flex items-center gap-1 text-light-text-secondary">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span data-design-text-token="label-medium" class="font-label text-label-medium tabular-nums">5</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span data-design-text-token="label-medium" class="px-2.5 py-1 rounded-pill border border-light-hairline-border font-label text-label-medium text-light-text-secondary">engineering-ai</span>
+            <span data-design-text-token="label-medium" class="px-2.5 py-1 rounded-pill border border-light-hairline-border font-label text-label-medium text-light-text-secondary">full</span>
+            <span data-design-text-token="label-medium" class="px-2.5 py-1 rounded-pill border border-light-hairline-border font-label text-label-medium text-light-text-secondary">stack</span>
+            <span data-design-text-token="label-medium" class="px-2.5 py-1 rounded-pill border border-light-hairline-border font-label text-label-medium text-light-text-secondary">delivery</span>
+          </div>
+        </article>
+
+        <!-- Team 2: Product Launch War Room -->
+        <article data-component-id="card-team" data-component-type="card" data-component-variant="default" data-search="PRODUCT Product Launch War Room product-launch product launch war" class="rounded-card bg-light-surface-muted p-card-padding flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0 flex flex-col gap-0.5">
+              <span data-design-text-token="label-medium" class="font-label text-label-medium uppercase tracking-wider text-light-text-secondary">
+                PRODUCT
+              </span>
+              <h2 data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary">
+                Product Launch War Room
+              </h2>
+            </div>
+
+            <button type="button" class="px-5 py-2 rounded-pill bg-light-surface-card border border-light-hairline-border text-light-text-primary font-label text-label-medium hover:bg-light-surface-muted active:scale-[0.96] transition-quick duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border shrink-0">
+              <span data-design-text-token="label-medium">Create</span>
+            </button>
+          </div>
+
+          <p data-design-text-token="body-medium" class="font-body text-body-medium text-light-text-secondary line-clamp-2 text-pretty">
+            A recurring Product &amp; Launch workflow — the collaboration room behind &#34;Product Launch Wa...
+          </p>
+
+          <div class="flex items-center justify-between">
+            <div class="flex items-center -space-x-1.5" aria-hidden="true">
+              <span class="w-7 h-7 rounded-pill bg-light-status-info-bg border-2 border-light-surface-card inline-flex items-center justify-center text-light-text-primary">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="7" width="12" height="10" rx="3"></rect><circle cx="10" cy="12" r="1" fill="currentColor"></circle><circle cx="14" cy="12" r="1" fill="currentColor"></circle></svg>
+              </span>
+              <span class="w-7 h-7 rounded-pill bg-light-status-amber-bg border-2 border-light-surface-card inline-flex items-center justify-center text-light-text-primary">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="7" width="12" height="10" rx="3"></rect><circle cx="10" cy="12" r="1" fill="currentColor"></circle><circle cx="14" cy="12" r="1" fill="currentColor"></circle></svg>
+              </span>
+              <span class="w-7 h-7 rounded-pill bg-light-status-success-bg border-2 border-light-surface-card inline-flex items-center justify-center text-light-text-primary">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="7" width="12" height="10" rx="3"></rect><circle cx="10" cy="12" r="1" fill="currentColor"></circle><circle cx="14" cy="12" r="1" fill="currentColor"></circle></svg>
+              </span>
+              <span class="w-7 h-7 rounded-pill bg-light-accent-soft border-2 border-light-surface-card inline-flex items-center justify-center text-light-text-primary">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="7" width="12" height="10" rx="3"></rect><circle cx="10" cy="12" r="1" fill="currentColor"></circle><circle cx="14" cy="12" r="1" fill="currentColor"></circle></svg>
+              </span>
+              <span class="w-7 h-7 rounded-pill bg-light-chrome-active border-2 border-light-surface-muted inline-flex items-center justify-center font-label text-label-medium text-light-text-primary">
+                +1
+              </span>
+            </div>
+
+            <div class="inline-flex items-center gap-1 text-light-text-secondary">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span data-design-text-token="label-medium" class="font-label text-label-medium tabular-nums">5</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span data-design-text-token="label-medium" class="px-2.5 py-1 rounded-pill border border-light-hairline-border font-label text-label-medium text-light-text-secondary">product-launch</span>
+            <span data-design-text-token="label-medium" class="px-2.5 py-1 rounded-pill border border-light-hairline-border font-label text-label-medium text-light-text-secondary">product</span>
+            <span data-design-text-token="label-medium" class="px-2.5 py-1 rounded-pill border border-light-hairline-border font-label text-label-medium text-light-text-secondary">launch</span>
+            <span data-design-text-token="label-medium" class="px-2.5 py-1 rounded-pill border border-light-hairline-border font-label text-label-medium text-light-text-secondary">war</span>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- PANEL 3: Automations -->
+      <section id="panel-automations" role="tabpanel" aria-labelledby="tab-automations" class="flex flex-col gap-4" hidden>
+
+        <!-- Sub-Pills: My Automations / Work / Life -->
+        <div role="tablist" aria-label="Automation categories" class="flex items-center justify-between gap-2">
+          <button type="button" data-subtab="my" aria-selected="true" class="px-4 py-2 rounded-pill bg-light-accent-soft text-light-accent-brand-text font-label text-label-medium transition-quick duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border">
+            <span data-design-text-token="label-medium">My Automations</span>
+          </button>
+          <button type="button" data-subtab="work" aria-selected="false" class="px-4 py-2 rounded-pill bg-transparent text-light-text-secondary hover:text-light-text-primary font-label text-label-medium transition-quick duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border">
+            <span data-design-text-token="label-medium">Work</span>
+          </button>
+          <button type="button" data-subtab="life" aria-selected="false" class="px-4 py-2 rounded-pill bg-transparent text-light-text-secondary hover:text-light-text-primary font-label text-label-medium transition-quick duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border">
+            <span data-design-text-token="label-medium">Life</span>
+          </button>
+        </div>
+
+        <!-- Sub-panel: My Automations -->
+        <div id="subpanel-my" class="flex flex-col gap-3">
+          <article data-search="Weekly AI techniques Weekly at 10:00 Designer" class="rounded-card bg-light-surface-muted p-card-padding flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-pill bg-light-action-black text-light-on-action flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"></path>
+              </svg>
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary truncate">
+                Weekly AI techniques a...
+              </h2>
+              <p data-design-text-token="body-medium" class="font-body text-body-medium text-light-text-secondary truncate">
+                Weekly at 10:00 · Designer A...
+              </p>
+            </div>
+
+            <svg class="w-4 h-4 text-light-text-secondary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
+
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle Weekly AI techniques automation" class="automation-toggle relative inline-flex h-7 w-12 shrink-0 items-center rounded-pill bg-accent-brand p-0.5 transition-quick duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-active-border">
+              <span class="inline-block h-6 w-6 translate-x-5 rounded-pill bg-light-surface-card shadow-sm transition-transform duration-quick ease-quick"></span>
+            </button>
+          </article>
+        </div>
+
+        <!-- Sub-panel: Work -->
+        <div id="subpanel-work" class="flex flex-col gap-3" hidden>
+          <article data-search="Meeting reminder prep pull latest materials" class="rounded-card bg-light-surface-muted p-card-padding flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-pill bg-light-accent-soft text-light-accent-brand-text flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary">Meeting reminder + prep</h2>
+              <p data-design-text-token="body-medium" class="font-body text-body-medium text-light-text-secondary text-pretty">Remind me before a meeting and pull the latest materials</p>
+            </div>
+          </article>
+
+          <article data-search="Daily work brief summarize progress to-dos risks" class="rounded-card bg-light-surface-muted p-card-padding flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-pill bg-light-accent-soft text-light-accent-brand-text flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8V6Z"></path></svg>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary">Daily work brief</h2>
+              <p data-design-text-token="body-medium" class="font-body text-body-medium text-light-text-secondary text-pretty">Every morning, summarize progress, to-dos and risks</p>
+            </div>
+          </article>
+
+          <article data-search="Competitor industry monitor keep watching ping" class="rounded-card bg-light-surface-muted p-card-padding flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-pill bg-light-accent-soft text-light-accent-brand-text flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary">Competitor / industry monitor</h2>
+              <p data-design-text-token="body-medium" class="font-body text-body-medium text-light-text-secondary text-pretty">Keep watching and ping me when something changes</p>
+            </div>
+          </article>
+
+          <article data-search="Expert group research squad investigate question" class="rounded-card bg-light-surface-muted p-card-padding flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-pill bg-light-accent-soft text-light-accent-brand-text flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"></path><path d="M3 22h18"></path><path d="M14 22a7 7 0 1 0 0-14h-1"></path><path d="M9 14h2"></path><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"></path><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"></path></svg>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary">Expert group research</h2>
+              <p data-design-text-token="body-medium" class="font-body text-body-medium text-light-text-secondary text-pretty">Spin up an expert agent squad to investigate a question</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Sub-panel: Life -->
+        <div id="subpanel-life" class="flex flex-col gap-3" hidden>
+          <article data-search="Birthday anniversary reminder suggest gift" class="rounded-card bg-light-surface-muted p-card-padding flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-pill bg-light-accent-soft text-light-accent-brand-text flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"></path><path d="M2 21h20"></path><path d="M7 8v3"></path><path d="M12 8v3"></path><path d="M17 8v3"></path></svg>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary">Birthday / anniversary reminder</h2>
+              <p data-design-text-token="body-medium" class="font-body text-body-medium text-light-text-secondary text-pretty">Remind me ahead of time and suggest a gift</p>
+            </div>
+          </article>
+
+          <article data-search="Health habit reminder set time every day" class="rounded-card bg-light-surface-muted p-card-padding flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-pill bg-light-accent-soft text-light-accent-brand-text flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"></path><path d="m8.5 8.5 7 7"></path></svg>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary">Health / habit reminder</h2>
+              <p data-design-text-token="body-medium" class="font-body text-body-medium text-light-text-secondary text-pretty">Remind me at a set time every day</p>
+            </div>
+          </article>
+
+          <article data-search="Check in on family alert something off" class="rounded-card bg-light-surface-muted p-card-padding flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-pill bg-light-accent-soft text-light-accent-brand-text flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"></path><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"></path><circle cx="20" cy="10" r="2"></circle></svg>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary">Check in on family</h2>
+              <p data-design-text-token="body-medium" class="font-body text-body-medium text-light-text-secondary text-pretty">Regularly check in and alert me if something&#39;s off</p>
+            </div>
+          </article>
+
+          <article data-search="Plan a get-together free time suggest places" class="rounded-card bg-light-surface-muted p-card-padding flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-pill bg-light-accent-soft text-light-accent-brand-text flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"></path><path d="M7 21h10"></path><path d="M19.5 12 22 6"></path><path d="M16.25 12c.27-.87.64-1.7.92-2.5A4.04 4.04 0 0 0 14 4c-1.8 0-3.3 1.2-3.8 2.9-.7-.4-1.6-.4-2.4 0C7.3 5.2 5.8 4 4 4"></path></svg>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-medium" class="font-title text-title-medium text-light-text-primary">Plan a get-together</h2>
+              <p data-design-text-token="body-medium" class="font-body text-body-medium text-light-text-secondary text-pretty">Match everyone&#39;s free time and suggest places</p>
+            </div>
+          </article>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('[role="tab"][data-tab]');
+      var panels = {
+        agents: document.getElementById('panel-agents'),
+        teams: document.getElementById('panel-teams'),
+        automations: document.getElementById('panel-automations')
+      };
+      var filterBtn = document.getElementById('filter-btn');
+      var searchInput = document.getElementById('agent-search');
+
+      function applySearch() {
+        var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        document.querySelectorAll('main article').forEach(function (card) {
+          var text = (card.getAttribute('data-search') || '').toLowerCase();
+          card.hidden = q.length > 0 && text.indexOf(q) === -1;
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-tab');
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('text-light-text-primary', 'border-accent-brand');
+            t.classList.add('text-light-text-secondary', 'border-transparent');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('text-light-text-primary', 'border-accent-brand');
+          tab.classList.remove('text-light-text-secondary', 'border-transparent');
+
+          Object.keys(panels).forEach(function (k) {
+            if (panels[k]) panels[k].hidden = k !== target;
+          });
+
+          if (filterBtn) filterBtn.hidden = target === 'automations';
+          if (searchInput) {
+            searchInput.placeholder = target === 'agents' ? 'Search agents' : 'Search';
+          }
+        });
+      });
+
+      var subtabs = document.querySelectorAll('[data-subtab]');
+      var subpanels = {
+        my: document.getElementById('subpanel-my'),
+        work: document.getElementById('subpanel-work'),
+        life: document.getElementById('subpanel-life')
+      };
+
+      subtabs.forEach(function (st) {
+        st.addEventListener('click', function () {
+          var target = st.getAttribute('data-subtab');
+          subtabs.forEach(function (btn) {
+            btn.setAttribute('aria-selected', 'false');
+            btn.classList.remove('bg-light-accent-soft', 'text-light-accent-brand-text');
+            btn.classList.add('bg-transparent', 'text-light-text-secondary');
+          });
+          st.setAttribute('aria-selected', 'true');
+          st.classList.add('bg-light-accent-soft', 'text-light-accent-brand-text');
+          st.classList.remove('bg-transparent', 'text-light-text-secondary');
+
+          Object.keys(subpanels).forEach(function (k) {
+            if (subpanels[k]) subpanels[k].hidden = k !== target;
+          });
+        });
+      });
+
+      document.querySelectorAll('.automation-toggle').forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          var checked = sw.getAttribute('aria-checked') === 'true';
+          sw.setAttribute('aria-checked', String(!checked));
+          sw.classList.toggle('bg-accent-brand', !checked);
+          sw.classList.toggle('bg-light-surface-muted', checked);
+          var knob = sw.querySelector('span');
+          if (knob) {
+            knob.classList.toggle('translate-x-5', !checked);
+            knob.classList.toggle('translate-x-0', checked);
+          }
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applySearch);
+      }
+    })();
+  </script>
+
+
+
+</body></html>

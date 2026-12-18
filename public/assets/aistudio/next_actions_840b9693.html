@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Next Actions — Dua</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-brand': '#D97757',
+        'on-accent': '#FFFFFF',
+        'viewer-bg': '#141413',
+        'viewer-text': '#FAF9F5',
+        'tile-mint': '#9BE3B8',
+        'tile-cyan': '#3EC0EA',
+        'tile-yellow': '#FFD452',
+        'tile-violet': '#9D6AFB',
+        'tile-ink': '#141413',
+        'tile-brown': '#9A8F7F',
+        'tile-red': '#D52C36',
+        'tile-blue': '#1A85D4',
+        'tile-pink': '#D32A61',
+        'widget-ocean': '#007A85',
+        'widget-ocean-deep': '#005560',
+        'widget-sea-mint': '#6FE9DA',
+        'widget-violet': '#693ACF',
+        'widget-forest': '#1B5E3A',
+        'widget-blush': '#FFD6DF',
+        'widget-lime': '#C6F279',
+        'widget-plum': '#A631BE',
+        'widget-tangerine': '#D97757',
+        'widget-gold': '#FFD452',
+        'widget-cobalt': '#1A70E5',
+        'widget-slate': '#263238',
+        'widget-sun': '#FFD23F',
+        'light-primary': '#D97757',
+        'light-on-primary': '#141413',
+        'light-accent-brand-text': '#A33F24',
+        'light-accent-soft': '#F6E3DB',
+        'light-action-black': '#141413',
+        'light-on-action': '#FFFFFF',
+        'light-canvas-bg': '#FAF9F5',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#141413',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-muted': '#ECEAE7',
+        'light-chrome-active': '#E3DACC',
+        'light-user-bubble-bg': '#F6E3DB',
+        'light-hairline-border': '#E3DACC',
+        'light-active-border': '#141413',
+        'light-text-primary': '#141413',
+        'light-text-secondary': '#5E5E63',
+        'light-status-success': '#0F6B2C',
+        'light-status-success-bg': '#E6F4EA',
+        'light-status-info': '#0B4F80',
+        'light-status-info-bg': '#E4F1FB',
+        'light-status-amber': '#8A6A00',
+        'light-status-amber-bg': '#FBF3D9',
+        'light-status-error': '#B3262E',
+        'light-on-error': '#FFFFFF',
+        'light-status-error-bg': '#FBE7E8',
+        'light-code-keyword': '#A33F24',
+        'light-code-string': '#8A6A00',
+        'light-code-type': '#0B4F80',
+        'light-code-number': '#693ACF',
+        'light-code-comment': '#5E5E63',
+        'light-terminal-bg': '#141413',
+        'light-terminal-text': '#FAF9F5',
+        'light-terminal-dim': '#ADADB1',
+        'light-terminal-success': '#5ECC71',
+        'light-terminal-error': '#FF6762',
+        'dark-primary': '#D97757',
+        'dark-on-primary': '#141413',
+        'dark-accent-brand-text': '#FFA359',
+        'dark-accent-soft': '#362219',
+        'dark-action-black': '#FAF9F5',
+        'dark-on-action': '#141413',
+        'dark-canvas-bg': '#141413',
+        'dark-surface': '#262522',
+        'dark-on-surface': '#FAF9F5',
+        'dark-surface-card': '#262522',
+        'dark-surface-muted': '#21201E',
+        'dark-chrome-active': '#34322E',
+        'dark-user-bubble-bg': '#362219',
+        'dark-hairline-border': '#363430',
+        'dark-active-border': '#FAF9F5',
+        'dark-text-primary': '#FAF9F5',
+        'dark-text-secondary': '#ADADB1',
+        'dark-status-success': '#5ECC71',
+        'dark-status-success-bg': '#12301C',
+        'dark-status-info': '#69B1FF',
+        'dark-status-info-bg': '#0E2A3D',
+        'dark-status-amber': '#FFD452',
+        'dark-status-amber-bg': '#33290A',
+        'dark-status-error': '#FF6762',
+        'dark-on-error': '#141413',
+        'dark-status-error-bg': '#3A1417',
+        'dark-code-keyword': '#FFA359',
+        'dark-code-string': '#FFD452',
+        'dark-code-type': '#69B1FF',
+        'dark-code-number': '#9D6AFB',
+        'dark-code-comment': '#ADADB1',
+        'dark-terminal-bg': '#141413',
+        'dark-terminal-text': '#FAF9F5',
+        'dark-terminal-dim': '#ADADB1',
+        'dark-terminal-success': '#5ECC71',
+        'dark-terminal-error': '#FF6762',
+      },
+      borderRadius: {
+        'DEFAULT': '22px',
+        'card': '22px',
+        'bubble': '22px',
+        'sheet': '28px',
+        'pill': '9999px',
+        'filter': '10px',
+        'doc': '18px',
+        'thumb': '12px',
+        'badge': '7px',
+        'code': '14px',
+        'inline-code': '6px',
+      },
+      spacing: {
+        'screen-horizontal': '16px',
+        'card-padding': '16px',
+        'top-bar-clearance': '84px',
+        'bottom-bar-clearance': '104px',
+        'fab-bottom-clearance': '148px',
+        'quickadd-bottom-clearance': '172px',
+        'nav-gap': '12px',
+        'list-gap': '20px',
+        'icon-text-gap': '12px',
+        'filter-gap': '16px',
+        'grid-gap': '12px',
+        'tile-padding': '14px',
+        'settings-row-x': '16px',
+        'settings-row-y': '14px',
+        'sheet-section-gap': '18px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'widget': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'code': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-serif': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-medium': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-large': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-medium': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-large': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-medium': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'widget-hero': ['34px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'widget-hero-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'widget-fine': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'code-medium': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'code-small': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'instant': '120ms',
+        'quick': '150ms',
+        'standard': '200ms',
+        'calm': '250ms',
+        'gentle': '400ms',
+      },
+      transitionDelay: {
+        'instant': '0ms',
+        'quick': '0ms',
+        'standard': '0ms',
+        'calm': '0ms',
+        'gentle': '0ms',
+      },
+      transitionTimingFunction: {
+        'instant': 'linear',
+        'quick': 'cubic-bezier(0.2, 0, 0, 1)',
+        'standard': 'cubic-bezier(0.2, 0, 0, 1)',
+        'calm': 'cubic-bezier(0.05, 0.7, 0.1, 1)',
+        'gentle': 'cubic-bezier(0.05, 0.7, 0.1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-canvas-bg text-light-text-primary font-body antialiased">
+
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-canvas-bg flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-screen-horizontal pt-4 pb-3 border-b border-light-hairline-border flex items-center justify-between gap-2">
+      <a href="../space-memory/SpaceMemory.html" aria-label="Back to Memory" class="inline-flex items-center justify-center w-10 h-10 rounded-pill text-light-text-primary hover:bg-light-surface-muted transition-quick duration-quick ease-quick">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+      </a>
+
+      <h1 data-design-text-token="title-large" class="font-display text-title-large text-light-text-primary">
+        Next Actions
+      </h1>
+
+      <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-pill bg-light-accent-soft text-light-accent-brand-text font-label text-label-medium hover:opacity-90 active:scale-[0.96] transition-quick duration-quick ease-quick">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l1.8 4.8L18.5 9.5l-4.7 1.7L12 16l-1.8-4.8L5.5 9.5l4.7-1.7L12 3z"></path>
+          <path d="M19 16v4"></path><path d="M21 18h-4"></path>
+        </svg>
+        <span data-design-text-token="label-medium">Dream</span>
+      </button>
+    </header>
+
+    <!-- Timestamp Subbar -->
+    <div class="px-screen-horizontal py-2.5 border-b border-light-hairline-border">
+      <span data-design-text-token="label-medium" class="font-label text-label-medium text-light-text-secondary">
+        Updated Dec 17, 2026, 12:53 AM
+      </span>
+    </div>
+
+    <!-- Main Document Body -->
+    <main class="flex-1 px-screen-horizontal py-5 flex flex-col gap-4">
+      <h2 data-design-text-token="display-serif" class="font-display text-display-serif text-light-text-primary">
+        Next Actions
+      </h2>
+
+      <ul class="list-disc pl-5 flex flex-col gap-3 font-body text-body-large text-light-text-primary text-pretty">
+        <li>Adopt a warm-toned color palette for their personal projects over the next month</li>
+        <li>Keep the new account credentials handy for future reference</li>
+      </ul>
+    </main>
+
+  </div>
+
+
+
+</body></html>

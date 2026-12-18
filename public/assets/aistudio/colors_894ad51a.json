@@ -1,0 +1,556 @@
+{
+  "semantic": {
+    "brand": {
+      "clay": "#D97757",
+      "clay-dark": "#BF360C",
+      "ember": "#FFA359",
+      "amber": "#D47628",
+      "ink": "#141413",
+      "paper": "#FAF9F5"
+    },
+    "accent": {
+      "blue": "#1A85D4",
+      "blue-light": "#69B1FF",
+      "violet": "#693ACF",
+      "violet-light": "#9D6AFB",
+      "teal": "#17A5AF",
+      "teal-light": "#64D1DB",
+      "green": "#199F43",
+      "green-light": "#5ECC71",
+      "pink": "#D32A61",
+      "pink-light": "#FF678D",
+      "magenta": "#A631BE",
+      "magenta-light": "#D568EA",
+      "red": "#D52C36",
+      "red-light": "#FF6762",
+      "yellow": "#D5A910",
+      "yellow-light": "#FFD452"
+    },
+    "neutral": {
+      "0": "#FFFFFF",
+      "50": "#FEFEFE",
+      "100": "#F5F5F5",
+      "150": "#F1F1F1",
+      "200": "#ECEAE7",
+      "300": "#E3DACC",
+      "400": "#ADADB1",
+      "500": "#84848A",
+      "700": "#444746",
+      "800": "#263238",
+      "900": "#141413",
+      "1000": "#000000"
+    },
+    "semantic": {
+      "success": "#199F43",
+      "warning": "#D5A910",
+      "error": "#D52C36",
+      "info": "#1A85D4"
+    }
+  },
+  "extracted_frequency": [
+    {
+      "color": "#000000",
+      "uses": 185
+    },
+    {
+      "color": "#FFFFFF",
+      "uses": 29
+    },
+    {
+      "color": "#141413",
+      "uses": 19
+    },
+    {
+      "color": "#D47628",
+      "uses": 14
+    },
+    {
+      "color": "#FFA359",
+      "uses": 14
+    },
+    {
+      "color": "#1A85D4",
+      "uses": 13
+    },
+    {
+      "color": "#69B1FF",
+      "uses": 13
+    },
+    {
+      "color": "#693ACF",
+      "uses": 10
+    },
+    {
+      "color": "#9D6AFB",
+      "uses": 10
+    },
+    {
+      "color": "#D97757",
+      "uses": 9
+    },
+    {
+      "color": "#FF6762",
+      "uses": 8
+    },
+    {
+      "color": "#D52C36",
+      "uses": 8
+    },
+    {
+      "color": "#5ECC71",
+      "uses": 8
+    },
+    {
+      "color": "#17A5AF",
+      "uses": 8
+    },
+    {
+      "color": "#199F43",
+      "uses": 8
+    },
+    {
+      "color": "#64D1DB",
+      "uses": 8
+    },
+    {
+      "color": "#A631BE",
+      "uses": 6
+    },
+    {
+      "color": "#FFD452",
+      "uses": 6
+    },
+    {
+      "color": "#D568EA",
+      "uses": 6
+    },
+    {
+      "color": "#D5A910",
+      "uses": 6
+    },
+    {
+      "color": "#68CDF2",
+      "uses": 5
+    },
+    {
+      "color": "#FF678D",
+      "uses": 5
+    },
+    {
+      "color": "#1CA1C7",
+      "uses": 5
+    },
+    {
+      "color": "#FEFEFE",
+      "uses": 5
+    },
+    {
+      "color": "#D32A61",
+      "uses": 5
+    },
+    {
+      "color": "#EA4335",
+      "uses": 4
+    },
+    {
+      "color": "#84848A",
+      "uses": 4
+    },
+    {
+      "color": "#ADADB1",
+      "uses": 4
+    },
+    {
+      "color": "#34A853",
+      "uses": 3
+    },
+    {
+      "color": "#F1F1F1",
+      "uses": 3
+    },
+    {
+      "color": "#BF360C",
+      "uses": 3
+    },
+    {
+      "color": "#4285F4",
+      "uses": 3
+    },
+    {
+      "color": "#1A237E",
+      "uses": 3
+    },
+    {
+      "color": "#FBBC04",
+      "uses": 3
+    },
+    {
+      "color": "#1A73E8",
+      "uses": 3
+    },
+    {
+      "color": "#263238",
+      "uses": 3
+    },
+    {
+      "color": "#0078D4",
+      "uses": 3
+    },
+    {
+      "color": "#28A8EA",
+      "uses": 3
+    },
+    {
+      "color": "rgba(255,255,255,0.000)",
+      "uses": 2
+    },
+    {
+      "color": "#F47216",
+      "uses": 2
+    },
+    {
+      "color": "#0A2767",
+      "uses": 2
+    },
+    {
+      "color": "#0364B8",
+      "uses": 2
+    },
+    {
+      "color": "#0079BE",
+      "uses": 2
+    },
+    {
+      "color": "#ECEAE7",
+      "uses": 2
+    },
+    {
+      "color": "#040403",
+      "uses": 2
+    },
+    {
+      "color": "#444746",
+      "uses": 2
+    },
+    {
+      "color": "#E3DACC",
+      "uses": 2
+    },
+    {
+      "color": "#FFFFFE",
+      "uses": 2
+    },
+    {
+      "color": "#362D59",
+      "uses": 1
+    },
+    {
+      "color": "#0066DA",
+      "uses": 1
+    },
+    {
+      "color": "#00AC47",
+      "uses": 1
+    },
+    {
+      "color": "#00832D",
+      "uses": 1
+    },
+    {
+      "color": "#2684FC",
+      "uses": 1
+    },
+    {
+      "color": "#FFBA00",
+      "uses": 1
+    },
+    {
+      "color": "rgba(255,255,255,0.627)",
+      "uses": 1
+    },
+    {
+      "color": "#6E2B2F",
+      "uses": 1
+    },
+    {
+      "color": "#E30138",
+      "uses": 1
+    },
+    {
+      "color": "#1E8E3E",
+      "uses": 1
+    },
+    {
+      "color": "#303136",
+      "uses": 1
+    },
+    {
+      "color": "#F4B400",
+      "uses": 1
+    },
+    {
+      "color": "#FADA80",
+      "uses": 1
+    },
+    {
+      "color": "#A1C2FA",
+      "uses": 1
+    },
+    {
+      "color": "#1A1A1A",
+      "uses": 1
+    },
+    {
+      "color": "#006FCF",
+      "uses": 1
+    },
+    {
+      "color": "rgba(255,255,255,0.749)",
+      "uses": 1
+    },
+    {
+      "color": "#007B40",
+      "uses": 1
+    },
+    {
+      "color": "#55B330",
+      "uses": 1
+    },
+    {
+      "color": "#1D2970",
+      "uses": 1
+    },
+    {
+      "color": "#006DBA",
+      "uses": 1
+    },
+    {
+      "color": "#C5221F",
+      "uses": 1
+    },
+    {
+      "color": "#188038",
+      "uses": 1
+    },
+    {
+      "color": "#1967D2",
+      "uses": 1
+    },
+    {
+      "color": "#FCC934",
+      "uses": 1
+    },
+    {
+      "color": "#F35325",
+      "uses": 1
+    },
+    {
+      "color": "#81BC06",
+      "uses": 1
+    },
+    {
+      "color": "#05A6F0",
+      "uses": 1
+    },
+    {
+      "color": "#FFBA08",
+      "uses": 1
+    },
+    {
+      "color": "#0F9D58",
+      "uses": 1
+    },
+    {
+      "color": "#87CEAC",
+      "uses": 1
+    },
+    {
+      "color": "#CDE2FB",
+      "uses": 1
+    },
+    {
+      "color": "#9BBCE0",
+      "uses": 1
+    },
+    {
+      "color": "#6A9BCC",
+      "uses": 1
+    },
+    {
+      "color": "#D10429",
+      "uses": 1
+    },
+    {
+      "color": "#022E64",
+      "uses": 1
+    },
+    {
+      "color": "#076F74",
+      "uses": 1
+    },
+    {
+      "color": "#14447D",
+      "uses": 1
+    },
+    {
+      "color": "#1490DF",
+      "uses": 1
+    },
+    {
+      "color": "#50D9FF",
+      "uses": 1
+    },
+    {
+      "color": "#E01E5A",
+      "uses": 1
+    },
+    {
+      "color": "#36C5F0",
+      "uses": 1
+    },
+    {
+      "color": "#2EB67D",
+      "uses": 1
+    },
+    {
+      "color": "#ECB22E",
+      "uses": 1
+    },
+    {
+      "color": "#1784D9",
+      "uses": 1
+    },
+    {
+      "color": "#107AD5",
+      "uses": 1
+    },
+    {
+      "color": "#0A63C9",
+      "uses": 1
+    },
+    {
+      "color": "#FF8C5B",
+      "uses": 1
+    },
+    {
+      "color": "#D5512F",
+      "uses": 1
+    },
+    {
+      "color": "#0ACF83",
+      "uses": 1
+    },
+    {
+      "color": "#A259FF",
+      "uses": 1
+    },
+    {
+      "color": "#F24E1E",
+      "uses": 1
+    },
+    {
+      "color": "#FF7262",
+      "uses": 1
+    },
+    {
+      "color": "#1ABCFE",
+      "uses": 1
+    },
+    {
+      "color": "#F5F5F5",
+      "uses": 1
+    },
+    {
+      "color": "#DC6038",
+      "uses": 1
+    },
+    {
+      "color": "#00D66F",
+      "uses": 1
+    },
+    {
+      "color": "#011E0F",
+      "uses": 1
+    },
+    {
+      "color": "#FAF9F5",
+      "uses": 1
+    },
+    {
+      "color": "#DFEBE4",
+      "uses": 1
+    },
+    {
+      "color": "#A3BB9A",
+      "uses": 1
+    },
+    {
+      "color": "#788C5D",
+      "uses": 1
+    },
+    {
+      "color": "#1A1F36",
+      "uses": 1
+    },
+    {
+      "color": "#FF5A00",
+      "uses": 1
+    },
+    {
+      "color": "#EB001B",
+      "uses": 1
+    },
+    {
+      "color": "#F79E1B",
+      "uses": 1
+    },
+    {
+      "color": "#E2B08E",
+      "uses": 1
+    },
+    {
+      "color": "#D49470",
+      "uses": 1
+    },
+    {
+      "color": "#BE6F4F",
+      "uses": 1
+    },
+    {
+      "color": "#9A4B33",
+      "uses": 1
+    },
+    {
+      "color": "#5433EB",
+      "uses": 1
+    },
+    {
+      "color": "#F6E3DB",
+      "uses": 1
+    },
+    {
+      "color": "#1434CB",
+      "uses": 1
+    },
+    {
+      "color": "#35B8F1",
+      "uses": 1
+    },
+    {
+      "color": "#AAAAAA",
+      "uses": 1
+    },
+    {
+      "color": "#D4A27F",
+      "uses": 1
+    },
+    {
+      "color": "#00A1E0",
+      "uses": 1
+    },
+    {
+      "color": "#D93025",
+      "uses": 1
+    }
+  ]
+}

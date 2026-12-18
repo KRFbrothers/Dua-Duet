@@ -1,0 +1,243 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Dua user profile and workspace preferences.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "about": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "taskAlertsEnabled": { "type": "boolean" },
+        "appearance": { "type": "string" },
+        "accentColor": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["displayName", "about", "username", "email", "taskAlertsEnabled", "appearance", "createdAt", "updatedAt"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "Workspace chat channel or agent conversation thread.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "rootChannel": { "type": "boolean" },
+        "badgeColor": { "type": "string" },
+        "agentName": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "subtitle", "rootChannel", "badgeColor", "agentName", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message in a Dua channel between the user and Gemini AI.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string" },
+        "content": { "type": "string" },
+        "thoughtSummary": { "type": "string" },
+        "channelTag": { "type": "string" },
+        "attachmentLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "content", "thoughtSummary", "channelTag", "attachmentLabel", "createdAt"]
+    },
+    "SpaceArtifact": {
+      "title": "SpaceArtifact",
+      "description": "Artifact deliverable created or saved in Dua Space.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "kind": { "type": "string" },
+        "sourceTag": { "type": "string" },
+        "summary": { "type": "string" },
+        "bookmarked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "kind", "sourceTag", "summary", "bookmarked", "createdAt", "updatedAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "Personal memory snippet, context rule, knowledge note, next action, meeting note, or synthesized Dream entry.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "hub": { "type": "string" },
+        "kind": { "type": "string", "enum": ["snippet", "context", "knowledge"] },
+        "category": { "type": "string" },
+        "body": { "type": "string" },
+        "tags": { "type": "string" },
+        "pinnedContext": { "type": "boolean" },
+        "sourceChannel": { "type": "string" },
+        "highlightedNew": { "type": "boolean" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "hub", "category", "body", "tags", "highlightedNew", "completed", "createdAt", "updatedAt"]
+    },
+    "AutomationRule": {
+      "title": "AutomationRule",
+      "description": "Multi-step trigger-action agent automation workflow.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "schedule": { "type": "string" },
+        "category": { "type": "string" },
+        "agentName": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "triggerType": { "type": "string" },
+        "triggerConfig": { "type": "string" },
+        "stepsJson": { "type": "string" },
+        "stepCount": { "type": "integer" },
+        "lastRunStatus": { "type": "string" },
+        "lastRunSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "schedule", "category", "agentName", "enabled", "createdAt", "updatedAt"]
+    },
+    "CustomAgent": {
+      "title": "CustomAgent",
+      "description": "Specialized agent persona or multi-agent team.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "systemPrompt": { "type": "string" },
+        "teamAgent": { "type": "boolean" },
+        "department": { "type": "string" },
+        "tags": { "type": "string" },
+        "memberCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "systemPrompt", "teamAgent", "department", "tags", "memberCount", "createdAt"]
+    },
+    "DocumentEmbedding": {
+      "title": "DocumentEmbedding",
+      "description": "Indexed document vector metadata, chunks, and semantic graph links for Dua Memory Space.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "sourceType": { "type": "string" },
+        "sourceRefId": { "type": "string" },
+        "contentPreview": { "type": "string" },
+        "embeddingModel": { "type": "string" },
+        "vectorDimensions": { "type": "integer" },
+        "chunkCount": { "type": "integer" },
+        "tokenCount": { "type": "integer" },
+        "status": { "type": "string" },
+        "includedInGraph": { "type": "boolean" },
+        "semanticTags": { "type": "string" },
+        "linkedHub": { "type": "string" },
+        "clusterCategory": { "type": "string" },
+        "chunkSummaries": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "sourceType", "sourceRefId", "contentPreview", "embeddingModel",
+        "vectorDimensions", "chunkCount", "tokenCount", "status", "includedInGraph",
+        "semanticTags", "linkedHub", "clusterCategory", "chunkSummaries", "createdAt", "updatedAt"
+      ]
+    },
+    "AgentExecutionMetric": {
+      "title": "AgentExecutionMetric",
+      "description": "Execution telemetry record capturing latency, token usage, and success status for agent and workflow runs.",
+      "type": "object",
+      "properties": {
+        "agentName": { "type": "string" },
+        "teamAgent": { "type": "boolean" },
+        "sourceKind": { "type": "string" },
+        "channelName": { "type": "string" },
+        "modelUsed": { "type": "string" },
+        "executionMs": { "type": "integer" },
+        "promptTokens": { "type": "integer" },
+        "outputTokens": { "type": "integer" },
+        "totalTokens": { "type": "integer" },
+        "success": { "type": "boolean" },
+        "errorSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "agentName", "teamAgent", "sourceKind", "channelName", "modelUsed",
+        "executionMs", "promptTokens", "outputTokens", "totalTokens",
+        "success", "errorSummary", "createdAt"
+      ]
+    },
+    "WorkspaceTask": {
+      "title": "WorkspaceTask",
+      "description": "Tracked workspace task across Dua channels with status, priority, and optional document preview.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "status": { "type": "string" },
+        "priority": { "type": "string" },
+        "channelId": { "type": "string" },
+        "channelTag": { "type": "string" },
+        "assignedAgentName": { "type": "string" },
+        "assignedTeamAgent": { "type": "boolean" },
+        "attachmentTitle": { "type": "string" },
+        "attachmentMeta": { "type": "string" },
+        "attachmentBody": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "summary", "status", "priority", "channelId", "channelTag",
+        "attachmentTitle", "attachmentMeta", "attachmentBody", "completed",
+        "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile document."
+    },
+    "users/{userId}/channels/{channelId}": {
+      "schema": { "$ref": "#/entities/Channel" },
+      "description": "User channels."
+    },
+    "users/{userId}/channels/{channelId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a user channel."
+    },
+    "users/{userId}/artifacts/{artifactId}": {
+      "schema": { "$ref": "#/entities/SpaceArtifact" },
+      "description": "User Space artifacts."
+    },
+    "users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "User memory hubs, topics, and next actions."
+    },
+    "users/{userId}/automations/{automationId}": {
+      "schema": { "$ref": "#/entities/AutomationRule" },
+      "description": "User automations."
+    },
+    "users/{userId}/agents/{agentId}": {
+      "schema": { "$ref": "#/entities/CustomAgent" },
+      "description": "User custom agents and teams."
+    },
+    "users/{userId}/embeddings/{embeddingId}": {
+      "schema": { "$ref": "#/entities/DocumentEmbedding" },
+      "description": "User document embeddings powering Dua Memory Space knowledge graph."
+    },
+    "users/{userId}/agentMetrics/{metricId}": {
+      "schema": { "$ref": "#/entities/AgentExecutionMetric" },
+      "description": "User multi-agent execution time, success rate, and token usage metrics."
+    },
+    "users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/WorkspaceTask" },
+      "description": "User workspace tasks grouped by priority and channel."
+    }
+  }
+}

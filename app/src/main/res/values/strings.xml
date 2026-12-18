@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Dua</string>
+    <string name="tagline_subtitle">Ask Dua anything or start a new chat.</string>
+    <string name="message_dua_hint">Message Dua</string>
+    <string name="message_hint">Message</string>
+    <string name="ai_disclaimer">Dua is AI and can make mistakes.</string>
+    <string name="sign_in_title">Welcome to Dua</string>
+    <string name="sign_in_subtitle">Your warm AI workspace for channels, thinking chats, agents, and shared memory.</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="sign_out_title">Sign out</string>
+    <string name="sign_out_subtitle">You will be signed out on this device</string>
+    <string name="delete_account_title">Delete Account</string>
+    <string name="delete_account_subtitle">Permanently delete your account and all data</string>
+    <string name="dua_status_trace_expanded">Execution trace expanded</string>
+    <string name="dua_status_trace_collapsed">Execution trace collapsed</string>
+    <string name="dua_status_retry">Retry</string>
+</resources>

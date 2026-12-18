@@ -1,0 +1,378 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function isValidStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isBoundedQuery() {
+      return request.query.limit != null && request.query.limit >= 1 && request.query.limit <= 100;
+    }
+
+    function isValidProfile(data) {
+      return data.keys().hasAll(['displayName', 'about', 'username', 'email', 'taskAlertsEnabled', 'appearance', 'createdAt', 'updatedAt'])
+          && data.keys().hasOnly(['displayName', 'about', 'username', 'email', 'taskAlertsEnabled', 'appearance', 'accentColor', 'createdAt', 'updatedAt'])
+          && isValidStr(data.displayName, 1, 80)
+          && isValidStr(data.about, 0, 300)
+          && isValidStr(data.username, 0, 50)
+          && isValidStr(data.email, 0, 120)
+          && data.taskAlertsEnabled is bool
+          && data.appearance in ['light', 'dark', 'system']
+          && (!('accentColor' in data) || data.accentColor in ['clay', 'blue', 'violet', 'teal', 'green', 'pink', 'amber', 'magenta'])
+          && data.createdAt is timestamp
+          && data.createdAt <= request.time
+          && data.updatedAt is timestamp
+          && data.updatedAt <= request.time
+          && data.updatedAt >= data.createdAt;
+    }
+
+    function isValidChannel(data) {
+      return data.keys().hasAll(['name', 'subtitle', 'rootChannel', 'badgeColor', 'agentName', 'createdAt', 'updatedAt'])
+          && data.keys().hasOnly(['name', 'subtitle', 'rootChannel', 'badgeColor', 'agentName', 'iconKey', 'createdAt', 'updatedAt'])
+          && isValidStr(data.name, 1, 60)
+          && isValidStr(data.subtitle, 0, 120)
+          && data.rootChannel is bool
+          && data.badgeColor in ['brown', 'yellow', 'pink', 'clay', 'mint', 'cyan', 'violet', 'rose', 'blush', 'sand', 'amber', 'green', 'mist', 'blue', 'lavender']
+          && isValidStr(data.agentName, 0, 60)
+          && (!('iconKey' in data) || isValidStr(data.iconKey, 0, 32))
+          && data.createdAt is timestamp
+          && data.createdAt <= request.time
+          && data.updatedAt is timestamp
+          && data.updatedAt <= request.time
+          && data.updatedAt >= data.createdAt;
+    }
+
+    function isValidMessage(data) {
+      return data.keys().hasAll(['role', 'content', 'thoughtSummary', 'channelTag', 'attachmentLabel', 'createdAt'])
+          && data.keys().hasOnly(['role', 'content', 'thoughtSummary', 'channelTag', 'attachmentLabel', 'createdAt'])
+          && data.role in ['user', 'assistant']
+          && isValidStr(data.content, 1, 20000)
+          && isValidStr(data.thoughtSummary, 0, 10000)
+          && isValidStr(data.channelTag, 0, 60)
+          && isValidStr(data.attachmentLabel, 0, 120)
+          && data.createdAt is timestamp
+          && data.createdAt <= request.time;
+    }
+
+    function isValidArtifact(data) {
+      return data.keys().hasAll(['title', 'kind', 'sourceTag', 'summary', 'bookmarked', 'createdAt', 'updatedAt'])
+          && data.keys().hasOnly(['title', 'kind', 'sourceTag', 'summary', 'bookmarked', 'createdAt', 'updatedAt'])
+          && isValidStr(data.title, 1, 120)
+          && data.kind in ['Agent', 'Whiteboard', 'Web Page', 'Document', 'Upload']
+          && isValidStr(data.sourceTag, 0, 60)
+          && isValidStr(data.summary, 0, 2000)
+          && data.bookmarked is bool
+          && data.createdAt is timestamp
+          && data.createdAt <= request.time
+          && data.updatedAt is timestamp
+          && data.updatedAt <= request.time
+          && data.updatedAt >= data.createdAt;
+    }
+
+    function isValidMemory(data) {
+      return data.keys().hasAll(['title', 'hub', 'category', 'body', 'tags', 'highlightedNew', 'completed', 'createdAt', 'updatedAt'])
+          && data.keys().hasOnly(['title', 'hub', 'kind', 'category', 'body', 'tags', 'pinnedContext', 'sourceChannel', 'highlightedNew', 'completed', 'createdAt', 'updatedAt'])
+          && isValidStr(data.title, 1, 120)
+          && data.hub in ['profile', 'actions', 'artifacts', 'meetings', 'topic']
+          && (!('kind' in data) || data.kind in ['snippet', 'context', 'knowledge'])
+          && isValidStr(data.category, 0, 60)
+          && isValidStr(data.body, 0, 10000)
+          && isValidStr(data.tags, 0, 200)
+          && (!('pinnedContext' in data) || data.pinnedContext is bool)
+          && (!('sourceChannel' in data) || isValidStr(data.sourceChannel, 0, 80))
+          && data.highlightedNew is bool
+          && data.completed is bool
+          && data.createdAt is timestamp
+          && data.createdAt <= request.time
+          && data.updatedAt is timestamp
+          && data.updatedAt <= request.time
+          && data.updatedAt >= data.createdAt;
+    }
+
+    function isValidAutomation(data) {
+      return data.keys().hasAll(['title', 'schedule', 'category', 'agentName', 'enabled', 'createdAt', 'updatedAt'])
+          && data.keys().hasOnly([
+            'title', 'schedule', 'category', 'agentName', 'enabled',
+            'triggerType', 'triggerConfig', 'stepsJson', 'stepCount',
+            'lastRunStatus', 'lastRunSummary', 'createdAt', 'updatedAt'
+          ])
+          && isValidStr(data.title, 1, 120)
+          && isValidStr(data.schedule, 0, 120)
+          && data.category in ['my', 'work', 'life']
+          && isValidStr(data.agentName, 0, 60)
+          && data.enabled is bool
+          && (!('triggerType' in data) || data.triggerType in ['schedule', 'channel_message', 'memory_added', 'agent_handoff', 'manual'])
+          && (!('triggerConfig' in data) || isValidStr(data.triggerConfig, 0, 200))
+          && (!('stepsJson' in data) || isValidStr(data.stepsJson, 0, 12000))
+          && (!('stepCount' in data) || (data.stepCount is int && data.stepCount >= 1 && data.stepCount <= 10))
+          && (!('lastRunStatus' in data) || data.lastRunStatus in ['Idle', 'Success', 'Failed'])
+          && (!('lastRunSummary' in data) || isValidStr(data.lastRunSummary, 0, 2000))
+          && data.createdAt is timestamp
+          && data.createdAt <= request.time
+          && data.updatedAt is timestamp
+          && data.updatedAt <= request.time
+          && data.updatedAt >= data.createdAt;
+    }
+
+    function isValidAgent(data) {
+      return data.keys().hasAll(['name', 'description', 'systemPrompt', 'teamAgent', 'department', 'tags', 'memberCount', 'createdAt'])
+          && data.keys().hasOnly(['name', 'description', 'systemPrompt', 'teamAgent', 'department', 'tags', 'memberCount', 'createdAt'])
+          && isValidStr(data.name, 1, 80)
+          && isValidStr(data.description, 0, 400)
+          && isValidStr(data.systemPrompt, 0, 2000)
+          && data.teamAgent is bool
+          && isValidStr(data.department, 0, 40)
+          && isValidStr(data.tags, 0, 200)
+          && data.memberCount is int && data.memberCount >= 1 && data.memberCount <= 20
+          && data.createdAt is timestamp
+          && data.createdAt <= request.time;
+    }
+
+    function isValidEmbedding(data) {
+      return data.keys().hasAll([
+            'title', 'sourceType', 'sourceRefId', 'contentPreview', 'embeddingModel',
+            'vectorDimensions', 'chunkCount', 'tokenCount', 'status', 'includedInGraph',
+            'semanticTags', 'linkedHub', 'clusterCategory', 'chunkSummaries', 'createdAt', 'updatedAt'
+          ])
+          && data.keys().hasOnly([
+            'title', 'sourceType', 'sourceRefId', 'contentPreview', 'embeddingModel',
+            'vectorDimensions', 'chunkCount', 'tokenCount', 'status', 'includedInGraph',
+            'semanticTags', 'linkedHub', 'clusterCategory', 'chunkSummaries', 'createdAt', 'updatedAt'
+          ])
+          && isValidStr(data.title, 1, 120)
+          && data.sourceType in ['Document', 'Note', 'Artifact', 'Upload', 'Markdown']
+          && isValidStr(data.sourceRefId, 0, 128)
+          && isValidStr(data.contentPreview, 0, 6000)
+          && isValidStr(data.embeddingModel, 1, 60)
+          && data.vectorDimensions is int && data.vectorDimensions >= 64 && data.vectorDimensions <= 4096
+          && data.chunkCount is int && data.chunkCount >= 1 && data.chunkCount <= 500
+          && data.tokenCount is int && data.tokenCount >= 0 && data.tokenCount <= 1000000
+          && data.status in ['Indexed', 'Indexing', 'Needs Re-index', 'Paused']
+          && data.includedInGraph is bool
+          && isValidStr(data.semanticTags, 0, 300)
+          && data.linkedHub in ['profile', 'actions', 'artifacts', 'meetings', 'topic']
+          && isValidStr(data.clusterCategory, 0, 60)
+          && isValidStr(data.chunkSummaries, 0, 4000)
+          && data.createdAt is timestamp
+          && data.createdAt <= request.time
+          && data.updatedAt is timestamp
+          && data.updatedAt <= request.time
+          && data.updatedAt >= data.createdAt;
+    }
+
+    function isValidAgentMetric(data) {
+      return data.keys().hasAll([
+            'agentName', 'teamAgent', 'sourceKind', 'channelName', 'modelUsed',
+            'executionMs', 'promptTokens', 'outputTokens', 'totalTokens',
+            'success', 'errorSummary', 'createdAt'
+          ])
+          && data.keys().hasOnly([
+            'agentName', 'teamAgent', 'sourceKind', 'channelName', 'modelUsed',
+            'executionMs', 'promptTokens', 'outputTokens', 'totalTokens',
+            'success', 'errorSummary', 'createdAt'
+          ])
+          && isValidStr(data.agentName, 1, 80)
+          && data.teamAgent is bool
+          && data.sourceKind in ['chat', 'workflow', 'dream', 'embedding']
+          && isValidStr(data.channelName, 0, 80)
+          && isValidStr(data.modelUsed, 1, 60)
+          && data.executionMs is int && data.executionMs >= 0 && data.executionMs <= 600000
+          && data.promptTokens is int && data.promptTokens >= 0 && data.promptTokens <= 2000000
+          && data.outputTokens is int && data.outputTokens >= 0 && data.outputTokens <= 2000000
+          && data.totalTokens is int && data.totalTokens >= 0 && data.totalTokens <= 4000000
+          && data.success is bool
+          && isValidStr(data.errorSummary, 0, 300)
+          && data.createdAt is timestamp
+          && data.createdAt <= request.time;
+    }
+
+    function isValidTask(data) {
+      return data.keys().hasAll([
+            'title', 'summary', 'status', 'priority', 'channelId', 'channelTag',
+            'attachmentTitle', 'attachmentMeta', 'attachmentBody', 'completed',
+            'createdAt', 'updatedAt'
+          ])
+          && data.keys().hasOnly([
+            'title', 'summary', 'status', 'priority', 'channelId', 'channelTag',
+            'assignedAgentName', 'assignedTeamAgent',
+            'attachmentTitle', 'attachmentMeta', 'attachmentBody', 'completed',
+            'createdAt', 'updatedAt'
+          ])
+          && isValidStr(data.title, 1, 160)
+          && isValidStr(data.summary, 0, 600)
+          && data.status in ['needs_input', 'ready_for_review', 'working', 'on_hold', 'completed']
+          && data.priority in ['urgent', 'high', 'can_wait']
+          && isValidStr(data.channelId, 0, 128)
+          && isValidStr(data.channelTag, 0, 60)
+          && (!('assignedAgentName' in data) || isValidStr(data.assignedAgentName, 0, 80))
+          && (!('assignedTeamAgent' in data) || data.assignedTeamAgent is bool)
+          && isValidStr(data.attachmentTitle, 0, 160)
+          && isValidStr(data.attachmentMeta, 0, 80)
+          && isValidStr(data.attachmentBody, 0, 2000)
+          && data.completed is bool
+          && data.createdAt is timestamp
+          && data.createdAt <= request.time
+          && data.updatedAt is timestamp
+          && data.updatedAt <= request.time
+          && data.updatedAt >= data.createdAt;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && isValidId(userId) && isValidProfile(request.resource.data);
+      allow update: if isOwner(userId) && isValidId(userId)
+                    && isValidProfile(request.resource.data)
+                    && request.resource.data.createdAt == resource.data.createdAt
+                    && request.resource.data.updatedAt >= resource.data.updatedAt
+                    && request.resource.data.email == resource.data.email
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'about', 'username', 'taskAlertsEnabled', 'appearance', 'accentColor', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /channels/{channelId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(channelId);
+        allow list: if isOwner(userId) && isValidId(userId) && isBoundedQuery();
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(channelId)
+                      && isValidChannel(request.resource.data);
+        allow update: if isOwner(userId) && isValidId(userId) && isValidId(channelId)
+                      && isValidChannel(request.resource.data)
+                      && request.resource.data.createdAt == resource.data.createdAt
+                      && request.resource.data.rootChannel == resource.data.rootChannel
+                      && request.resource.data.updatedAt >= resource.data.updatedAt
+                      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'subtitle', 'badgeColor', 'agentName', 'iconKey', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(channelId);
+
+        match /messages/{messageId} {
+          allow get: if isOwner(userId) && isValidId(userId) && isValidId(channelId) && isValidId(messageId);
+          allow list: if isOwner(userId) && isValidId(userId) && isValidId(channelId) && isBoundedQuery();
+          allow create: if isOwner(userId) && isValidId(userId) && isValidId(channelId) && isValidId(messageId)
+                        && isValidMessage(request.resource.data)
+                        && (
+                          exists(/databases/$(database)/documents/users/$(userId)/channels/$(channelId)) ||
+                          existsAfter(/databases/$(database)/documents/users/$(userId)/channels/$(channelId))
+                        );
+          allow update: if false;
+          allow delete: if isOwner(userId) && isValidId(userId) && isValidId(channelId) && isValidId(messageId);
+        }
+      }
+
+      match /artifacts/{artifactId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(artifactId);
+        allow list: if isOwner(userId) && isValidId(userId) && isBoundedQuery();
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(artifactId)
+                      && isValidArtifact(request.resource.data);
+        allow update: if isOwner(userId) && isValidId(userId) && isValidId(artifactId)
+                      && isValidArtifact(request.resource.data)
+                      && request.resource.data.createdAt == resource.data.createdAt
+                      && request.resource.data.updatedAt >= resource.data.updatedAt
+                      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title', 'kind', 'sourceTag', 'summary', 'bookmarked', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(artifactId);
+      }
+
+      match /memories/{memoryId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(memoryId);
+        allow list: if isOwner(userId) && isValidId(userId) && isBoundedQuery();
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(memoryId)
+                      && isValidMemory(request.resource.data);
+        allow update: if isOwner(userId) && isValidId(userId) && isValidId(memoryId)
+                      && isValidMemory(request.resource.data)
+                      && request.resource.data.createdAt == resource.data.createdAt
+                      && request.resource.data.updatedAt >= resource.data.updatedAt
+                      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title', 'hub', 'kind', 'category', 'body', 'tags', 'pinnedContext', 'sourceChannel', 'highlightedNew', 'completed', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(memoryId);
+      }
+
+      match /automations/{automationId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(automationId);
+        allow list: if isOwner(userId) && isValidId(userId) && isBoundedQuery();
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(automationId)
+                      && isValidAutomation(request.resource.data);
+        allow update: if isOwner(userId) && isValidId(userId) && isValidId(automationId)
+                      && isValidAutomation(request.resource.data)
+                      && request.resource.data.createdAt == resource.data.createdAt
+                      && request.resource.data.updatedAt >= resource.data.updatedAt
+                      && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                        'title', 'schedule', 'category', 'agentName', 'enabled',
+                        'triggerType', 'triggerConfig', 'stepsJson', 'stepCount',
+                        'lastRunStatus', 'lastRunSummary', 'updatedAt'
+                      ]);
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(automationId);
+      }
+
+      match /agents/{agentId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(agentId);
+        allow list: if isOwner(userId) && isValidId(userId) && isBoundedQuery();
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(agentId)
+                      && isValidAgent(request.resource.data);
+        allow update: if isOwner(userId) && isValidId(userId) && isValidId(agentId)
+                      && isValidAgent(request.resource.data)
+                      && request.resource.data.createdAt == resource.data.createdAt
+                      && request.resource.data.teamAgent == resource.data.teamAgent
+                      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'description', 'systemPrompt', 'department', 'tags', 'memberCount']);
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(agentId);
+      }
+
+      match /embeddings/{embeddingId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(embeddingId);
+        allow list: if isOwner(userId) && isValidId(userId) && isBoundedQuery();
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(embeddingId)
+                      && isValidEmbedding(request.resource.data);
+        allow update: if isOwner(userId) && isValidId(userId) && isValidId(embeddingId)
+                      && isValidEmbedding(request.resource.data)
+                      && request.resource.data.createdAt == resource.data.createdAt
+                      && request.resource.data.sourceType == resource.data.sourceType
+                      && request.resource.data.sourceRefId == resource.data.sourceRefId
+                      && request.resource.data.updatedAt >= resource.data.updatedAt
+                      && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                        'title', 'contentPreview', 'embeddingModel', 'vectorDimensions',
+                        'chunkCount', 'tokenCount', 'status', 'includedInGraph',
+                        'semanticTags', 'linkedHub', 'clusterCategory', 'chunkSummaries', 'updatedAt'
+                      ]);
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(embeddingId);
+      }
+
+      match /agentMetrics/{metricId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(metricId);
+        allow list: if isOwner(userId) && isValidId(userId) && isBoundedQuery();
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(metricId)
+                      && isValidAgentMetric(request.resource.data);
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(metricId);
+      }
+
+      match /tasks/{taskId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(taskId);
+        allow list: if isOwner(userId) && isValidId(userId) && isBoundedQuery();
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(taskId)
+                      && isValidTask(request.resource.data);
+        allow update: if isOwner(userId) && isValidId(userId) && isValidId(taskId)
+                      && isValidTask(request.resource.data)
+                      && request.resource.data.createdAt == resource.data.createdAt
+                      && request.resource.data.updatedAt >= resource.data.updatedAt
+                      && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                        'title', 'summary', 'status', 'priority', 'channelId', 'channelTag',
+                        'assignedAgentName', 'assignedTeamAgent',
+                        'attachmentTitle', 'attachmentMeta', 'attachmentBody', 'completed', 'updatedAt'
+                      ]);
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(taskId);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

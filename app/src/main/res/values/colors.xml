@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="dua_warm_paper">#FFFAF9F5</color>
+    <color name="dua_dark_canvas">#FF141413</color>
+    <color name="dua_dark_surface">#FF1E1E1C</color>
+    <color name="dua_brand_clay">#FFD97757</color>
+    <color name="dua_brand_clay_text">#FFC0502B</color>
+    <color name="dua_brand_ember">#FFFFA359</color>
+    <color name="dua_neutral_200">#FFECEAE7</color>
+    <color name="dua_neutral_300">#FFE3DACC</color>
+</resources>

@@ -1,0 +1,89 @@
+:root {
+  /* ---- Brand ---- */
+  --color-brand-clay: #D97757;
+  --color-brand-clay-dark: #BF360C;
+  --color-brand-ember: #FFA359;
+  --color-brand-amber: #D47628;
+  --color-brand-ink: #141413;
+  --color-brand-paper: #FAF9F5;
+  /* ---- Accent ---- */
+  --color-accent-blue: #1A85D4;
+  --color-accent-blue-light: #69B1FF;
+  --color-accent-violet: #693ACF;
+  --color-accent-violet-light: #9D6AFB;
+  --color-accent-teal: #17A5AF;
+  --color-accent-teal-light: #64D1DB;
+  --color-accent-green: #199F43;
+  --color-accent-green-light: #5ECC71;
+  --color-accent-pink: #D32A61;
+  --color-accent-pink-light: #FF678D;
+  --color-accent-magenta: #A631BE;
+  --color-accent-magenta-light: #D568EA;
+  --color-accent-red: #D52C36;
+  --color-accent-red-light: #FF6762;
+  --color-accent-yellow: #D5A910;
+  --color-accent-yellow-light: #FFD452;
+  /* ---- Neutral ---- */
+  --color-neutral-0: #FFFFFF;
+  --color-neutral-50: #FEFEFE;
+  --color-neutral-100: #F5F5F5;
+  --color-neutral-150: #F1F1F1;
+  --color-neutral-200: #ECEAE7;
+  --color-neutral-300: #E3DACC;
+  --color-neutral-400: #ADADB1;
+  --color-neutral-500: #84848A;
+  --color-neutral-700: #444746;
+  --color-neutral-800: #263238;
+  --color-neutral-900: #141413;
+  --color-neutral-1000: #000000;
+  /* ---- Accessible text / border (WCAG AA verified) ---- */
+  --color-text-muted: #727278;      /* 4.54:1 on paper, 4.78:1 on white */
+  --color-text-subtle: #717177;     /* 4.60:1 on paper, 4.85:1 on white */
+  --color-border-strong: #9A8F7F;   /* 3.02:1 on paper (non-text UI) */
+  --color-border-on-fill: #918574;  /* 3.01:1 on neutral-200 fill */
+  --color-brand-clay-text: #C0502B; /* 4.50:1 on paper (clay as text) */
+  /* ---- Semantic ---- */
+  --color-success: #199F43;
+  --color-warning: #D5A910;
+  --color-error: #D52C36;
+  --color-info: #1A85D4;
+  /* ---- Validation text (WCAG AA on paper and white) ---- */
+  --color-error-text: #B3262E;      /* 6.16:1 on paper, 6.49:1 on white */
+  --color-success-text: #0F6B2C;    /* 6.31:1 on paper, 6.65:1 on white */
+  --color-warning-text: #8A6A00;    /* 4.81:1 on paper, 5.07:1 on white */
+  /* ---- Typography ---- */
+  --font-sans: 'Anthropic Sans', system-ui, sans-serif;
+  --font-serif: 'Anthropic Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --text-xs: 12px; --text-xs-line: 16px;
+  --text-sm: 14px; --text-sm-line: 20px;
+  --text-base: 16px; --text-base-line: 24px;
+  --text-lg: 18px; --text-lg-line: 28px;
+  --text-xl: 20px; --text-xl-line: 28px;
+  --text-2xl: 24px; --text-2xl-line: 32px;
+  --text-3xl: 30px; --text-3xl-line: 36px;
+  --text-4xl: 36px; --text-4xl-line: 40px;
+  /* ---- Spacing ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  /* ---- Radii ---- */
+  --radius-sm: 4px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
+  --radius-xl: 10px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+  /* ---- Elevation ---- */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.10);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.10);
+  /* ---- Motion ---- */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+}

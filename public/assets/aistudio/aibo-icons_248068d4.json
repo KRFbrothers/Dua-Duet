@@ -1,0 +1,1922 @@
+[
+  {
+    "name": "branding",
+    "category": "branding",
+    "path": "branding/branding.svg",
+    "glyph": "branding__branding",
+    "codepoint": "U+E000",
+    "char": "\ue000"
+  },
+  {
+    "name": "chrome",
+    "category": "brands",
+    "path": "brands/link-marks/chrome.svg",
+    "glyph": "brands__chrome",
+    "codepoint": "U+E001",
+    "char": "\ue001"
+  },
+  {
+    "name": "gmail",
+    "category": "brands",
+    "path": "brands/link-marks/gmail.svg",
+    "glyph": "brands__gmail",
+    "codepoint": "U+E002",
+    "char": "\ue002"
+  },
+  {
+    "name": "google_calendar",
+    "category": "brands",
+    "path": "brands/link-marks/google_calendar.svg",
+    "glyph": "brands__google_calendar",
+    "codepoint": "U+E003",
+    "char": "\ue003"
+  },
+  {
+    "name": "google_drive",
+    "category": "brands",
+    "path": "brands/link-marks/google_drive.svg",
+    "glyph": "brands__google_drive",
+    "codepoint": "U+E004",
+    "char": "\ue004"
+  },
+  {
+    "name": "linear",
+    "category": "brands",
+    "path": "brands/link-marks/linear.svg",
+    "glyph": "brands__linear",
+    "codepoint": "U+E005",
+    "char": "\ue005"
+  },
+  {
+    "name": "notion",
+    "category": "brands",
+    "path": "brands/link-marks/notion.svg",
+    "glyph": "brands__notion",
+    "codepoint": "U+E006",
+    "char": "\ue006"
+  },
+  {
+    "name": "outlook",
+    "category": "brands",
+    "path": "brands/link-marks/outlook.svg",
+    "glyph": "brands__outlook",
+    "codepoint": "U+E007",
+    "char": "\ue007"
+  },
+  {
+    "name": "slack",
+    "category": "brands",
+    "path": "brands/link-marks/slack.svg",
+    "glyph": "brands__slack",
+    "codepoint": "U+E008",
+    "char": "\ue008"
+  },
+  {
+    "name": "365_logo",
+    "category": "brands",
+    "path": "brands/logos/365_logo.svg",
+    "glyph": "brands__365_logo",
+    "codepoint": "U+E009",
+    "char": "\ue009"
+  },
+  {
+    "name": "google_docs",
+    "category": "brands",
+    "path": "brands/logos/google_docs.svg",
+    "glyph": "brands__google_docs",
+    "codepoint": "U+E00A",
+    "char": "\ue00a"
+  },
+  {
+    "name": "google_sheets",
+    "category": "brands",
+    "path": "brands/logos/google_sheets.svg",
+    "glyph": "brands__google_sheets",
+    "codepoint": "U+E00B",
+    "char": "\ue00b"
+  },
+  {
+    "name": "google_slides",
+    "category": "brands",
+    "path": "brands/logos/google_slides.svg",
+    "glyph": "brands__google_slides",
+    "codepoint": "U+E00C",
+    "char": "\ue00c"
+  },
+  {
+    "name": "amex",
+    "category": "brands",
+    "path": "brands/payment/amex.svg",
+    "glyph": "brands__amex",
+    "codepoint": "U+E00D",
+    "char": "\ue00d"
+  },
+  {
+    "name": "diners",
+    "category": "brands",
+    "path": "brands/payment/diners.svg",
+    "glyph": "brands__diners",
+    "codepoint": "U+E00E",
+    "char": "\ue00e"
+  },
+  {
+    "name": "discover",
+    "category": "brands",
+    "path": "brands/payment/discover.svg",
+    "glyph": "brands__discover",
+    "codepoint": "U+E00F",
+    "char": "\ue00f"
+  },
+  {
+    "name": "jcb",
+    "category": "brands",
+    "path": "brands/payment/jcb.svg",
+    "glyph": "brands__jcb",
+    "codepoint": "U+E010",
+    "char": "\ue010"
+  },
+  {
+    "name": "mastercard",
+    "category": "brands",
+    "path": "brands/payment/mastercard.svg",
+    "glyph": "brands__mastercard",
+    "codepoint": "U+E011",
+    "char": "\ue011"
+  },
+  {
+    "name": "request_wallet",
+    "category": "brands",
+    "path": "brands/payment/request_wallet.svg",
+    "glyph": "brands__request_wallet",
+    "codepoint": "U+E012",
+    "char": "\ue012"
+  },
+  {
+    "name": "setup_mark",
+    "category": "brands",
+    "path": "brands/payment/setup_mark.svg",
+    "glyph": "brands__setup_mark",
+    "codepoint": "U+E013",
+    "char": "\ue013"
+  },
+  {
+    "name": "unionpay",
+    "category": "brands",
+    "path": "brands/payment/unionpay.svg",
+    "glyph": "brands__unionpay",
+    "codepoint": "U+E014",
+    "char": "\ue014"
+  },
+  {
+    "name": "visa",
+    "category": "brands",
+    "path": "brands/payment/visa.svg",
+    "glyph": "brands__visa",
+    "codepoint": "U+E015",
+    "char": "\ue015"
+  },
+  {
+    "name": "mark_salesforce",
+    "category": "brands",
+    "path": "brands/plugins/mark_salesforce.svg",
+    "glyph": "brands__mark_salesforce",
+    "codepoint": "U+E016",
+    "char": "\ue016"
+  },
+  {
+    "name": "pay_mark",
+    "category": "brands",
+    "path": "brands/shop/pay_mark.svg",
+    "glyph": "brands__pay_mark",
+    "codepoint": "U+E017",
+    "char": "\ue017"
+  },
+  {
+    "name": "answer",
+    "category": "call",
+    "path": "call/answer.svg",
+    "glyph": "call__answer",
+    "codepoint": "U+E018",
+    "char": "\ue018"
+  },
+  {
+    "name": "answer_video",
+    "category": "call",
+    "path": "call/answer_video.svg",
+    "glyph": "call__answer_video",
+    "codepoint": "U+E019",
+    "char": "\ue019"
+  },
+  {
+    "name": "decline",
+    "category": "call",
+    "path": "call/decline.svg",
+    "glyph": "call__decline",
+    "codepoint": "U+E01A",
+    "char": "\ue01a"
+  },
+  {
+    "name": "all_channels",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/all_channels.svg",
+    "glyph": "channel_glyphs__all_channels",
+    "codepoint": "U+E01B",
+    "char": "\ue01b"
+  },
+  {
+    "name": "bag",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/bag.svg",
+    "glyph": "channel_glyphs__bag",
+    "codepoint": "U+E01C",
+    "char": "\ue01c"
+  },
+  {
+    "name": "bolt",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/bolt.svg",
+    "glyph": "channel_glyphs__bolt",
+    "codepoint": "U+E01D",
+    "char": "\ue01d"
+  },
+  {
+    "name": "book",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/book.svg",
+    "glyph": "channel_glyphs__book",
+    "codepoint": "U+E01E",
+    "char": "\ue01e"
+  },
+  {
+    "name": "box",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/box.svg",
+    "glyph": "channel_glyphs__box",
+    "codepoint": "U+E01F",
+    "char": "\ue01f"
+  },
+  {
+    "name": "briefcase",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/briefcase.svg",
+    "glyph": "channel_glyphs__briefcase",
+    "codepoint": "U+E020",
+    "char": "\ue020"
+  },
+  {
+    "name": "calendar",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/calendar.svg",
+    "glyph": "channel_glyphs__calendar",
+    "codepoint": "U+E021",
+    "char": "\ue021"
+  },
+  {
+    "name": "car",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/car.svg",
+    "glyph": "channel_glyphs__car",
+    "codepoint": "U+E022",
+    "char": "\ue022"
+  },
+  {
+    "name": "chart",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/chart.svg",
+    "glyph": "channel_glyphs__chart",
+    "codepoint": "U+E023",
+    "char": "\ue023"
+  },
+  {
+    "name": "checklist",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/checklist.svg",
+    "glyph": "channel_glyphs__checklist",
+    "codepoint": "U+E024",
+    "char": "\ue024"
+  },
+  {
+    "name": "code_window",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/code_window.svg",
+    "glyph": "channel_glyphs__code_window",
+    "codepoint": "U+E025",
+    "char": "\ue025"
+  },
+  {
+    "name": "dollar_sign",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/dollar_sign.svg",
+    "glyph": "channel_glyphs__dollar_sign",
+    "codepoint": "U+E026",
+    "char": "\ue026"
+  },
+  {
+    "name": "edit",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/edit.svg",
+    "glyph": "channel_glyphs__edit",
+    "codepoint": "U+E027",
+    "char": "\ue027"
+  },
+  {
+    "name": "email",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/email.svg",
+    "glyph": "channel_glyphs__email",
+    "codepoint": "U+E028",
+    "char": "\ue028"
+  },
+  {
+    "name": "folder",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/folder.svg",
+    "glyph": "channel_glyphs__folder",
+    "codepoint": "U+E029",
+    "char": "\ue029"
+  },
+  {
+    "name": "food",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/food.svg",
+    "glyph": "channel_glyphs__food",
+    "codepoint": "U+E02A",
+    "char": "\ue02a"
+  },
+  {
+    "name": "gift",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/gift.svg",
+    "glyph": "channel_glyphs__gift",
+    "codepoint": "U+E02B",
+    "char": "\ue02b"
+  },
+  {
+    "name": "globe",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/globe.svg",
+    "glyph": "channel_glyphs__globe",
+    "codepoint": "U+E02C",
+    "char": "\ue02c"
+  },
+  {
+    "name": "heart",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/heart.svg",
+    "glyph": "channel_glyphs__heart",
+    "codepoint": "U+E02D",
+    "char": "\ue02d"
+  },
+  {
+    "name": "home",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/home.svg",
+    "glyph": "channel_glyphs__home",
+    "codepoint": "U+E02E",
+    "char": "\ue02e"
+  },
+  {
+    "name": "map_pin",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/map_pin.svg",
+    "glyph": "channel_glyphs__map_pin",
+    "codepoint": "U+E02F",
+    "char": "\ue02f"
+  },
+  {
+    "name": "mascot",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/mascot.svg",
+    "glyph": "channel_glyphs__mascot",
+    "codepoint": "U+E030",
+    "char": "\ue030"
+  },
+  {
+    "name": "megaphone",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/megaphone.svg",
+    "glyph": "channel_glyphs__megaphone",
+    "codepoint": "U+E031",
+    "char": "\ue031"
+  },
+  {
+    "name": "movie_camera",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/movie_camera.svg",
+    "glyph": "channel_glyphs__movie_camera",
+    "codepoint": "U+E032",
+    "char": "\ue032"
+  },
+  {
+    "name": "music",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/music.svg",
+    "glyph": "channel_glyphs__music",
+    "codepoint": "U+E033",
+    "char": "\ue033"
+  },
+  {
+    "name": "palette",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/palette.svg",
+    "glyph": "channel_glyphs__palette",
+    "codepoint": "U+E034",
+    "char": "\ue034"
+  },
+  {
+    "name": "people",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/people.svg",
+    "glyph": "channel_glyphs__people",
+    "codepoint": "U+E035",
+    "char": "\ue035"
+  },
+  {
+    "name": "plane",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/plane.svg",
+    "glyph": "channel_glyphs__plane",
+    "codepoint": "U+E036",
+    "char": "\ue036"
+  },
+  {
+    "name": "scales",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/scales.svg",
+    "glyph": "channel_glyphs__scales",
+    "codepoint": "U+E037",
+    "char": "\ue037"
+  },
+  {
+    "name": "search",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/search.svg",
+    "glyph": "channel_glyphs__search",
+    "codepoint": "U+E038",
+    "char": "\ue038"
+  },
+  {
+    "name": "slides",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/slides.svg",
+    "glyph": "channel_glyphs__slides",
+    "codepoint": "U+E039",
+    "char": "\ue039"
+  },
+  {
+    "name": "sprout",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/sprout.svg",
+    "glyph": "channel_glyphs__sprout",
+    "codepoint": "U+E03A",
+    "char": "\ue03a"
+  },
+  {
+    "name": "stethoscope",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/line/stethoscope.svg",
+    "glyph": "channel_glyphs__stethoscope",
+    "codepoint": "U+E03B",
+    "char": "\ue03b"
+  },
+  {
+    "name": "all_channels",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/all_channels.svg",
+    "glyph": "channel_glyphs__all_channels_60",
+    "codepoint": "U+E03C",
+    "char": "\ue03c"
+  },
+  {
+    "name": "bag",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/bag.svg",
+    "glyph": "channel_glyphs__bag_61",
+    "codepoint": "U+E03D",
+    "char": "\ue03d"
+  },
+  {
+    "name": "bolt",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/bolt.svg",
+    "glyph": "channel_glyphs__bolt_62",
+    "codepoint": "U+E03E",
+    "char": "\ue03e"
+  },
+  {
+    "name": "book",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/book.svg",
+    "glyph": "channel_glyphs__book_63",
+    "codepoint": "U+E03F",
+    "char": "\ue03f"
+  },
+  {
+    "name": "box",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/box.svg",
+    "glyph": "channel_glyphs__box_64",
+    "codepoint": "U+E040",
+    "char": "\ue040"
+  },
+  {
+    "name": "briefcase",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/briefcase.svg",
+    "glyph": "channel_glyphs__briefcase_65",
+    "codepoint": "U+E041",
+    "char": "\ue041"
+  },
+  {
+    "name": "calendar",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/calendar.svg",
+    "glyph": "channel_glyphs__calendar_66",
+    "codepoint": "U+E042",
+    "char": "\ue042"
+  },
+  {
+    "name": "car",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/car.svg",
+    "glyph": "channel_glyphs__car_67",
+    "codepoint": "U+E043",
+    "char": "\ue043"
+  },
+  {
+    "name": "chart",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/chart.svg",
+    "glyph": "channel_glyphs__chart_68",
+    "codepoint": "U+E044",
+    "char": "\ue044"
+  },
+  {
+    "name": "checklist",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/checklist.svg",
+    "glyph": "channel_glyphs__checklist_69",
+    "codepoint": "U+E045",
+    "char": "\ue045"
+  },
+  {
+    "name": "code_window",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/code_window.svg",
+    "glyph": "channel_glyphs__code_window_70",
+    "codepoint": "U+E046",
+    "char": "\ue046"
+  },
+  {
+    "name": "dollar_sign",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/dollar_sign.svg",
+    "glyph": "channel_glyphs__dollar_sign_71",
+    "codepoint": "U+E047",
+    "char": "\ue047"
+  },
+  {
+    "name": "edit",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/edit.svg",
+    "glyph": "channel_glyphs__edit_72",
+    "codepoint": "U+E048",
+    "char": "\ue048"
+  },
+  {
+    "name": "email",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/email.svg",
+    "glyph": "channel_glyphs__email_73",
+    "codepoint": "U+E049",
+    "char": "\ue049"
+  },
+  {
+    "name": "folder",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/folder.svg",
+    "glyph": "channel_glyphs__folder_74",
+    "codepoint": "U+E04A",
+    "char": "\ue04a"
+  },
+  {
+    "name": "food",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/food.svg",
+    "glyph": "channel_glyphs__food_75",
+    "codepoint": "U+E04B",
+    "char": "\ue04b"
+  },
+  {
+    "name": "gift",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/gift.svg",
+    "glyph": "channel_glyphs__gift_76",
+    "codepoint": "U+E04C",
+    "char": "\ue04c"
+  },
+  {
+    "name": "globe",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/globe.svg",
+    "glyph": "channel_glyphs__globe_77",
+    "codepoint": "U+E04D",
+    "char": "\ue04d"
+  },
+  {
+    "name": "heart",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/heart.svg",
+    "glyph": "channel_glyphs__heart_78",
+    "codepoint": "U+E04E",
+    "char": "\ue04e"
+  },
+  {
+    "name": "home",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/home.svg",
+    "glyph": "channel_glyphs__home_79",
+    "codepoint": "U+E04F",
+    "char": "\ue04f"
+  },
+  {
+    "name": "map_pin",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/map_pin.svg",
+    "glyph": "channel_glyphs__map_pin_80",
+    "codepoint": "U+E050",
+    "char": "\ue050"
+  },
+  {
+    "name": "mascot",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/mascot.svg",
+    "glyph": "channel_glyphs__mascot_81",
+    "codepoint": "U+E051",
+    "char": "\ue051"
+  },
+  {
+    "name": "megaphone",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/megaphone.svg",
+    "glyph": "channel_glyphs__megaphone_82",
+    "codepoint": "U+E052",
+    "char": "\ue052"
+  },
+  {
+    "name": "movie_camera",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/movie_camera.svg",
+    "glyph": "channel_glyphs__movie_camera_83",
+    "codepoint": "U+E053",
+    "char": "\ue053"
+  },
+  {
+    "name": "music",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/music.svg",
+    "glyph": "channel_glyphs__music_84",
+    "codepoint": "U+E054",
+    "char": "\ue054"
+  },
+  {
+    "name": "palette",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/palette.svg",
+    "glyph": "channel_glyphs__palette_85",
+    "codepoint": "U+E055",
+    "char": "\ue055"
+  },
+  {
+    "name": "people",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/people.svg",
+    "glyph": "channel_glyphs__people_86",
+    "codepoint": "U+E056",
+    "char": "\ue056"
+  },
+  {
+    "name": "plane",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/plane.svg",
+    "glyph": "channel_glyphs__plane_87",
+    "codepoint": "U+E057",
+    "char": "\ue057"
+  },
+  {
+    "name": "scales",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/scales.svg",
+    "glyph": "channel_glyphs__scales_88",
+    "codepoint": "U+E058",
+    "char": "\ue058"
+  },
+  {
+    "name": "search",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/search.svg",
+    "glyph": "channel_glyphs__search_89",
+    "codepoint": "U+E059",
+    "char": "\ue059"
+  },
+  {
+    "name": "slides",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/slides.svg",
+    "glyph": "channel_glyphs__slides_90",
+    "codepoint": "U+E05A",
+    "char": "\ue05a"
+  },
+  {
+    "name": "sprout",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/sprout.svg",
+    "glyph": "channel_glyphs__sprout_91",
+    "codepoint": "U+E05B",
+    "char": "\ue05b"
+  },
+  {
+    "name": "stethoscope",
+    "category": "channel-glyphs",
+    "path": "channel-glyphs/wash/stethoscope.svg",
+    "glyph": "channel_glyphs__stethoscope_92",
+    "codepoint": "U+E05C",
+    "char": "\ue05c"
+  },
+  {
+    "name": "astro",
+    "category": "file-types",
+    "path": "file-types/dark/astro.svg",
+    "glyph": "file_types__astro",
+    "codepoint": "U+E05D",
+    "char": "\ue05d"
+  },
+  {
+    "name": "babel",
+    "category": "file-types",
+    "path": "file-types/dark/babel.svg",
+    "glyph": "file_types__babel",
+    "codepoint": "U+E05E",
+    "char": "\ue05e"
+  },
+  {
+    "name": "bash",
+    "category": "file-types",
+    "path": "file-types/dark/bash.svg",
+    "glyph": "file_types__bash",
+    "codepoint": "U+E05F",
+    "char": "\ue05f"
+  },
+  {
+    "name": "biome",
+    "category": "file-types",
+    "path": "file-types/dark/biome.svg",
+    "glyph": "file_types__biome",
+    "codepoint": "U+E060",
+    "char": "\ue060"
+  },
+  {
+    "name": "bootstrap",
+    "category": "file-types",
+    "path": "file-types/dark/bootstrap.svg",
+    "glyph": "file_types__bootstrap",
+    "codepoint": "U+E061",
+    "char": "\ue061"
+  },
+  {
+    "name": "browserslist",
+    "category": "file-types",
+    "path": "file-types/dark/browserslist.svg",
+    "glyph": "file_types__browserslist",
+    "codepoint": "U+E062",
+    "char": "\ue062"
+  },
+  {
+    "name": "bun",
+    "category": "file-types",
+    "path": "file-types/dark/bun.svg",
+    "glyph": "file_types__bun",
+    "codepoint": "U+E063",
+    "char": "\ue063"
+  },
+  {
+    "name": "c",
+    "category": "file-types",
+    "path": "file-types/dark/c.svg",
+    "glyph": "file_types__c",
+    "codepoint": "U+E064",
+    "char": "\ue064"
+  },
+  {
+    "name": "css",
+    "category": "file-types",
+    "path": "file-types/dark/css.svg",
+    "glyph": "file_types__css",
+    "codepoint": "U+E065",
+    "char": "\ue065"
+  },
+  {
+    "name": "database",
+    "category": "file-types",
+    "path": "file-types/dark/database.svg",
+    "glyph": "file_types__database",
+    "codepoint": "U+E066",
+    "char": "\ue066"
+  },
+  {
+    "name": "default",
+    "category": "file-types",
+    "path": "file-types/dark/default.svg",
+    "glyph": "file_types__default",
+    "codepoint": "U+E067",
+    "char": "\ue067"
+  },
+  {
+    "name": "docker",
+    "category": "file-types",
+    "path": "file-types/dark/docker.svg",
+    "glyph": "file_types__docker",
+    "codepoint": "U+E068",
+    "char": "\ue068"
+  },
+  {
+    "name": "eslint",
+    "category": "file-types",
+    "path": "file-types/dark/eslint.svg",
+    "glyph": "file_types__eslint",
+    "codepoint": "U+E069",
+    "char": "\ue069"
+  },
+  {
+    "name": "git",
+    "category": "file-types",
+    "path": "file-types/dark/git.svg",
+    "glyph": "file_types__git",
+    "codepoint": "U+E06A",
+    "char": "\ue06a"
+  },
+  {
+    "name": "go",
+    "category": "file-types",
+    "path": "file-types/dark/go.svg",
+    "glyph": "file_types__go",
+    "codepoint": "U+E06B",
+    "char": "\ue06b"
+  },
+  {
+    "name": "graphql",
+    "category": "file-types",
+    "path": "file-types/dark/graphql.svg",
+    "glyph": "file_types__graphql",
+    "codepoint": "U+E06C",
+    "char": "\ue06c"
+  },
+  {
+    "name": "html",
+    "category": "file-types",
+    "path": "file-types/dark/html.svg",
+    "glyph": "file_types__html",
+    "codepoint": "U+E06D",
+    "char": "\ue06d"
+  },
+  {
+    "name": "image",
+    "category": "file-types",
+    "path": "file-types/dark/image.svg",
+    "glyph": "file_types__image",
+    "codepoint": "U+E06E",
+    "char": "\ue06e"
+  },
+  {
+    "name": "javascript",
+    "category": "file-types",
+    "path": "file-types/dark/javascript.svg",
+    "glyph": "file_types__javascript",
+    "codepoint": "U+E06F",
+    "char": "\ue06f"
+  },
+  {
+    "name": "json",
+    "category": "file-types",
+    "path": "file-types/dark/json.svg",
+    "glyph": "file_types__json",
+    "codepoint": "U+E070",
+    "char": "\ue070"
+  },
+  {
+    "name": "markdown",
+    "category": "file-types",
+    "path": "file-types/dark/markdown.svg",
+    "glyph": "file_types__markdown",
+    "codepoint": "U+E071",
+    "char": "\ue071"
+  },
+  {
+    "name": "mcp",
+    "category": "file-types",
+    "path": "file-types/dark/mcp.svg",
+    "glyph": "file_types__mcp",
+    "codepoint": "U+E072",
+    "char": "\ue072"
+  },
+  {
+    "name": "npm",
+    "category": "file-types",
+    "path": "file-types/dark/npm.svg",
+    "glyph": "file_types__npm",
+    "codepoint": "U+E073",
+    "char": "\ue073"
+  },
+  {
+    "name": "oxc",
+    "category": "file-types",
+    "path": "file-types/dark/oxc.svg",
+    "glyph": "file_types__oxc",
+    "codepoint": "U+E074",
+    "char": "\ue074"
+  },
+  {
+    "name": "pdf",
+    "category": "file-types",
+    "path": "file-types/dark/pdf.svg",
+    "glyph": "file_types__pdf",
+    "codepoint": "U+E075",
+    "char": "\ue075"
+  },
+  {
+    "name": "postcss",
+    "category": "file-types",
+    "path": "file-types/dark/postcss.svg",
+    "glyph": "file_types__postcss",
+    "codepoint": "U+E076",
+    "char": "\ue076"
+  },
+  {
+    "name": "prettier",
+    "category": "file-types",
+    "path": "file-types/dark/prettier.svg",
+    "glyph": "file_types__prettier",
+    "codepoint": "U+E077",
+    "char": "\ue077"
+  },
+  {
+    "name": "python",
+    "category": "file-types",
+    "path": "file-types/dark/python.svg",
+    "glyph": "file_types__python",
+    "codepoint": "U+E078",
+    "char": "\ue078"
+  },
+  {
+    "name": "react",
+    "category": "file-types",
+    "path": "file-types/dark/react.svg",
+    "glyph": "file_types__react",
+    "codepoint": "U+E079",
+    "char": "\ue079"
+  },
+  {
+    "name": "ruby",
+    "category": "file-types",
+    "path": "file-types/dark/ruby.svg",
+    "glyph": "file_types__ruby",
+    "codepoint": "U+E07A",
+    "char": "\ue07a"
+  },
+  {
+    "name": "rust",
+    "category": "file-types",
+    "path": "file-types/dark/rust.svg",
+    "glyph": "file_types__rust",
+    "codepoint": "U+E07B",
+    "char": "\ue07b"
+  },
+  {
+    "name": "sass",
+    "category": "file-types",
+    "path": "file-types/dark/sass.svg",
+    "glyph": "file_types__sass",
+    "codepoint": "U+E07C",
+    "char": "\ue07c"
+  },
+  {
+    "name": "slides",
+    "category": "file-types",
+    "path": "file-types/dark/slides.svg",
+    "glyph": "file_types__slides",
+    "codepoint": "U+E07D",
+    "char": "\ue07d"
+  },
+  {
+    "name": "svelte",
+    "category": "file-types",
+    "path": "file-types/dark/svelte.svg",
+    "glyph": "file_types__svelte",
+    "codepoint": "U+E07E",
+    "char": "\ue07e"
+  },
+  {
+    "name": "svg",
+    "category": "file-types",
+    "path": "file-types/dark/svg.svg",
+    "glyph": "file_types__svg",
+    "codepoint": "U+E07F",
+    "char": "\ue07f"
+  },
+  {
+    "name": "svgo",
+    "category": "file-types",
+    "path": "file-types/dark/svgo.svg",
+    "glyph": "file_types__svgo",
+    "codepoint": "U+E080",
+    "char": "\ue080"
+  },
+  {
+    "name": "swift",
+    "category": "file-types",
+    "path": "file-types/dark/swift.svg",
+    "glyph": "file_types__swift",
+    "codepoint": "U+E081",
+    "char": "\ue081"
+  },
+  {
+    "name": "table",
+    "category": "file-types",
+    "path": "file-types/dark/table.svg",
+    "glyph": "file_types__table",
+    "codepoint": "U+E082",
+    "char": "\ue082"
+  },
+  {
+    "name": "tailwind",
+    "category": "file-types",
+    "path": "file-types/dark/tailwind.svg",
+    "glyph": "file_types__tailwind",
+    "codepoint": "U+E083",
+    "char": "\ue083"
+  },
+  {
+    "name": "terraform",
+    "category": "file-types",
+    "path": "file-types/dark/terraform.svg",
+    "glyph": "file_types__terraform",
+    "codepoint": "U+E084",
+    "char": "\ue084"
+  },
+  {
+    "name": "text",
+    "category": "file-types",
+    "path": "file-types/dark/text.svg",
+    "glyph": "file_types__text",
+    "codepoint": "U+E085",
+    "char": "\ue085"
+  },
+  {
+    "name": "typescript",
+    "category": "file-types",
+    "path": "file-types/dark/typescript.svg",
+    "glyph": "file_types__typescript",
+    "codepoint": "U+E086",
+    "char": "\ue086"
+  },
+  {
+    "name": "vite",
+    "category": "file-types",
+    "path": "file-types/dark/vite.svg",
+    "glyph": "file_types__vite",
+    "codepoint": "U+E087",
+    "char": "\ue087"
+  },
+  {
+    "name": "vue",
+    "category": "file-types",
+    "path": "file-types/dark/vue.svg",
+    "glyph": "file_types__vue",
+    "codepoint": "U+E088",
+    "char": "\ue088"
+  },
+  {
+    "name": "wasm",
+    "category": "file-types",
+    "path": "file-types/dark/wasm.svg",
+    "glyph": "file_types__wasm",
+    "codepoint": "U+E089",
+    "char": "\ue089"
+  },
+  {
+    "name": "webpack",
+    "category": "file-types",
+    "path": "file-types/dark/webpack.svg",
+    "glyph": "file_types__webpack",
+    "codepoint": "U+E08A",
+    "char": "\ue08a"
+  },
+  {
+    "name": "word",
+    "category": "file-types",
+    "path": "file-types/dark/word.svg",
+    "glyph": "file_types__word",
+    "codepoint": "U+E08B",
+    "char": "\ue08b"
+  },
+  {
+    "name": "yml",
+    "category": "file-types",
+    "path": "file-types/dark/yml.svg",
+    "glyph": "file_types__yml",
+    "codepoint": "U+E08C",
+    "char": "\ue08c"
+  },
+  {
+    "name": "zig",
+    "category": "file-types",
+    "path": "file-types/dark/zig.svg",
+    "glyph": "file_types__zig",
+    "codepoint": "U+E08D",
+    "char": "\ue08d"
+  },
+  {
+    "name": "zip",
+    "category": "file-types",
+    "path": "file-types/dark/zip.svg",
+    "glyph": "file_types__zip",
+    "codepoint": "U+E08E",
+    "char": "\ue08e"
+  },
+  {
+    "name": "astro",
+    "category": "file-types",
+    "path": "file-types/light/astro.svg",
+    "glyph": "file_types__astro_143",
+    "codepoint": "U+E08F",
+    "char": "\ue08f"
+  },
+  {
+    "name": "babel",
+    "category": "file-types",
+    "path": "file-types/light/babel.svg",
+    "glyph": "file_types__babel_144",
+    "codepoint": "U+E090",
+    "char": "\ue090"
+  },
+  {
+    "name": "bash",
+    "category": "file-types",
+    "path": "file-types/light/bash.svg",
+    "glyph": "file_types__bash_145",
+    "codepoint": "U+E091",
+    "char": "\ue091"
+  },
+  {
+    "name": "biome",
+    "category": "file-types",
+    "path": "file-types/light/biome.svg",
+    "glyph": "file_types__biome_146",
+    "codepoint": "U+E092",
+    "char": "\ue092"
+  },
+  {
+    "name": "bootstrap",
+    "category": "file-types",
+    "path": "file-types/light/bootstrap.svg",
+    "glyph": "file_types__bootstrap_147",
+    "codepoint": "U+E093",
+    "char": "\ue093"
+  },
+  {
+    "name": "browserslist",
+    "category": "file-types",
+    "path": "file-types/light/browserslist.svg",
+    "glyph": "file_types__browserslist_148",
+    "codepoint": "U+E094",
+    "char": "\ue094"
+  },
+  {
+    "name": "bun",
+    "category": "file-types",
+    "path": "file-types/light/bun.svg",
+    "glyph": "file_types__bun_149",
+    "codepoint": "U+E095",
+    "char": "\ue095"
+  },
+  {
+    "name": "c",
+    "category": "file-types",
+    "path": "file-types/light/c.svg",
+    "glyph": "file_types__c_150",
+    "codepoint": "U+E096",
+    "char": "\ue096"
+  },
+  {
+    "name": "claude",
+    "category": "file-types",
+    "path": "file-types/light/claude.svg",
+    "glyph": "file_types__claude",
+    "codepoint": "U+E097",
+    "char": "\ue097"
+  },
+  {
+    "name": "css",
+    "category": "file-types",
+    "path": "file-types/light/css.svg",
+    "glyph": "file_types__css_152",
+    "codepoint": "U+E098",
+    "char": "\ue098"
+  },
+  {
+    "name": "database",
+    "category": "file-types",
+    "path": "file-types/light/database.svg",
+    "glyph": "file_types__database_153",
+    "codepoint": "U+E099",
+    "char": "\ue099"
+  },
+  {
+    "name": "default",
+    "category": "file-types",
+    "path": "file-types/light/default.svg",
+    "glyph": "file_types__default_154",
+    "codepoint": "U+E09A",
+    "char": "\ue09a"
+  },
+  {
+    "name": "docker",
+    "category": "file-types",
+    "path": "file-types/light/docker.svg",
+    "glyph": "file_types__docker_155",
+    "codepoint": "U+E09B",
+    "char": "\ue09b"
+  },
+  {
+    "name": "eslint",
+    "category": "file-types",
+    "path": "file-types/light/eslint.svg",
+    "glyph": "file_types__eslint_156",
+    "codepoint": "U+E09C",
+    "char": "\ue09c"
+  },
+  {
+    "name": "font",
+    "category": "file-types",
+    "path": "file-types/light/font.svg",
+    "glyph": "file_types__font",
+    "codepoint": "U+E09D",
+    "char": "\ue09d"
+  },
+  {
+    "name": "git",
+    "category": "file-types",
+    "path": "file-types/light/git.svg",
+    "glyph": "file_types__git_158",
+    "codepoint": "U+E09E",
+    "char": "\ue09e"
+  },
+  {
+    "name": "go",
+    "category": "file-types",
+    "path": "file-types/light/go.svg",
+    "glyph": "file_types__go_159",
+    "codepoint": "U+E09F",
+    "char": "\ue09f"
+  },
+  {
+    "name": "graphql",
+    "category": "file-types",
+    "path": "file-types/light/graphql.svg",
+    "glyph": "file_types__graphql_160",
+    "codepoint": "U+E0A0",
+    "char": "\ue0a0"
+  },
+  {
+    "name": "html",
+    "category": "file-types",
+    "path": "file-types/light/html.svg",
+    "glyph": "file_types__html_161",
+    "codepoint": "U+E0A1",
+    "char": "\ue0a1"
+  },
+  {
+    "name": "image",
+    "category": "file-types",
+    "path": "file-types/light/image.svg",
+    "glyph": "file_types__image_162",
+    "codepoint": "U+E0A2",
+    "char": "\ue0a2"
+  },
+  {
+    "name": "javascript",
+    "category": "file-types",
+    "path": "file-types/light/javascript.svg",
+    "glyph": "file_types__javascript_163",
+    "codepoint": "U+E0A3",
+    "char": "\ue0a3"
+  },
+  {
+    "name": "json",
+    "category": "file-types",
+    "path": "file-types/light/json.svg",
+    "glyph": "file_types__json_164",
+    "codepoint": "U+E0A4",
+    "char": "\ue0a4"
+  },
+  {
+    "name": "markdown",
+    "category": "file-types",
+    "path": "file-types/light/markdown.svg",
+    "glyph": "file_types__markdown_165",
+    "codepoint": "U+E0A5",
+    "char": "\ue0a5"
+  },
+  {
+    "name": "mcp",
+    "category": "file-types",
+    "path": "file-types/light/mcp.svg",
+    "glyph": "file_types__mcp_166",
+    "codepoint": "U+E0A6",
+    "char": "\ue0a6"
+  },
+  {
+    "name": "npm",
+    "category": "file-types",
+    "path": "file-types/light/npm.svg",
+    "glyph": "file_types__npm_167",
+    "codepoint": "U+E0A7",
+    "char": "\ue0a7"
+  },
+  {
+    "name": "oxc",
+    "category": "file-types",
+    "path": "file-types/light/oxc.svg",
+    "glyph": "file_types__oxc_168",
+    "codepoint": "U+E0A8",
+    "char": "\ue0a8"
+  },
+  {
+    "name": "pdf",
+    "category": "file-types",
+    "path": "file-types/light/pdf.svg",
+    "glyph": "file_types__pdf_169",
+    "codepoint": "U+E0A9",
+    "char": "\ue0a9"
+  },
+  {
+    "name": "postcss",
+    "category": "file-types",
+    "path": "file-types/light/postcss.svg",
+    "glyph": "file_types__postcss_170",
+    "codepoint": "U+E0AA",
+    "char": "\ue0aa"
+  },
+  {
+    "name": "prettier",
+    "category": "file-types",
+    "path": "file-types/light/prettier.svg",
+    "glyph": "file_types__prettier_171",
+    "codepoint": "U+E0AB",
+    "char": "\ue0ab"
+  },
+  {
+    "name": "python",
+    "category": "file-types",
+    "path": "file-types/light/python.svg",
+    "glyph": "file_types__python_172",
+    "codepoint": "U+E0AC",
+    "char": "\ue0ac"
+  },
+  {
+    "name": "react",
+    "category": "file-types",
+    "path": "file-types/light/react.svg",
+    "glyph": "file_types__react_173",
+    "codepoint": "U+E0AD",
+    "char": "\ue0ad"
+  },
+  {
+    "name": "ruby",
+    "category": "file-types",
+    "path": "file-types/light/ruby.svg",
+    "glyph": "file_types__ruby_174",
+    "codepoint": "U+E0AE",
+    "char": "\ue0ae"
+  },
+  {
+    "name": "rust",
+    "category": "file-types",
+    "path": "file-types/light/rust.svg",
+    "glyph": "file_types__rust_175",
+    "codepoint": "U+E0AF",
+    "char": "\ue0af"
+  },
+  {
+    "name": "sass",
+    "category": "file-types",
+    "path": "file-types/light/sass.svg",
+    "glyph": "file_types__sass_176",
+    "codepoint": "U+E0B0",
+    "char": "\ue0b0"
+  },
+  {
+    "name": "slides",
+    "category": "file-types",
+    "path": "file-types/light/slides.svg",
+    "glyph": "file_types__slides_177",
+    "codepoint": "U+E0B1",
+    "char": "\ue0b1"
+  },
+  {
+    "name": "stylelint",
+    "category": "file-types",
+    "path": "file-types/light/stylelint.svg",
+    "glyph": "file_types__stylelint",
+    "codepoint": "U+E0B2",
+    "char": "\ue0b2"
+  },
+  {
+    "name": "svelte",
+    "category": "file-types",
+    "path": "file-types/light/svelte.svg",
+    "glyph": "file_types__svelte_179",
+    "codepoint": "U+E0B3",
+    "char": "\ue0b3"
+  },
+  {
+    "name": "svg",
+    "category": "file-types",
+    "path": "file-types/light/svg.svg",
+    "glyph": "file_types__svg_180",
+    "codepoint": "U+E0B4",
+    "char": "\ue0b4"
+  },
+  {
+    "name": "svgo",
+    "category": "file-types",
+    "path": "file-types/light/svgo.svg",
+    "glyph": "file_types__svgo_181",
+    "codepoint": "U+E0B5",
+    "char": "\ue0b5"
+  },
+  {
+    "name": "swift",
+    "category": "file-types",
+    "path": "file-types/light/swift.svg",
+    "glyph": "file_types__swift_182",
+    "codepoint": "U+E0B6",
+    "char": "\ue0b6"
+  },
+  {
+    "name": "table",
+    "category": "file-types",
+    "path": "file-types/light/table.svg",
+    "glyph": "file_types__table_183",
+    "codepoint": "U+E0B7",
+    "char": "\ue0b7"
+  },
+  {
+    "name": "tailwind",
+    "category": "file-types",
+    "path": "file-types/light/tailwind.svg",
+    "glyph": "file_types__tailwind_184",
+    "codepoint": "U+E0B8",
+    "char": "\ue0b8"
+  },
+  {
+    "name": "terraform",
+    "category": "file-types",
+    "path": "file-types/light/terraform.svg",
+    "glyph": "file_types__terraform_185",
+    "codepoint": "U+E0B9",
+    "char": "\ue0b9"
+  },
+  {
+    "name": "text",
+    "category": "file-types",
+    "path": "file-types/light/text.svg",
+    "glyph": "file_types__text_186",
+    "codepoint": "U+E0BA",
+    "char": "\ue0ba"
+  },
+  {
+    "name": "typescript",
+    "category": "file-types",
+    "path": "file-types/light/typescript.svg",
+    "glyph": "file_types__typescript_187",
+    "codepoint": "U+E0BB",
+    "char": "\ue0bb"
+  },
+  {
+    "name": "vite",
+    "category": "file-types",
+    "path": "file-types/light/vite.svg",
+    "glyph": "file_types__vite_188",
+    "codepoint": "U+E0BC",
+    "char": "\ue0bc"
+  },
+  {
+    "name": "vue",
+    "category": "file-types",
+    "path": "file-types/light/vue.svg",
+    "glyph": "file_types__vue_189",
+    "codepoint": "U+E0BD",
+    "char": "\ue0bd"
+  },
+  {
+    "name": "wasm",
+    "category": "file-types",
+    "path": "file-types/light/wasm.svg",
+    "glyph": "file_types__wasm_190",
+    "codepoint": "U+E0BE",
+    "char": "\ue0be"
+  },
+  {
+    "name": "webpack",
+    "category": "file-types",
+    "path": "file-types/light/webpack.svg",
+    "glyph": "file_types__webpack_191",
+    "codepoint": "U+E0BF",
+    "char": "\ue0bf"
+  },
+  {
+    "name": "word",
+    "category": "file-types",
+    "path": "file-types/light/word.svg",
+    "glyph": "file_types__word_192",
+    "codepoint": "U+E0C0",
+    "char": "\ue0c0"
+  },
+  {
+    "name": "yml",
+    "category": "file-types",
+    "path": "file-types/light/yml.svg",
+    "glyph": "file_types__yml_193",
+    "codepoint": "U+E0C1",
+    "char": "\ue0c1"
+  },
+  {
+    "name": "zig",
+    "category": "file-types",
+    "path": "file-types/light/zig.svg",
+    "glyph": "file_types__zig_194",
+    "codepoint": "U+E0C2",
+    "char": "\ue0c2"
+  },
+  {
+    "name": "zip",
+    "category": "file-types",
+    "path": "file-types/light/zip.svg",
+    "glyph": "file_types__zip_195",
+    "codepoint": "U+E0C3",
+    "char": "\ue0c3"
+  },
+  {
+    "name": "icon_fg",
+    "category": "mascot",
+    "path": "mascot/icon_fg.svg",
+    "glyph": "mascot__icon_fg",
+    "codepoint": "U+E0C4",
+    "char": "\ue0c4"
+  },
+  {
+    "name": "icon_mono",
+    "category": "mascot",
+    "path": "mascot/icon_mono.svg",
+    "glyph": "mascot__icon_mono",
+    "codepoint": "U+E0C5",
+    "char": "\ue0c5"
+  },
+  {
+    "name": "notification_mark",
+    "category": "mascot",
+    "path": "mascot/notification_mark.svg",
+    "glyph": "mascot__notification_mark",
+    "codepoint": "U+E0C6",
+    "char": "\ue0c6"
+  },
+  {
+    "name": "show_app_icon",
+    "category": "mascot",
+    "path": "mascot/show_app_icon.svg",
+    "glyph": "mascot__show_app_icon",
+    "codepoint": "U+E0C7",
+    "char": "\ue0c7"
+  },
+  {
+    "name": "show_figure",
+    "category": "mascot",
+    "path": "mascot/show_figure.svg",
+    "glyph": "mascot__show_figure",
+    "codepoint": "U+E0C8",
+    "char": "\ue0c8"
+  },
+  {
+    "name": "splash",
+    "category": "mascot",
+    "path": "mascot/splash.svg",
+    "glyph": "mascot__splash",
+    "codepoint": "U+E0C9",
+    "char": "\ue0c9"
+  },
+  {
+    "name": "widget_preview",
+    "category": "mascot",
+    "path": "mascot/widget_preview.svg",
+    "glyph": "mascot__widget_preview",
+    "codepoint": "U+E0CA",
+    "char": "\ue0ca"
+  },
+  {
+    "name": "block",
+    "category": "notifications",
+    "path": "notifications/block.svg",
+    "glyph": "notifications__block",
+    "codepoint": "U+E0CB",
+    "char": "\ue0cb"
+  },
+  {
+    "name": "flower",
+    "category": "notifications",
+    "path": "notifications/flower.svg",
+    "glyph": "notifications__flower",
+    "codepoint": "U+E0CC",
+    "char": "\ue0cc"
+  },
+  {
+    "name": "line_acorn",
+    "category": "notifications",
+    "path": "notifications/line_acorn.svg",
+    "glyph": "notifications__line_acorn",
+    "codepoint": "U+E0CD",
+    "char": "\ue0cd"
+  },
+  {
+    "name": "line_bean",
+    "category": "notifications",
+    "path": "notifications/line_bean.svg",
+    "glyph": "notifications__line_bean",
+    "codepoint": "U+E0CE",
+    "char": "\ue0ce"
+  },
+  {
+    "name": "line_drop",
+    "category": "notifications",
+    "path": "notifications/line_drop.svg",
+    "glyph": "notifications__line_drop",
+    "codepoint": "U+E0CF",
+    "char": "\ue0cf"
+  },
+  {
+    "name": "line_flower5",
+    "category": "notifications",
+    "path": "notifications/line_flower5.svg",
+    "glyph": "notifications__line_flower5",
+    "codepoint": "U+E0D0",
+    "char": "\ue0d0"
+  },
+  {
+    "name": "line_leaf",
+    "category": "notifications",
+    "path": "notifications/line_leaf.svg",
+    "glyph": "notifications__line_leaf",
+    "codepoint": "U+E0D1",
+    "char": "\ue0d1"
+  },
+  {
+    "name": "line_stone",
+    "category": "notifications",
+    "path": "notifications/line_stone.svg",
+    "glyph": "notifications__line_stone",
+    "codepoint": "U+E0D2",
+    "char": "\ue0d2"
+  },
+  {
+    "name": "line_tofu",
+    "category": "notifications",
+    "path": "notifications/line_tofu.svg",
+    "glyph": "notifications__line_tofu",
+    "codepoint": "U+E0D3",
+    "char": "\ue0d3"
+  },
+  {
+    "name": "pebble",
+    "category": "notifications",
+    "path": "notifications/pebble.svg",
+    "glyph": "notifications__pebble",
+    "codepoint": "U+E0D4",
+    "char": "\ue0d4"
+  },
+  {
+    "name": "tofu",
+    "category": "notifications",
+    "path": "notifications/tofu.svg",
+    "glyph": "notifications__tofu",
+    "codepoint": "U+E0D5",
+    "char": "\ue0d5"
+  },
+  {
+    "name": "manager_mark",
+    "category": "security",
+    "path": "security/manager_mark.svg",
+    "glyph": "security__manager_mark",
+    "codepoint": "U+E0D6",
+    "char": "\ue0d6"
+  },
+  {
+    "name": "app_icon",
+    "category": "showcase",
+    "path": "showcase/app_icon.svg",
+    "glyph": "showcase__app_icon",
+    "codepoint": "U+E0D7",
+    "char": "\ue0d7"
+  },
+  {
+    "name": "claude_app_icon",
+    "category": "showcase",
+    "path": "showcase/claude_app_icon.svg",
+    "glyph": "showcase__claude_app_icon",
+    "codepoint": "U+E0D8",
+    "char": "\ue0d8"
+  },
+  {
+    "name": "fan_clawd",
+    "category": "showcase",
+    "path": "showcase/fan_clawd.svg",
+    "glyph": "showcase__fan_clawd",
+    "codepoint": "U+E0D9",
+    "char": "\ue0d9"
+  },
+  {
+    "name": "orbit_figma",
+    "category": "showcase",
+    "path": "showcase/orbit_figma.svg",
+    "glyph": "showcase__orbit_figma",
+    "codepoint": "U+E0DA",
+    "char": "\ue0da"
+  },
+  {
+    "name": "venue_garden",
+    "category": "showcase",
+    "path": "showcase/venue_garden.svg",
+    "glyph": "showcase__venue_garden",
+    "codepoint": "U+E0DB",
+    "char": "\ue0db"
+  },
+  {
+    "name": "venue_loft",
+    "category": "showcase",
+    "path": "showcase/venue_loft.svg",
+    "glyph": "showcase__venue_loft",
+    "codepoint": "U+E0DC",
+    "char": "\ue0dc"
+  },
+  {
+    "name": "venue_rooftop",
+    "category": "showcase",
+    "path": "showcase/venue_rooftop.svg",
+    "glyph": "showcase__venue_rooftop",
+    "codepoint": "U+E0DD",
+    "char": "\ue0dd"
+  },
+  {
+    "name": "artifacts",
+    "category": "ui",
+    "path": "ui/artifacts.svg",
+    "glyph": "ui__artifacts",
+    "codepoint": "U+E0DE",
+    "char": "\ue0de"
+  },
+  {
+    "name": "code",
+    "category": "ui",
+    "path": "ui/code.svg",
+    "glyph": "ui__code",
+    "codepoint": "U+E0DF",
+    "char": "\ue0df"
+  },
+  {
+    "name": "edit",
+    "category": "ui",
+    "path": "ui/edit.svg",
+    "glyph": "ui__edit",
+    "codepoint": "U+E0E0",
+    "char": "\ue0e0"
+  },
+  {
+    "name": "file",
+    "category": "ui",
+    "path": "ui/file.svg",
+    "glyph": "ui__file",
+    "codepoint": "U+E0E1",
+    "char": "\ue0e1"
+  },
+  {
+    "name": "globe",
+    "category": "ui",
+    "path": "ui/globe.svg",
+    "glyph": "ui__globe",
+    "codepoint": "U+E0E2",
+    "char": "\ue0e2"
+  },
+  {
+    "name": "ic_other_sign_in",
+    "category": "ui",
+    "path": "ui/ic_other_sign_in.svg",
+    "glyph": "ui__ic_other_sign_in",
+    "codepoint": "U+E0E3",
+    "char": "\ue0e3"
+  },
+  {
+    "name": "ic_passkey",
+    "category": "ui",
+    "path": "ui/ic_passkey.svg",
+    "glyph": "ui__ic_passkey",
+    "codepoint": "U+E0E4",
+    "char": "\ue0e4"
+  },
+  {
+    "name": "logo_dark",
+    "category": "ui",
+    "path": "ui/logo_dark.svg",
+    "glyph": "ui__logo_dark",
+    "codepoint": "U+E0E5",
+    "char": "\ue0e5"
+  },
+  {
+    "name": "microphone",
+    "category": "ui",
+    "path": "ui/microphone.svg",
+    "glyph": "ui__microphone",
+    "codepoint": "U+E0E6",
+    "char": "\ue0e6"
+  },
+  {
+    "name": "microphone_slash",
+    "category": "ui",
+    "path": "ui/microphone_slash.svg",
+    "glyph": "ui__microphone_slash",
+    "codepoint": "U+E0E7",
+    "char": "\ue0e7"
+  },
+  {
+    "name": "pause_filled",
+    "category": "ui",
+    "path": "ui/pause_filled.svg",
+    "glyph": "ui__pause_filled",
+    "codepoint": "U+E0E8",
+    "char": "\ue0e8"
+  },
+  {
+    "name": "play_filled",
+    "category": "ui",
+    "path": "ui/play_filled.svg",
+    "glyph": "ui__play_filled",
+    "codepoint": "U+E0E9",
+    "char": "\ue0e9"
+  },
+  {
+    "name": "scroll",
+    "category": "ui",
+    "path": "ui/scroll.svg",
+    "glyph": "ui__scroll",
+    "codepoint": "U+E0EA",
+    "char": "\ue0ea"
+  },
+  {
+    "name": "shapes",
+    "category": "ui",
+    "path": "ui/shapes.svg",
+    "glyph": "ui__shapes",
+    "codepoint": "U+E0EB",
+    "char": "\ue0eb"
+  },
+  {
+    "name": "stop_filled",
+    "category": "ui",
+    "path": "ui/stop_filled.svg",
+    "glyph": "ui__stop_filled",
+    "codepoint": "U+E0EC",
+    "char": "\ue0ec"
+  },
+  {
+    "name": "ticked_lines",
+    "category": "ui",
+    "path": "ui/ticked_lines.svg",
+    "glyph": "ui__ticked_lines",
+    "codepoint": "U+E0ED",
+    "char": "\ue0ed"
+  },
+  {
+    "name": "user_circle",
+    "category": "ui",
+    "path": "ui/user_circle.svg",
+    "glyph": "ui__user_circle",
+    "codepoint": "U+E0EE",
+    "char": "\ue0ee"
+  },
+  {
+    "name": "voice",
+    "category": "ui",
+    "path": "ui/voice.svg",
+    "glyph": "ui__voice",
+    "codepoint": "U+E0EF",
+    "char": "\ue0ef"
+  }
+]

@@ -1,0 +1,452 @@
+{
+  "standard": "WCAG 2.1 AA",
+  "thresholds": {
+    "normal_text": 4.5,
+    "large_text": 3.0,
+    "non_text_ui": 3.0
+  },
+  "themes": {
+    "light": [
+      {
+        "label": "body text",
+        "fg": "#141413",
+        "bg": "#FAF9F5",
+        "ratio": 17.5,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "h1 / h2 (serif, large)",
+        "fg": "#141413",
+        "bg": "#FAF9F5",
+        "ratio": 17.5,
+        "required": 3.0,
+        "pass": true
+      },
+      {
+        "label": "lede paragraph",
+        "fg": "#444746",
+        "bg": "#FAF9F5",
+        "ratio": 8.92,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "eyebrow (clay as text)",
+        "fg": "#C0502B",
+        "bg": "#FAF9F5",
+        "ratio": 4.51,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "section sub (14px)",
+        "fg": "#727278",
+        "bg": "#FAF9F5",
+        "ratio": 4.54,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "stat label (13px)",
+        "fg": "#727278",
+        "bg": "#FAF9F5",
+        "ratio": 4.54,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "h3 em (15px)",
+        "fg": "#717177",
+        "bg": "#FAF9F5",
+        "ratio": 4.6,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "type token (12px mono)",
+        "fg": "#727278",
+        "bg": "#FAF9F5",
+        "ratio": 4.54,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "type meta (11px mono)",
+        "fg": "#717177",
+        "bg": "#FAF9F5",
+        "ratio": 4.6,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "spacing token (12px mono)",
+        "fg": "#727278",
+        "bg": "#FAF9F5",
+        "ratio": 4.54,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "spacing value (11px mono)",
+        "fg": "#717177",
+        "bg": "#FAF9F5",
+        "ratio": 4.6,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "radius label (11px)",
+        "fg": "#727278",
+        "bg": "#FAF9F5",
+        "ratio": 4.54,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "table header (11px)",
+        "fg": "#727278",
+        "bg": "#FAF9F5",
+        "ratio": 4.54,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "table cell",
+        "fg": "#141413",
+        "bg": "#FAF9F5",
+        "ratio": 17.5,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "footer (12px)",
+        "fg": "#727278",
+        "bg": "#FAF9F5",
+        "ratio": 4.54,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "card title (12px bold)",
+        "fg": "#141413",
+        "bg": "#FFFFFF",
+        "ratio": 18.43,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "card meta (11px mono)",
+        "fg": "#727278",
+        "bg": "#FFFFFF",
+        "ratio": 4.78,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "icon glyph (24px)",
+        "fg": "#141413",
+        "bg": "#FFFFFF",
+        "ratio": 18.43,
+        "required": 3.0,
+        "pass": true
+      },
+      {
+        "label": "icon caption (10px)",
+        "fg": "#727278",
+        "bg": "#FFFFFF",
+        "ratio": 4.78,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "illustration caption (10px)",
+        "fg": "#727278",
+        "bg": "#FFFFFF",
+        "ratio": 4.78,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "font role (12px)",
+        "fg": "#727278",
+        "bg": "#FFFFFF",
+        "ratio": 4.78,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "font card code (11px mono)",
+        "fg": "#717177",
+        "bg": "#FFFFFF",
+        "ratio": 4.85,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "theme toggle label (12px)",
+        "fg": "#141413",
+        "bg": "#FFFFFF",
+        "ratio": 18.43,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "card border",
+        "fg": "#9A8F7F",
+        "bg": "#FAF9F5",
+        "ratio": 3.02,
+        "required": 3.0,
+        "pass": true
+      },
+      {
+        "label": "card border on card",
+        "fg": "#9A8F7F",
+        "bg": "#FFFFFF",
+        "ratio": 3.18,
+        "required": 3.0,
+        "pass": true
+      },
+      {
+        "label": "radius box border",
+        "fg": "#918574",
+        "bg": "#ECEAE7",
+        "ratio": 3.01,
+        "required": 3.0,
+        "pass": true
+      },
+      {
+        "label": "spacing bar (clay)",
+        "fg": "#C0502B",
+        "bg": "#FAF9F5",
+        "ratio": 4.51,
+        "required": 3.0,
+        "pass": true
+      }
+    ],
+    "dark": [
+      {
+        "label": "body text",
+        "fg": "#FAF9F5",
+        "bg": "#141413",
+        "ratio": 17.5,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "h1 / h2 (serif, large)",
+        "fg": "#FAF9F5",
+        "bg": "#141413",
+        "ratio": 17.5,
+        "required": 3.0,
+        "pass": true
+      },
+      {
+        "label": "lede paragraph",
+        "fg": "#D6D4CE",
+        "bg": "#141413",
+        "ratio": 12.44,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "eyebrow (clay as text)",
+        "fg": "#FFA359",
+        "bg": "#141413",
+        "ratio": 9.34,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "section sub (14px)",
+        "fg": "#ADADB1",
+        "bg": "#141413",
+        "ratio": 8.24,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "stat label (13px)",
+        "fg": "#ADADB1",
+        "bg": "#141413",
+        "ratio": 8.24,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "h3 em (15px)",
+        "fg": "#8A8A86",
+        "bg": "#141413",
+        "ratio": 5.32,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "type token (12px mono)",
+        "fg": "#ADADB1",
+        "bg": "#141413",
+        "ratio": 8.24,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "type meta (11px mono)",
+        "fg": "#8A8A86",
+        "bg": "#141413",
+        "ratio": 5.32,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "spacing token (12px mono)",
+        "fg": "#ADADB1",
+        "bg": "#141413",
+        "ratio": 8.24,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "spacing value (11px mono)",
+        "fg": "#8A8A86",
+        "bg": "#141413",
+        "ratio": 5.32,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "radius label (11px)",
+        "fg": "#ADADB1",
+        "bg": "#141413",
+        "ratio": 8.24,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "table header (11px)",
+        "fg": "#ADADB1",
+        "bg": "#141413",
+        "ratio": 8.24,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "table cell",
+        "fg": "#FAF9F5",
+        "bg": "#141413",
+        "ratio": 17.5,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "footer (12px)",
+        "fg": "#ADADB1",
+        "bg": "#141413",
+        "ratio": 8.24,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "card title (12px bold)",
+        "fg": "#FAF9F5",
+        "bg": "#1E1E1C",
+        "ratio": 15.85,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "card meta (11px mono)",
+        "fg": "#ADADB1",
+        "bg": "#1E1E1C",
+        "ratio": 7.47,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "icon glyph (24px)",
+        "fg": "#FAF9F5",
+        "bg": "#1E1E1C",
+        "ratio": 15.85,
+        "required": 3.0,
+        "pass": true
+      },
+      {
+        "label": "icon caption (10px)",
+        "fg": "#ADADB1",
+        "bg": "#1E1E1C",
+        "ratio": 7.47,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "illustration caption (10px)",
+        "fg": "#ADADB1",
+        "bg": "#1E1E1C",
+        "ratio": 7.47,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "font role (12px)",
+        "fg": "#ADADB1",
+        "bg": "#1E1E1C",
+        "ratio": 7.47,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "font card code (11px mono)",
+        "fg": "#8A8A86",
+        "bg": "#1E1E1C",
+        "ratio": 4.82,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "theme toggle label (12px)",
+        "fg": "#FAF9F5",
+        "bg": "#1E1E1C",
+        "ratio": 15.85,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "label": "card border",
+        "fg": "#696964",
+        "bg": "#141413",
+        "ratio": 3.34,
+        "required": 3.0,
+        "pass": true
+      },
+      {
+        "label": "card border on card",
+        "fg": "#696964",
+        "bg": "#1E1E1C",
+        "ratio": 3.03,
+        "required": 3.0,
+        "pass": true
+      },
+      {
+        "label": "radius box border",
+        "fg": "#84847E",
+        "bg": "#3A3A37",
+        "ratio": 3.03,
+        "required": 3.0,
+        "pass": true
+      },
+      {
+        "label": "spacing bar (clay)",
+        "fg": "#FFA359",
+        "bg": "#141413",
+        "ratio": 9.34,
+        "required": 3.0,
+        "pass": true
+      }
+    ]
+  },
+  "failures": [],
+  "summary": {
+    "pairs_checked": 54,
+    "failures": 0,
+    "result": "PASS"
+  }
+}

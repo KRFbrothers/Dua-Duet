@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DuaSmartPillFab — Crisp Wave-Fold Orb Studio (@dua)</title>
+  <style>
+    /* =========================================================================
+     * 100% @dua WARM PAPER-MINIMALIST & BRAND CLAY DESIGN SYSTEM (WCAG 2.1 AA)
+     * Strictly zero green, teal, cyan, or purple anywhere.
+     * ========================================================================= */
+    :root {
+      color-scheme: light;
+      --canvas: #FAF9F5;
+      --surface: #FFFFFF;
+      --card: #ECEAE7;
+      --card-elevated: #ECEAE7;
+      --clay: #D97757;
+      --clay-soft: #F6E3DB;
+      --clay-ink-canvas: #C0502B;
+      --clay-ink-aa: #A8472A;
+      --ember: #FFA359;
+      --ink: #141413;
+      --muted-canvas: #727278;
+      --muted-tinted: #57534E;
+      --hairline: #E3DACC;
+      --border-strong: #9A8F7F;
+      --chrome: rgba(255, 255, 255, 0.93);
+      --chrome-solid: #FFFFFF;
+      --chrome-rim: rgba(255, 255, 255, 0.85);
+      --action-bg: #141413;
+      --action-fg: #FAF9F5;
+      --active-tab-bg: #F6E3DB;
+      --active-tab-fg: #141413;
+      --pill-idle-bg: rgba(255, 255, 255, 0.96);
+      --pill-idle-border: #E3DACC;
+      --pill-idle-ink: #141413;
+      --pill-approval-bg: #D97757;
+      --pill-approval-ink: #141413;
+      --pill-voice-bg: #141413;
+      --pill-voice-ink: #FAF9F5;
+      --phone-bezel: #1B1A18;
+      --shadow-subtle: 0 2px 10px rgba(20, 20, 19, 0.05);
+      --phone-shadow: 0 18px 40px -14px rgba(20, 20, 19, 0.16);
+    }
+
+    body.dark {
+      color-scheme: dark;
+      --canvas: #141413;
+      --surface: #1E1E1C;
+      --card: #1E1E1C;
+      --card-elevated: #262624;
+      --clay: #FFA359;
+      --clay-soft: #362219;
+      --clay-ink-canvas: #FFA359;
+      --clay-ink-aa: #FFA359;
+      --ember: #FFA359;
+      --ink: #FAF9F5;
+      --muted-canvas: #ADADB1;
+      --muted-tinted: #ADADB1;
+      --hairline: #696964;
+      --border-strong: #8A8882;
+      --chrome: rgba(30, 30, 28, 0.92);
+      --chrome-solid: #1E1E1C;
+      --chrome-rim: rgba(250, 249, 245, 0.08);
+      --action-bg: #FAF9F5;
+      --action-fg: #141413;
+      --active-tab-bg: #362219;
+      --active-tab-fg: #FFA359;
+      --pill-idle-bg: #1E1E1C;
+      --pill-idle-border: #696964;
+      --pill-idle-ink: #FAF9F5;
+      --pill-approval-bg: #FFA359;
+      --pill-approval-ink: #141413;
+      --pill-voice-bg: #FAF9F5;
+      --pill-voice-ink: #141413;
+      --phone-bezel: #0B0B0A;
+      --shadow-subtle: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --phone-shadow: 0 24px 52px -14px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(250, 249, 245, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 220ms ease, color 220ms ease;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+    button:focus-visible {
+      outline: 2px solid var(--clay-ink-aa);
+      outline-offset: 2px;
+    }
+
+    .serif { font-family: Georgia, 'Times New Roman', serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .tactile {
+      transition: transform 140ms cubic-bezier(0.22, 1.3, 0.36, 1),
+                  background-color 180ms ease,
+                  border-color 180ms ease,
+                  color 180ms ease;
+    }
+    .tactile:active { transform: scale(0.95); }
+    body.reduce-motion .tactile:active { transform: none; }
+
+    /* =========================================================================
+     * 1. STICKY FROSTED STUDIO HEADER
+     * ========================================================================= */
+    .header-shell {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 12px 16px 8px;
+      background: linear-gradient(to bottom, var(--canvas) 78%, transparent);
+    }
+
+    .studio-header {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      background: var(--chrome);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-subtle), inset 0 1px 0 var(--chrome-rim);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding-left: 4px;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--clay);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .brand-badge {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: var(--clay-soft);
+      color: var(--clay-ink-aa);
+      border: 1px solid var(--hairline);
+      white-space: nowrap;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-toggle {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill-toggle .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--muted-canvas);
+    }
+    .pill-toggle.active {
+      border-color: var(--clay-ink-aa);
+      background: var(--clay-soft);
+      color: var(--clay-ink-aa);
+    }
+    .pill-toggle.active .dot { background: var(--clay-ink-aa); }
+
+    /* =========================================================================
+     * 2. MAIN WORKSPACE
+     * ========================================================================= */
+    .workspace {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 16px 64px;
+      display: grid;
+      grid-template-columns: 396px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* =========================================================================
+     * 3. 375px ANDROID PHONE MOCKUP
+     * ========================================================================= */
+    .phone-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .phone-meta {
+      width: 375px;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--muted-canvas);
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 375px;
+      max-width: 100%;
+      height: 750px;
+      border-radius: 44px;
+      background: var(--canvas);
+      border: 9px solid var(--phone-bezel);
+      box-shadow: var(--phone-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 220ms ease;
+    }
+
+    .phone-punch {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #060606;
+      z-index: 30;
+    }
+
+    .phone-status {
+      height: 36px;
+      padding: 10px 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    /* DuaTopBar with Dua | Manager Mode Switch */
+    .dua-topbar {
+      height: 62px;
+      padding: 4px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 22;
+      overflow: visible;
+    }
+
+    .top-menu-orb {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+      background: var(--chrome);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-subtle), inset 0 1px 0 var(--chrome-rim);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .topbar-center-slot {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      overflow: visible;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 9999px;
+      background: var(--card);
+      border: 1px solid var(--hairline);
+    }
+    .mode-switch-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted-tinted);
+    }
+    .mode-switch-btn.active {
+      background: var(--chrome-solid);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(20, 20, 19, 0.08);
+    }
+
+    .top-avatar-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+      background: var(--clay-soft);
+      color: var(--clay-ink-aa);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Inline Phone Toast */
+    .phone-toast {
+      position: absolute;
+      top: 104px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: var(--action-bg);
+      color: var(--action-fg);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 40;
+      transition: opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .phone-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Scrollable Home Feed */
+    .phone-feed {
+      flex: 1;
+      padding: 10px 16px 172px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .phone-feed::-webkit-scrollbar { display: none; }
+
+    .feed-greeting {
+      margin: 4px 2px 2px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 27px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .brief-card {
+      background: var(--card-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .brief-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--clay-ink-aa);
+    }
+    .brief-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .brief-body {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--muted-tinted);
+    }
+
+    /* 10px-radius Brand Clay Primary CTA */
+    .btn-clay-cta {
+      position: relative;
+      align-self: flex-start;
+      height: 38px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 10px;
+      background: var(--clay);
+      color: #141413;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .user-pill {
+      align-self: flex-end;
+      max-width: 86%;
+      background: var(--clay-soft);
+      color: var(--ink);
+      padding: 10px 15px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .agent-card {
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .agent-status-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 4px 10px 4px 8px;
+      border-radius: 9999px;
+      border: 1px solid var(--hairline);
+      background: var(--chrome);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--clay-ink-aa);
+    }
+    .agent-status-btn .s-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--clay-ink-aa);
+    }
+    .agent-chevron { transition: transform 180ms ease; }
+    .agent-status-btn.open .agent-chevron { transform: rotate(180deg); }
+
+    .agent-trace {
+      display: none;
+      margin: 2px 0 2px 8px;
+      padding-left: 10px;
+      border-left: 1px solid var(--border-strong);
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11.5px;
+      color: var(--muted-tinted);
+    }
+    .agent-trace.open { display: flex; }
+
+    .hitl-card {
+      background: var(--card-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hitl-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .btn-hitl-approve {
+      position: relative;
+      flex: 1;
+      height: 38px;
+      border: none;
+      border-radius: 10px;
+      background: var(--clay);
+      color: #141413;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .btn-hitl-deny {
+      position: relative;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+     * DuaSmartPillFab — EXACT @dua CAPSULE & FLOATING ORB
+     * ========================================================================= */
+    .fab-above-dock-slot {
+      position: absolute;
+      right: 16px;
+      bottom: 84px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .fab-above-dock-slot.hidden-slot { display: none; }
+
+    .dua-smart-pill-fab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 48px;
+      min-height: 48px;
+      padding: 5px 15px 5px 6px;
+      gap: 9px;
+      border-radius: 9999px;
+      border: 1px solid var(--pill-idle-border);
+      background: var(--pill-idle-bg);
+      color: var(--pill-idle-ink);
+      box-shadow: var(--shadow-subtle), inset 0 1px 0 var(--chrome-rim);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      touch-action: pan-y;
+      user-select: none;
+      overflow: visible;
+      transition: padding 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 200ms ease,
+                  border-color 200ms ease,
+                  color 200ms ease,
+                  transform 150ms cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+    .dua-smart-pill-fab.is-pressed { transform: scale(0.93); }
+    body.reduce-motion .dua-smart-pill-fab { transition: none; }
+    body.reduce-motion .dua-smart-pill-fab.is-pressed { transform: none; }
+
+    .dua-smart-pill-fab[data-state="approval"]:not(.is-collapsed) {
+      background: var(--pill-approval-bg);
+      border-color: transparent;
+      color: var(--pill-approval-ink);
+    }
+    .dua-smart-pill-fab[data-state="voice"]:not(.is-collapsed) {
+      background: var(--pill-voice-bg);
+      border-color: transparent;
+      color: var(--pill-voice-ink);
+    }
+
+    .dua-smart-pill-fab.is-collapsed {
+      padding: 0;
+      gap: 0;
+      background: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    .fab-orb-holder {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  height 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.reduce-motion .fab-orb-holder { transition: none; }
+    .dua-smart-pill-fab.is-collapsed .fab-orb-holder {
+      width: 66px;
+      height: 66px;
+    }
+    #fabOrbCanvas {
+      display: block;
+      pointer-events: none;
+    }
+
+    .fab-label-wrap {
+      overflow: hidden;
+      max-width: 140px;
+      opacity: 1;
+      transition: max-width 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+    }
+    body.reduce-motion .fab-label-wrap { transition: none; }
+    .dua-smart-pill-fab.is-collapsed .fab-label-wrap {
+      max-width: 0;
+      opacity: 0;
+    }
+
+    .fab-label-text {
+      display: inline-block;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    /* Warm Clay Shimmer Sweep on Thinking Label */
+    .dua-smart-pill-fab[data-state="thinking"]:not(.is-collapsed) .fab-label-text {
+      background: linear-gradient(90deg, var(--muted-tinted) 18%, var(--clay-ink-aa) 50%, var(--muted-tinted) 82%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: claySweep 1.9s ease-in-out infinite;
+    }
+    body.reduce-motion .dua-smart-pill-fab[data-state="thinking"]:not(.is-collapsed) .fab-label-text {
+      background: none;
+      color: var(--muted-tinted);
+      animation: none;
+    }
+    @keyframes claySweep {
+      0% { background-position: 120% 0; }
+      100% { background-position: -120% 0; }
+    }
+
+    /* Floating Capsule Bottom Dock */
+    .bottom-dock {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 20;
+    }
+    .dock-capsule {
+      flex: 1;
+      height: 54px;
+      padding: 4px;
+      border-radius: 9999px;
+      background: var(--chrome);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-subtle), inset 0 1px 0 var(--chrome-rim);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+    }
+    .dock-tab {
+      position: relative;
+      height: 44px;
+      border: none;
+      background: transparent;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted-tinted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dock-tab.active {
+      background: var(--active-tab-bg);
+      color: var(--active-tab-fg);
+    }
+
+    .phone-gesture {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 108px;
+      height: 4px;
+      border-radius: 9999px;
+      background: var(--ink);
+      opacity: 0.20;
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+     * 4. RIGHT PANEL: STUDIO INSPECTOR
+     * ========================================================================= */
+    .inspector-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .studio-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 24px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-subtle);
+      transition: background-color 220ms ease, border-color 220ms ease;
+    }
+
+    .eyebrow {
+      font-family: ui-monospace, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted-canvas);
+    }
+
+    .zoom-grid {
+      display: grid;
+      grid-template-columns: 204px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .zoom-stage {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 170ms cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+    .zoom-stage.pressed { transform: scale(0.92); }
+    body.reduce-motion .zoom-stage,
+    body.reduce-motion .zoom-stage.pressed { transition: none; transform: none; }
+
+    /* Live Morph Meter */
+    .morph-meter-wrap {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .morph-meter-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      color: var(--muted-canvas);
+    }
+    .morph-meter-track {
+      height: 5px;
+      border-radius: 9999px;
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      overflow: hidden;
+    }
+    .morph-meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 9999px;
+      background: var(--clay);
+    }
+
+    .state-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .state-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--hairline);
+      background: var(--card);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .state-btn.active {
+      border-color: var(--clay-ink-aa);
+      background: var(--clay-soft);
+      color: var(--clay-ink-aa);
+    }
+    .state-speed {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      opacity: 0.78;
+    }
+
+    .ctrl-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ctrl-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .seg-bar {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 9999px;
+      background: var(--card);
+      border: 1px solid var(--hairline);
+    }
+    .seg-btn {
+      position: relative;
+      border: none;
+      background: transparent;
+      min-height: 30px;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted-tinted);
+      white-space: nowrap;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 6px;
+      border-radius: 9999px;
+      background: var(--card);
+      border: 1px solid var(--hairline);
+    }
+    .step-btn {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-val {
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      min-width: 84px;
+      text-align: center;
+    }
+
+    /* Compact WCAG 2.1 AA Swatch Strip */
+    .swatch-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .sw-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 9999px;
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      font-family: ui-monospace, monospace;
+      font-size: 10.5px;
+      color: var(--ink);
+    }
+    .sw-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    /* Live Interaction Log */
+    .log-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .log-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--card);
+      font-size: 12px;
+    }
+    .log-msg { color: var(--ink); font-weight: 600; }
+    .log-time {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      color: var(--muted-tinted);
+      flex-shrink: 0;
+    }
+
+    /* 48dp Hitboxes Debugger Overlay */
+    body.show-hitboxes .dua-smart-pill-fab::after,
+    body.show-hitboxes .top-menu-orb::after,
+    body.show-hitboxes .top-avatar-btn::after,
+    body.show-hitboxes .dock-tab::after,
+    body.show-hitboxes .btn-clay-cta::after,
+    body.show-hitboxes .btn-hitl-approve::after,
+    body.show-hitboxes .btn-hitl-deny::after,
+    body.show-hitboxes .agent-status-btn::after,
+    body.show-hitboxes .pill-toggle::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      min-width: 48px;
+      min-height: 48px;
+      width: max(100%, 48px);
+      height: max(100%, 48px);
+      transform: translate(-50%, -50%);
+      border: 1.5px dashed var(--clay-ink-aa);
+      border-radius: 10px;
+      background: rgba(217, 119, 87, 0.08);
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; justify-items: center; }
+      .inspector-col { width: 100%; max-width: 640px; }
+    }
+    @media (max-width: 580px) {
+      .zoom-grid { grid-template-columns: 1fr; }
+      .studio-header { border-radius: 22px; }
+      .phone-frame { height: 690px; border-radius: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="a11yLive" class="sr-only" aria-live="polite"></div>
+
+  <!-- 1. STICKY FROSTED STUDIO HEADER -->
+  <div class="header-shell">
+    <header class="studio-header" role="banner">
+      <div class="brand-lockup">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1 class="brand-title">DuaSmartPillFab — Crisp Wave-Fold Orb Studio</h1>
+        <span class="brand-badge">@dua · 180-Dot</span>
+      </div>
+
+      <div class="header-controls">
+        <button id="btnTheme" class="pill-toggle tactile" type="button" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="themeLabel">Warm Paper</span>
+        </button>
+        <button id="btnReduce" class="pill-toggle tactile" type="button" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Reduced Motion</span>
+        </button>
+        <button id="btnHitboxes" class="pill-toggle tactile" type="button" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span>
+          <span>48dp Hitboxes</span>
+        </button>
+        <button id="btnMicSim" class="pill-toggle tactile" type="button" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Live Mic Sim</span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <!-- 2. MAIN WORKSPACE -->
+  <main class="workspace">
+
+    <!-- LEFT: 375px ANDROID PHONE MOCKUP -->
+    <section class="phone-col" aria-label="Dua-Android-UI Phone Mockup">
+      <div class="phone-meta">
+        <span id="scrollMeta">scrollOffset: 0px · Expanded</span>
+        <span>375 × 750dp</span>
+      </div>
+
+      <div class="phone-frame">
+        <div class="phone-punch" aria-hidden="true"></div>
+        <div class="phone-status" aria-hidden="true">
+          <span>2:22</span>
+          <span>5G · 96%</span>
+        </div>
+
+        <!-- DuaTopBar with Dua | Manager mode switch -->
+        <header class="dua-topbar">
+          <button class="top-menu-orb tactile" type="button" aria-label="Open menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M4 7h16M4 12h11M4 17h14"/>
+            </svg>
+          </button>
+
+          <div id="topbarCenterSlot" class="topbar-center-slot">
+            <div id="topbarModeSwitch" class="mode-switch" role="group" aria-label="Workspace mode">
+              <button class="mode-switch-btn active tactile" data-mode="Dua" type="button">Dua</button>
+              <button class="mode-switch-btn tactile" data-mode="Manager" type="button">Manager</button>
+            </div>
+          </div>
+
+          <button class="top-avatar-btn tactile" type="button" aria-label="Profile F">F</button>
+        </header>
+
+        <div id="phoneToast" class="phone-toast" role="status" aria-live="polite"></div>
+
+        <!-- Scrollable Home Feed -->
+        <div id="phoneFeed" class="phone-feed">
+          <h2 class="feed-greeting">Good afternoon, Fareed</h2>
+
+          <div class="brief-card">
+            <span class="brief-eyebrow">Morning Brief · Fri 18 Dec</span>
+            <h3 class="brief-title">Cloud Run &amp; PR #189 Ready</h3>
+            <p class="brief-body">Scroll past 48px to auto-collapse <span class="mono" style="font-size:11.5px;">DuaSmartPillFab</span> into the 66dp floating orb. Hold 450ms for Voice.</p>
+            <button id="btnStartDay" class="btn-clay-cta tactile" type="button">Start my day</button>
+          </div>
+
+          <div class="user-pill">Merge Sphere ↔ 3D Wave Fold with anti-blur optics</div>
+
+          <div class="agent-card">
+            <button id="agentStatusBtn" class="agent-status-btn tactile" type="button" aria-expanded="false">
+              <span class="s-dot" aria-hidden="true"></span>
+              <span>Thought for 4.2s</span>
+              <svg class="agent-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+            <div id="agentTrace" class="agent-trace">
+              <span>1. Built 180-dot (15×12) lattice tilted 20° with in-place Z-sort</span>
+              <span>2. Placed Fresnel rim &amp; bottom caustic under dots — zero milky veil</span>
+              <span>3. Verified 1:1 native DPR backing buffer &amp; WCAG 2.1 AA tokens</span>
+            </div>
+            <p class="brief-body" style="color:var(--ink);">Dots now smoothly morph between a crisp 3D sphere and a twisting sinusoidal wave fold inside deeper Brand Clay glass.</p>
+          </div>
+
+          <div class="hitl-card">
+            <span class="brief-eyebrow">Human-in-the-loop</span>
+            <h3 class="brief-title">Deploy Dua API v2.4 to Cloud Run?</h3>
+            <p class="brief-body">All unit tests and Android lint checks are green. Confirm to promote revision.</p>
+            <div class="hitl-row">
+              <button id="btnHitlApprove" class="btn-hitl-approve tactile" type="button">Approve</button>
+              <button id="btnHitlDeny" class="btn-hitl-deny tactile" type="button">Deny</button>
+            </div>
+          </div>
+
+          <div class="agent-card">
+            <span class="brief-eyebrow">Space · Synced</span>
+            <p class="brief-body">DuaSmartPillFab.kt, Color.kt, and TeamilyTokens.kt are aligned on @dua Warm Paper &amp; Brand Clay.</p>
+          </div>
+        </div>
+
+        <!-- DuaSmartPillFab Slot -->
+        <div id="fabAboveDockSlot" class="fab-above-dock-slot">
+          <button
+            id="duaSmartPillFab"
+            class="dua-smart-pill-fab"
+            data-state="idle"
+            type="button"
+            aria-label="Dua assistant: Ask Dua. Tap or Enter to open; hold 450ms or Shift+Enter for Voice."
+          >
+            <span class="fab-orb-holder">
+              <canvas id="fabOrbCanvas" aria-hidden="true"></canvas>
+            </span>
+            <span class="fab-label-wrap">
+              <span id="fabLabelText" class="fab-label-text">Ask Dua</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Floating Capsule Bottom Dock -->
+        <nav class="bottom-dock" aria-label="Home bottom navigation">
+          <div class="dock-capsule">
+            <button class="dock-tab active tactile" type="button">Chat</button>
+            <button class="dock-tab tactile" type="button">Tasks</button>
+            <button class="dock-tab tactile" type="button">Space</button>
+          </div>
+        </nav>
+
+        <div class="phone-gesture" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT: STUDIO INSPECTOR -->
+    <aside class="inspector-col" aria-label="Studio Inspector">
+
+      <!-- 3x Retina Zoom + Live Morph Meter + 4-State Buttons -->
+      <section class="studio-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span class="eyebrow">3× Retina Zoom (190px) · Hover to Tilt</span>
+          <span id="phaseReadout" class="mono" style="font-size:11px;color:var(--muted-canvas);">phase: 0.55 rad</span>
+        </div>
+
+        <div class="zoom-grid">
+          <div>
+            <div id="zoomStage" class="zoom-stage" title="Hover to tilt · Click to cycle state">
+              <canvas id="zoomOrbCanvas" aria-label="3x Retina 180-Dot Wave-Fold Orb"></canvas>
+            </div>
+            <div class="morph-meter-wrap">
+              <div class="morph-meter-labels">
+                <span>Sphere</span>
+                <span id="morphPctLabel">0%</span>
+                <span>Wave Fold</span>
+              </div>
+              <div class="morph-meter-track">
+                <div id="morphMeterFill" class="morph-meter-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="state-grid" role="group" aria-label="Orb State">
+            <button class="state-btn active tactile" data-state="idle" type="button">
+              <span>Idle</span><span class="state-speed">0.72</span>
+            </button>
+            <button class="state-btn tactile" data-state="thinking" type="button">
+              <span>Thinking</span><span class="state-speed">1.85</span>
+            </button>
+            <button class="state-btn tactile" data-state="approval" type="button">
+              <span>Approval</span><span class="state-speed">1.05</span>
+            </button>
+            <button class="state-btn tactile" data-state="voice" type="button">
+              <span>Voice</span><span class="state-speed">1.45</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Controls Card -->
+      <section class="studio-card">
+        <span class="eyebrow">Morph &amp; SmartPillFab Controls</span>
+        <div class="ctrl-stack">
+          <div class="ctrl-row">
+            <span class="ctrl-label">Morph Mode</span>
+            <div class="seg-bar" role="group" aria-label="Morph Mode">
+              <button class="seg-btn active tactile" data-morph="auto" type="button">Auto Loop</button>
+              <button class="seg-btn tactile" data-morph="sphere" type="button">Sphere</button>
+              <button class="seg-btn tactile" data-morph="wave" type="button">Wave Fold</button>
+            </div>
+          </div>
+
+          <div class="ctrl-row">
+            <span class="ctrl-label">FAB Form</span>
+            <div class="seg-bar" role="group" aria-label="FAB Form">
+              <button class="seg-btn active tactile" data-form="auto" type="button">Auto Scroll</button>
+              <button class="seg-btn tactile" data-form="pill" type="button">Expanded</button>
+              <button class="seg-btn tactile" data-form="orb" type="button">Collapsed</button>
+            </div>
+          </div>
+
+          <div class="ctrl-row">
+            <span class="ctrl-label">Placement</span>
+            <div class="seg-bar" role="group" aria-label="FAB Placement">
+              <button class="seg-btn active tactile" data-place="dock" type="button">Above Dock</button>
+              <button class="seg-btn tactile" data-place="topbar" type="button">TopBar Center</button>
+            </div>
+          </div>
+
+          <div class="ctrl-row">
+            <span class="ctrl-label">Pending Approvals</span>
+            <div class="stepper" role="group" aria-label="Pending Approvals Count">
+              <button id="btnStepDec" class="step-btn tactile" type="button" aria-label="Decrease approvals">−</button>
+              <span id="stepValLabel" class="step-val">1 Approval</span>
+              <button id="btnStepInc" class="step-btn tactile" type="button" aria-label="Increase approvals">+</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compact @dua WCAG 2.1 AA Swatch Strip -->
+      <section class="studio-card">
+        <span class="eyebrow">@dua WCAG 2.1 AA Swatch Strip</span>
+        <div id="swatchStrip" class="swatch-strip"></div>
+      </section>
+
+      <!-- Live Interaction Log -->
+      <section class="studio-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span class="eyebrow">Live Interaction Log</span>
+          <button id="btnClearLog" class="pill-toggle tactile" type="button" style="min-height:26px;padding:2px 10px;font-size:11px;">Clear</button>
+        </div>
+        <div id="logList" class="log-list" aria-live="polite"></div>
+      </section>
+
+    </aside>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    function boot() {
+      /* =====================================================================
+       * 1. 180-DOT (15 x 12) STAGGERED LATTICE + IN-PLACE Z-SORT
+       * ===================================================================== */
+      var TWO_PI = Math.PI * 2;
+      var WRAP_LIMIT = TWO_PI * 100;
+      var LONG_PRESS_MS = 450;
+      var TILT_Z = 20 * (Math.PI / 180);
+      var COS_TILT = Math.cos(TILT_Z);
+      var SIN_TILT = Math.sin(TILT_Z);
+
+      var STRANDS = 15;
+      var PTS_PER_STRAND = 12;
+      var DOT_COUNT = STRANDS * PTS_PER_STRAND; // 180
+
+      var baseU = new Float32Array(DOT_COUNT);
+      var baseV = new Float32Array(DOT_COUNT);
+      var baseCosL = new Float32Array(DOT_COUNT);
+      var baseX = new Float32Array(DOT_COUNT);
+      var baseY = new Float32Array(DOT_COUNT);
+      var baseZ = new Float32Array(DOT_COUNT);
+      var projX = new Float32Array(DOT_COUNT);
+      var projY = new Float32Array(DOT_COUNT);
+      var projZ = new Float32Array(DOT_COUNT);
+      var sortIdx = new Int16Array(DOT_COUNT);
+
+      (function buildLattice() {
+        var idx = 0;
+        for (var s = 0; s < STRANDS; s++) {
+          var uBase = (s / STRANDS) * TWO_PI;
+          for (var p = 0; p < PTS_PER_STRAND; p++) {
+            var frac = (p + 0.5) / PTS_PER_STRAND;
+            var v = frac * 2 - 1; // -1..+1
+            var lat = v * (72 * Math.PI / 180);
+            var cosL = Math.cos(lat);
+            var sinL = Math.sin(lat);
+            var u = uBase + (p % 2) * (Math.PI / STRANDS);
+            baseU[idx] = u;
+            baseV[idx] = v;
+            baseCosL[idx] = cosL;
+            baseX[idx] = Math.cos(u) * cosL;
+            baseY[idx] = sinL;
+            baseZ[idx] = Math.sin(u) * cosL;
+            sortIdx[idx] = idx;
+            idx++;
+          }
+        }
+      })();
+
+      function smoothstep(e0, e1, x) {
+        var t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+        return t * t * (3 - 2 * t);
+      }
+
+      function insertionSortByZ() {
+        for (var i = 1; i < DOT_COUNT; i++) {
+          var key = sortIdx[i];
+          var kz = projZ[key];
+          var j = i - 1;
+          while (j >= 0 && projZ[sortIdx[j]] > kz) {
+            sortIdx[j + 1] = sortIdx[j];
+            j--;
+          }
+          sortIdx[j + 1] = key;
+        }
+      }
+
+      function rgba(c, a) {
+        return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a.toFixed(3) + ')';
+      }
+
+      function mixRgb(a, b, t) {
+        return [
+          Math.round(a[0] + (b[0] - a[0]) * t),
+          Math.round(a[1] + (b[1] - a[1]) * t),
+          Math.round(a[2] + (b[2] - a[2]) * t),
+        ];
+      }
+
+      /* =====================================================================
+       * 2. @dua HIGH-CONTRAST GLASS COLORS (ZERO TEAL / GREEN / PURPLE)
+       * ===================================================================== */
+      function getOrbColors(dark) {
+        var ivory = [250, 249, 245];
+        var dotFront = [255, 252, 247]; // #FFFCF7
+        var dotBack = [255, 206, 174];  // warm apricot
+        if (dark) {
+          return {
+            deepCore: [154, 66, 36],       // #9A4224
+            primaryGlass: [229, 126, 72],  // #E57E48
+            luminousHighlight: [255, 163, 89], // #FFA359
+            caustic: ivory,
+            dotFront: dotFront,
+            dotBack: dotBack,
+            approvalAccent: [255, 163, 89],
+            ringColor: [255, 163, 89],
+            pillSepRing: [20, 20, 19],     // #141413
+            badgeBorder: [20, 20, 19],
+          };
+        }
+        return {
+          deepCore: [184, 78, 44],         // #B84E2C
+          primaryGlass: [217, 119, 87],    // #D97757
+          luminousHighlight: [243, 162, 123], // #F3A27B
+          caustic: ivory,
+          dotFront: dotFront,
+          dotBack: dotBack,
+          approvalAccent: [168, 71, 42],   // #A8472A
+          ringColor: [168, 71, 42],
+          pillSepRing: [250, 249, 245],    // #FAF9F5
+          badgeBorder: [250, 249, 245],
+        };
+      }
+
+      /* =====================================================================
+       * 3. CACHED GRADIENTS + CRISP ANTI-BLUR WAVE-FOLD ORB RENDERER
+       * ===================================================================== */
+      var gradCache = new WeakMap();
+      function getCachedGrads(ctx, size, dark, showHalo, orbR, c) {
+        var key = size + '_' + (dark ? 1 : 0) + '_' + (showHalo ? 1 : 0);
+        var entry = gradCache.get(ctx);
+        if (entry && entry.key === key) return entry;
+
+        var cx = size * 0.5;
+        var cy = size * 0.5;
+
+        var baseG = ctx.createLinearGradient(cx - orbR * 0.86, cy + orbR * 0.80, cx + orbR * 0.86, cy - orbR * 0.84);
+        baseG.addColorStop(0.0, rgba(c.deepCore, 1));
+        baseG.addColorStop(0.54, rgba(c.primaryGlass, 1));
+        baseG.addColorStop(1.0, rgba(c.luminousHighlight, 1));
+
+        // Tight inner Fresnel rim (0.82 -> 1.0) drawn UNDER dots
+        var fresnel = ctx.createRadialGradient(cx, cy, orbR * 0.82, cx, cy, orbR);
+        fresnel.addColorStop(0.0, rgba(c.caustic, 0));
+        fresnel.addColorStop(0.65, rgba(c.caustic, 0.16));
+        fresnel.addColorStop(1.0, rgba(c.caustic, 0.42));
+
+        // Subtle bottom caustic crescent drawn UNDER dots
+        var caustic = ctx.createRadialGradient(cx, cy + orbR * 0.96, 0, cx, cy + orbR * 0.96, orbR * 0.42);
+        caustic.addColorStop(0.0, rgba(c.caustic, 0.34));
+        caustic.addColorStop(0.55, rgba(c.caustic, 0.08));
+        caustic.addColorStop(1.0, rgba(c.caustic, 0));
+
+        // Subtle -16 deg top-left studio softbox reflection
+        var sb = ctx.createRadialGradient(0, 0, 0, 0, 0, orbR * 0.24);
+        sb.addColorStop(0.0, rgba(c.caustic, 0.60));
+        sb.addColorStop(0.55, rgba(c.caustic, 0.12));
+        sb.addColorStop(1.0, rgba(c.caustic, 0));
+
+        var rimG = ctx.createLinearGradient(cx - orbR, cy - orbR, cx + orbR, cy + orbR);
+        rimG.addColorStop(0.0, rgba(c.caustic, 0.90));
+        rimG.addColorStop(0.45, rgba(c.luminousHighlight, 0.44));
+        rimG.addColorStop(1.0, rgba(c.caustic, 0.84));
+
+        entry = { key: key, baseG: baseG, fresnel: fresnel, caustic: caustic, sb: sb, rimG: rimG };
+        gradCache.set(ctx, entry);
+        return entry;
+      }
+
+      function drawOrb(ctx, size, weights, opts) {
+        var c = getOrbColors(opts.dark);
+        var cx = size * 0.5;
+        var cy = size * 0.5;
+        var showHalo = opts.showAmbientHalo;
+        var orbR = size * (showHalo ? 0.34 : 0.42);
+        var gCache = getCachedGrads(ctx, size, opts.dark, showHalo, orbR, c);
+        var phase = opts.phase;
+        var foldW = opts.foldW;
+        var aW = weights.approval;
+        var vW = weights.voice;
+        var tW = weights.thinking;
+        var holdP = opts.holdProgress || 0;
+        var micRms = opts.micRms || 0;
+        var reduced = opts.reduceMotion;
+
+        ctx.clearRect(0, 0, size, size);
+
+        // 1. Unclipped Ambient Halo
+        if (showHalo) {
+          var haloPulse = reduced ? 1 : 1 + (0.03 + vW * micRms * 0.04) * Math.sin(phase * 2.0);
+          var hR = orbR * 1.34 * haloPulse;
+          var hG = ctx.createRadialGradient(cx, cy, orbR * 0.78, cx, cy, hR);
+          var baseA = opts.dark ? 0.30 : 0.18;
+          hG.addColorStop(0.0, rgba(c.primaryGlass, baseA));
+          hG.addColorStop(0.60, rgba(c.luminousHighlight, baseA * 0.25));
+          hG.addColorStop(1.0, rgba(c.luminousHighlight, 0));
+          ctx.fillStyle = hG;
+          ctx.beginPath();
+          ctx.arc(cx, cy, hR, 0, TWO_PI);
+          ctx.fill();
+        }
+
+        // 2. Voice Breathing Outer Pulse Ring
+        if (vW > 0.01) {
+          var rPulse = reduced ? 0.4 : (Math.sin(phase * 3.0) + 1) * 0.5;
+          var vExp = showHalo ? 1.12 + rPulse * (0.12 + micRms * 0.08) : 1.05 + rPulse * 0.05;
+          ctx.save();
+          ctx.strokeStyle = rgba(c.luminousHighlight, 0.78 * (1 - rPulse * 0.42) * vW);
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(cx, cy, orbR * vExp, 0, TWO_PI);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 3. Clipped Crystal-Clear Sphere Interior
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, orbR, 0, TWO_PI);
+        ctx.clip();
+
+        ctx.fillStyle = gCache.baseG;
+        ctx.fillRect(cx - orbR, cy - orbR, orbR * 2, orbR * 2);
+
+        // Fresnel rim + bottom caustic drawn UNDER dots (zero milky veil over dots)
+        ctx.fillStyle = gCache.fresnel;
+        ctx.fillRect(cx - orbR, cy - orbR, orbR * 2, orbR * 2);
+        ctx.fillStyle = gCache.caustic;
+        ctx.fillRect(cx - orbR, cy - orbR, orbR * 2, orbR * 2);
+
+        // 4. 180 Crisp Pinpoints — Continuous Sphere <-> 3D Wave Fold Morph
+        var yaw = phase + (opts.tiltX || 0) * 0.55;
+        var pitch = 0.34 + (reduced ? 0 : tW * 0.14 * Math.sin(phase * 1.6)) + (opts.tiltY || 0) * 0.55;
+        var cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+        var cosX = Math.cos(pitch), sinX = Math.sin(pitch);
+
+        var sphereScale = orbR * 0.54;
+        var sphereW = 1 - foldW;
+        var rmsScale = reduced ? 1 : 1 + vW * (0.04 + micRms * 0.09) * Math.sin(phase * 3.2);
+
+        for (var i = 0; i < DOT_COUNT; i++) {
+          var idx = sortIdx[i];
+          var u = baseU[idx];
+          var v = baseV[idx];
+          var cosL = baseCosL[idx];
+
+          // Pose A: Clean 3D Sphere (extent = 0.54r)
+          var sx = baseX[idx];
+          var sy = baseY[idx];
+          var sz = baseZ[idx];
+
+          // Pose B: Graceful Twisting 3D Sinusoidal Wave Fold (clamped <= 0.62r)
+          var twist = v * 2.15 + phase * 0.85;
+          var pinch = 0.28 + 0.68 * Math.abs(Math.sin(v * Math.PI * 0.82));
+          var fx = (Math.cos(u + twist) * pinch * 0.96 + 0.14 * Math.sin(v * 3.0 + phase)) * 1.06;
+          var fy = (v * 0.86 + 0.12 * Math.cos(u * 2.0 - phase) * cosL) * 1.06;
+          var fz = (Math.sin(u + twist) * pinch * 0.82) * 1.06;
+
+          var px = (sx * sphereW + fx * foldW) * rmsScale;
+          var py = (sy * sphereW + fy * foldW) * rmsScale;
+          var pz = (sz * sphereW + fz * foldW) * rmsScale;
+
+          // Rotate Y -> X -> 20 deg Z-tilt
+          var x1 = px * cosY - pz * sinY;
+          var z1 = px * sinY + pz * cosY;
+          var y2 = py * cosX - z1 * sinX;
+          var z2 = py * sinX + z1 * cosX;
+          var x3 = x1 * COS_TILT - y2 * SIN_TILT;
+          var y3 = x1 * SIN_TILT + y2 * COS_TILT;
+
+          var persp = 3.0 / (3.0 - z2 * 0.58);
+          projX[idx] = cx + x3 * sphereScale * persp;
+          projY[idx] = cy + y3 * sphereScale * persp;
+          projZ[idx] = z2;
+        }
+        insertionSortByZ();
+
+        // Continuous smoothstep depth curve: zero abrupt equator flash, zero per-dot halo blur
+        var dotFloor = opts.isCompact ? 0.65 : 0.85;
+        var baseDotPx = Math.max(dotFloor, Math.min(1.85, orbR * (opts.isCompact ? 0.034 : 0.028)));
+        for (var j = 0; j < DOT_COUNT; j++) {
+          var dIdx = sortIdx[j];
+          var pzDot = projZ[dIdx];
+          var depth = Math.max(0, Math.min(1, (pzDot + 1.05) / 2.1));
+          var smooth = depth * depth * (3 - 2 * depth);
+
+          var dotR = baseDotPx * (0.48 + 0.52 * smooth);
+          var dotAlpha = 0.10 + 0.78 * Math.pow(smooth, 1.15);
+          var dotRgb = mixRgb(c.dotBack, c.dotFront, smooth);
+
+          ctx.fillStyle = rgba(dotRgb, dotAlpha);
+          ctx.beginPath();
+          ctx.arc(projX[dIdx], projY[dIdx], dotR, 0, TWO_PI);
+          ctx.fill();
+        }
+
+        // 5. Subtle -16 deg Studio Softbox Reflection + Pinpoint Specular
+        ctx.save();
+        ctx.translate(cx - orbR * 0.20, cy - orbR * 0.68);
+        ctx.rotate(-16 * Math.PI / 180);
+        ctx.scale(1.36, 0.42);
+        ctx.fillStyle = gCache.sb;
+        ctx.beginPath();
+        ctx.arc(0, 0, orbR * 0.24, 0, TWO_PI);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = rgba(c.caustic, 0.70);
+        ctx.beginPath();
+        ctx.arc(cx - orbR * 0.38, cy - orbR * 0.54, Math.max(0.85, orbR * 0.028), 0, TWO_PI);
+        ctx.fill();
+
+        ctx.restore();
+
+        // 6. Crisp Fresnel Rim Stroke (+ Separation Ring on Expanded Approval Pill)
+        var rimW = Math.max(1.25, orbR * 0.036);
+        ctx.strokeStyle = gCache.rimG;
+        ctx.lineWidth = rimW;
+        ctx.beginPath();
+        ctx.arc(cx, cy, orbR - rimW * 0.5, 0, TWO_PI);
+        ctx.stroke();
+
+        if (opts.onApprovalPill && aW > 0.15) {
+          ctx.save();
+          ctx.strokeStyle = rgba(c.pillSepRing, 0.92 * aW);
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(cx, cy, orbR + 1.2, 0, TWO_PI);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 7. Distinct Zero-Teal State Rings Outside Clip
+        var stateRingW = Math.max(1.5, orbR * 0.032);
+        if (tW > 0.02) {
+          var tR = showHalo ? orbR * 1.14 : orbR * 1.07;
+          var tStart = reduced ? -0.9 : phase * 2.0;
+          ctx.save();
+          ctx.strokeStyle = rgba(c.ringColor, 0.88 * tW);
+          ctx.lineWidth = stateRingW;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(cx, cy, tR, tStart, tStart + 1.55);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (aW > 0.02 && showHalo) {
+          var aR = orbR * 1.18;
+          var aBase = reduced ? 0 : phase;
+          var aPulse = reduced ? 0.85 : 0.58 + 0.32 * (0.5 + 0.5 * Math.sin(phase * 2));
+          ctx.save();
+          ctx.strokeStyle = rgba(c.ringColor, aPulse * aW);
+          ctx.lineWidth = stateRingW;
+          ctx.lineCap = 'round';
+          for (var seg = 0; seg < 4; seg++) {
+            var segStart = aBase + seg * (Math.PI * 0.5) + 0.16;
+            ctx.beginPath();
+            ctx.arc(cx, cy, aR, segStart, segStart + (Math.PI * 0.5) - 0.32);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // 8. 450ms Long-Press Circular Sweep Progress Ring
+        if (holdP > 0.03) {
+          var holdR = showHalo ? orbR * 1.15 : orbR * 1.06;
+          ctx.save();
+          ctx.strokeStyle = rgba(c.caustic, 0.94);
+          ctx.lineWidth = 2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(cx, cy, holdR, -Math.PI / 2, -Math.PI / 2 + TWO_PI * holdP);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 9. Top-End Approval Badge Dot (Collapsed Orb)
+        if (opts.showApprovalBadge && aW > 0.01) {
+          var bx = cx + orbR * 0.68;
+          var by = cy - orbR * 0.68;
+          var br = Math.max(4, orbR * 0.20);
+          ctx.save();
+          ctx.globalAlpha = aW;
+          ctx.fillStyle = rgba(c.badgeBorder, 1);
+          ctx.beginPath();
+          ctx.arc(bx, by, br + 1.6, 0, TWO_PI);
+          ctx.fill();
+          ctx.fillStyle = rgba(c.approvalAccent, 1);
+          ctx.beginPath();
+          ctx.arc(bx, by, br, 0, TWO_PI);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      /* =====================================================================
+       * 4. 1:1 NATIVE DPR CANVAS SETUP (ZERO CSS DOWNSCALING BLUR)
+       * ===================================================================== */
+      var dpr = Math.min(Math.max(window.devicePixelRatio || 2, 2), 4);
+      function setupCanvas(el, cssSize) {
+        el.width = Math.round(cssSize * dpr);
+        el.height = Math.round(cssSize * dpr);
+        el.style.width = cssSize + 'px';
+        el.style.height = cssSize + 'px';
+        var ctx = el.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { el: el, ctx: ctx, size: cssSize };
+      }
+
+      var fabOrb = setupCanvas(document.getElementById('fabOrbCanvas'), 38);
+      var zoomOrb = setupCanvas(document.getElementById('zoomOrbCanvas'), 190);
+
+      /* =====================================================================
+       * 5. STATE, TELEMETRY & SWATCH STRIP
+       * ===================================================================== */
+      var curState = 'idle';
+      var morphMode = 'auto'; // 'auto' | 'sphere' | 'wave'
+      var formMode = 'auto';  // 'auto' | 'pill' | 'orb'
+      var placement = 'dock'; // 'dock' | 'topbar'
+      var pendingApprovals = 1;
+      var isDark = false;
+      var micSim = false;
+      var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      var isScrolledPast48 = false;
+
+      var phase = 0.55;
+      var morphCycle = 0.15;
+      var smoothFoldW = 0;
+      var smoothSpeed = 0.72;
+      var approvalW = 0, voiceW = 0, thinkingW = 0;
+      var holdProgress = 0;
+      var micRms = 0;
+      var tiltX = 0, tiltY = 0, targetTiltX = 0, targetTiltY = 0;
+      var rafId = null;
+      var lastTs = 0;
+
+      var fabEl = document.getElementById('duaSmartPillFab');
+      var fabLabelText = document.getElementById('fabLabelText');
+      var fabAboveDockSlot = document.getElementById('fabAboveDockSlot');
+      var topbarCenterSlot = document.getElementById('topbarCenterSlot');
+      var topbarModeSwitch = document.getElementById('topbarModeSwitch');
+      var phoneFeed = document.getElementById('phoneFeed');
+      var scrollMeta = document.getElementById('scrollMeta');
+      var phoneToast = document.getElementById('phoneToast');
+      var phaseReadout = document.getElementById('phaseReadout');
+      var morphPctLabel = document.getElementById('morphPctLabel');
+      var morphMeterFill = document.getElementById('morphMeterFill');
+      var logList = document.getElementById('logList');
+      var a11yLive = document.getElementById('a11yLive');
+      var swatchStrip = document.getElementById('swatchStrip');
+
+      function showToast(msg) {
+        phoneToast.textContent = msg;
+        phoneToast.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () { phoneToast.classList.remove('show'); }, 2000);
+      }
+
+      function addLog(msg) {
+        var now = new Date().toTimeString().slice(0, 8);
+        var row = document.createElement('div');
+        row.className = 'log-row';
+        row.innerHTML = '<span class="log-msg">' + msg + '</span><span class="log-time">' + now + '</span>';
+        logList.insertBefore(row, logList.firstChild);
+        while (logList.children.length > 10) logList.removeChild(logList.lastChild);
+        a11yLive.textContent = msg;
+      }
+
+      function renderSwatches() {
+        var list = isDark
+          ? [
+              { n: 'Charcoal', h: '#141413' },
+              { n: 'Card', h: '#1E1E1C' },
+              { n: 'Elevated', h: '#262624' },
+              { n: 'Ember', h: '#FFA359' },
+              { n: 'Soft', h: '#362219' },
+              { n: 'Muted', h: '#ADADB1' },
+            ]
+          : [
+              { n: 'Paper', h: '#FAF9F5' },
+              { n: 'Card', h: '#ECEAE7' },
+              { n: 'Clay', h: '#D97757' },
+              { n: 'Clay AA', h: '#A8472A' },
+              { n: 'Soft', h: '#F6E3DB' },
+              { n: 'Status', h: '#57534E' },
+            ];
+        swatchStrip.innerHTML = list.map(function (s) {
+          return '<span class="sw-chip"><span class="sw-dot" style="background:' + s.h + ';"></span><span>' + s.n + ' ' + s.h + '</span></span>';
+        }).join('');
+      }
+
+      function getApprovalLabel(n) { return n === 1 ? '1 Approval' : n + ' Approvals'; }
+      function getPillLabel() {
+        if (curState === 'thinking') return 'Thinking…';
+        if (curState === 'approval') return getApprovalLabel(pendingApprovals);
+        if (curState === 'voice') return 'Listening…';
+        return 'Ask Dua';
+      }
+      function isFabExpanded() {
+        if (formMode === 'pill') return true;
+        if (formMode === 'orb') return false;
+        return !isScrolledPast48 || curState !== 'idle';
+      }
+
+      function syncUI() {
+        var expanded = isFabExpanded();
+        var label = getPillLabel();
+        fabEl.setAttribute('data-state', curState);
+        fabEl.classList.toggle('is-collapsed', !expanded);
+        fabLabelText.textContent = label;
+
+        var targetFabSize = expanded ? 38 : 66;
+        if (fabOrb.size !== targetFabSize) {
+          fabOrb = setupCanvas(fabOrb.el, targetFabSize);
+        }
+
+        if (placement === 'topbar') {
+          if (fabEl.parentElement !== topbarCenterSlot) topbarCenterSlot.appendChild(fabEl);
+          topbarModeSwitch.style.display = 'none';
+          fabAboveDockSlot.classList.add('hidden-slot');
+        } else {
+          if (fabEl.parentElement !== fabAboveDockSlot) fabAboveDockSlot.appendChild(fabEl);
+          topbarModeSwitch.style.display = 'inline-flex';
+          fabAboveDockSlot.classList.remove('hidden-slot');
+        }
+
+        document.querySelectorAll('.state-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-state') === curState);
+        });
+        document.getElementById('stepValLabel').textContent = getApprovalLabel(pendingApprovals);
+        scrollMeta.textContent = 'scrollOffset: ' + Math.round(phoneFeed.scrollTop) + 'px · ' + (expanded ? 'Expanded' : 'Collapsed 66dp');
+        if (reduceMotion) renderAll(0);
+      }
+
+      /* =====================================================================
+       * 6. INTERACTIONS (SCROLL, 450ms HOLD, KEYBOARD, ACCORDION, DOCK)
+       * ===================================================================== */
+      phoneFeed.addEventListener('scroll', function () {
+        var past = phoneFeed.scrollTop >= 48;
+        if (past !== isScrolledPast48) {
+          isScrolledPast48 = past;
+          if (formMode === 'auto' && curState === 'idle') {
+            addLog(past ? 'Auto-Collapse → 66dp Orb' : 'Auto-Expand → Smart Pill');
+          }
+        }
+        syncUI();
+      }, { passive: true });
+
+      var holdActive = false, holdFired = false, holdStart = 0, holdTimer = null, ptrX = 0, ptrY = 0;
+      function triggerHoldVoice() {
+        if (!holdActive || holdFired) return;
+        holdFired = true;
+        holdActive = false;
+        holdProgress = 0;
+        clearTimeout(holdTimer);
+        holdTimer = null;
+        fabEl.classList.remove('is-pressed');
+        curState = 'voice';
+        syncUI();
+        showToast('Voice Live active');
+        addLog('Hold 450ms → Voice Live');
+      }
+      function cancelHold() {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+        holdActive = false;
+        holdProgress = 0;
+        fabEl.classList.remove('is-pressed');
+        if (reduceMotion) renderAll(0);
+      }
+      fabEl.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        cancelHold();
+        holdActive = true; holdFired = false; holdStart = performance.now();
+        ptrX = e.clientX; ptrY = e.clientY;
+        fabEl.classList.add('is-pressed');
+        holdTimer = setTimeout(triggerHoldVoice, LONG_PRESS_MS);
+      });
+      fabEl.addEventListener('pointermove', function (e) {
+        if (!holdActive) return;
+        if (Math.hypot(e.clientX - ptrX, e.clientY - ptrY) > 8) {
+          cancelHold();
+          addLog('Scroll cancelled hold (>8px)');
+        }
+      });
+      fabEl.addEventListener('pointerup', cancelHold);
+      fabEl.addEventListener('pointercancel', cancelHold);
+      fabEl.addEventListener('pointerleave', cancelHold);
+
+      fabEl.addEventListener('click', function () {
+        if (holdFired) { holdFired = false; return; }
+        showToast('Opened · ' + getPillLabel());
+        addLog('Tap → ' + getPillLabel());
+      });
+      fabEl.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (e.shiftKey && e.key === 'Enter') {
+            curState = 'voice'; syncUI();
+            showToast('Voice Live active');
+            addLog('Shift+Enter → Voice Live');
+          } else {
+            showToast('Opened · ' + getPillLabel());
+            addLog('Keyboard → ' + getPillLabel());
+          }
+        }
+      });
+
+      // Dua | Manager mode switch
+      document.querySelectorAll('.mode-switch-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.mode-switch-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          showToast(btn.getAttribute('data-mode') + ' mode');
+          addLog('TopBar → ' + btn.getAttribute('data-mode'));
+        });
+      });
+
+      // Expandable Thought Trace
+      var agentStatusBtn = document.getElementById('agentStatusBtn');
+      var agentTrace = document.getElementById('agentTrace');
+      agentStatusBtn.addEventListener('click', function () {
+        var open = agentTrace.classList.toggle('open');
+        agentStatusBtn.classList.toggle('open', open);
+        agentStatusBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      // CTAs & HITL
+      document.getElementById('btnStartDay').addEventListener('click', function () {
+        curState = 'thinking'; syncUI();
+        showToast('Morning brief started');
+        addLog('CTA → Thinking');
+      });
+      document.getElementById('btnHitlApprove').addEventListener('click', function () {
+        curState = 'idle'; syncUI();
+        showToast('Approved · Deploying v2.4');
+        addLog('HITL → Approved');
+      });
+      document.getElementById('btnHitlDeny').addEventListener('click', function () {
+        curState = 'idle'; syncUI();
+        showToast('Denied · Kept paused');
+        addLog('HITL → Denied');
+      });
+
+      // Bottom Dock Tabs
+      document.querySelectorAll('.dock-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.dock-tab').forEach(function (t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+          showToast(tab.textContent + ' tab');
+          addLog('Dock → ' + tab.textContent);
+        });
+      });
+
+      // Zoom Orb Hover Tilt + Spring Press + Click Cycle
+      var zoomStage = document.getElementById('zoomStage');
+      var stateOrder = ['idle', 'thinking', 'approval', 'voice'];
+      zoomStage.addEventListener('pointermove', function (e) {
+        var r = zoomStage.getBoundingClientRect();
+        targetTiltX = ((e.clientX - r.left) / r.width - 0.5) * 1.4;
+        targetTiltY = ((e.clientY - r.top) / r.height - 0.5) * 1.4;
+      });
+      zoomStage.addEventListener('pointerleave', function () {
+        targetTiltX = 0; targetTiltY = 0; zoomStage.classList.remove('pressed');
+      });
+      zoomStage.addEventListener('pointerdown', function () { zoomStage.classList.add('pressed'); });
+      zoomStage.addEventListener('pointerup', function () { zoomStage.classList.remove('pressed'); });
+      zoomStage.addEventListener('click', function () {
+        curState = stateOrder[(stateOrder.indexOf(curState) + 1) % stateOrder.length];
+        syncUI();
+        addLog('Zoom orb → ' + curState);
+      });
+
+      // Inspector Controls
+      document.querySelectorAll('.state-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          curState = btn.getAttribute('data-state');
+          syncUI();
+          addLog('State → ' + curState);
+        });
+      });
+      document.querySelectorAll('[data-morph]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          morphMode = btn.getAttribute('data-morph');
+          document.querySelectorAll('[data-morph]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          addLog('Morph → ' + btn.textContent);
+          if (reduceMotion) renderAll(0);
+        });
+      });
+      document.querySelectorAll('[data-form]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          formMode = btn.getAttribute('data-form');
+          document.querySelectorAll('[data-form]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          syncUI();
+          addLog('Form → ' + btn.textContent);
+        });
+      });
+      document.querySelectorAll('[data-place]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          placement = btn.getAttribute('data-place');
+          document.querySelectorAll('[data-place]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          syncUI();
+          addLog('Placement → ' + btn.textContent);
+        });
+      });
+      document.getElementById('btnStepDec').addEventListener('click', function () {
+        pendingApprovals = Math.max(1, pendingApprovals - 1);
+        curState = 'approval'; syncUI();
+      });
+      document.getElementById('btnStepInc').addEventListener('click', function () {
+        pendingApprovals = Math.min(5, pendingApprovals + 1);
+        curState = 'approval'; syncUI();
+      });
+
+      // Header Toggles
+      var btnTheme = document.getElementById('btnTheme');
+      btnTheme.addEventListener('click', function () {
+        isDark = !isDark;
+        document.body.classList.toggle('dark', isDark);
+        document.getElementById('themeLabel').textContent = isDark ? 'Warm Charcoal' : 'Warm Paper';
+        btnTheme.classList.toggle('active', isDark);
+        btnTheme.setAttribute('aria-pressed', String(isDark));
+        renderSwatches();
+        if (reduceMotion) renderAll(0);
+      });
+
+      var btnReduce = document.getElementById('btnReduce');
+      function syncReduce() {
+        document.body.classList.toggle('reduce-motion', reduceMotion);
+        btnReduce.classList.toggle('active', reduceMotion);
+        btnReduce.setAttribute('aria-pressed', String(reduceMotion));
+        if (reduceMotion) {
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+          phase = 0.55;
+          renderAll(0);
+        } else if (!rafId) {
+          lastTs = 0;
+          rafId = requestAnimationFrame(loop);
+        }
+      }
+      btnReduce.addEventListener('click', function () {
+        reduceMotion = !reduceMotion;
+        addLog('Reduced Motion → ' + (reduceMotion ? 'On (0.55 pose)' : 'Off'));
+        syncReduce();
+      });
+
+      var btnHitboxes = document.getElementById('btnHitboxes');
+      btnHitboxes.addEventListener('click', function () {
+        var on = document.body.classList.toggle('show-hitboxes');
+        btnHitboxes.classList.toggle('active', on);
+        btnHitboxes.setAttribute('aria-pressed', String(on));
+      });
+
+      var btnMicSim = document.getElementById('btnMicSim');
+      btnMicSim.addEventListener('click', function () {
+        micSim = !micSim;
+        btnMicSim.classList.toggle('active', micSim);
+        btnMicSim.setAttribute('aria-pressed', String(micSim));
+        if (micSim) { curState = 'voice'; syncUI(); }
+        addLog('Live Mic Sim → ' + (micSim ? 'Active' : 'Off'));
+      });
+
+      document.getElementById('btnClearLog').addEventListener('click', function () {
+        logList.innerHTML = '';
+      });
+
+      /* =====================================================================
+       * 7. 60FPS ANIMATION LOOP
+       * ===================================================================== */
+      function renderAll(dt) {
+        if (holdActive) {
+          holdProgress = Math.min(1, (performance.now() - holdStart) / LONG_PRESS_MS);
+          if (holdProgress >= 1 && !holdFired) triggerHoldVoice();
+        }
+
+        if (!reduceMotion && dt > 0) {
+          var targetSpeed = curState === 'thinking' ? 1.85 : curState === 'approval' ? 1.05 : curState === 'voice' ? 1.45 : 0.72;
+          smoothSpeed += (targetSpeed - smoothSpeed) * Math.min(1, dt * 7);
+          phase = (phase + dt * smoothSpeed) % WRAP_LIMIT;
+          morphCycle = (morphCycle + dt * 0.12 * smoothSpeed) % 1.0;
+
+          var lr = Math.min(1, dt * 8);
+          approvalW += ((curState === 'approval' ? 1 : 0) - approvalW) * lr;
+          voiceW    += ((curState === 'voice' ? 1 : 0) - voiceW) * lr;
+          thinkingW += ((curState === 'thinking' ? 1 : 0) - thinkingW) * lr;
+
+          tiltX += (targetTiltX - tiltX) * 0.12;
+          tiltY += (targetTiltY - tiltY) * 0.12;
+        } else if (reduceMotion) {
+          approvalW = curState === 'approval' ? 1 : 0;
+          voiceW    = curState === 'voice' ? 1 : 0;
+          thinkingW = curState === 'thinking' ? 1 : 0;
+        }
+
+        // Compute target morph factor (0 = Sphere, 1 = Wave Fold)
+        var targetFold = 0;
+        if (morphMode === 'sphere') {
+          targetFold = 0;
+        } else if (morphMode === 'wave') {
+          targetFold = 1;
+        } else {
+          targetFold = reduceMotion
+            ? 0
+            : smoothstep(0.24, 0.46, morphCycle) * (1 - smoothstep(0.66, 0.88, morphCycle));
+        }
+        smoothFoldW += (targetFold - smoothFoldW) * (dt === 0 ? 1 : Math.min(1, dt * 7));
+
+        // Simulated Voice RMS
+        var targetRms = 0;
+        if (curState === 'voice') {
+          var baseSpeech = Math.max(0, Math.sin(phase * 4.5)) * 0.55 + Math.max(0, Math.sin(phase * 7.2 + 1.1)) * 0.30 + 0.15;
+          targetRms = micSim ? Math.min(1, baseSpeech * 1.15) : baseSpeech * 0.55;
+        }
+        micRms += (targetRms - micRms) * (dt === 0 ? 1 : 0.22);
+
+        var expanded = isFabExpanded();
+        var weights = { approval: approvalW, voice: voiceW, thinking: thinkingW };
+
+        drawOrb(fabOrb.ctx, fabOrb.size, weights, {
+          dark: isDark, phase: phase, foldW: smoothFoldW,
+          showAmbientHalo: !expanded, showApprovalBadge: !expanded,
+          holdProgress: holdProgress, micRms: micRms,
+          isCompact: expanded, onApprovalPill: expanded,
+          reduceMotion: reduceMotion,
+        });
+
+        drawOrb(zoomOrb.ctx, 190, weights, {
+          dark: isDark, phase: phase, foldW: smoothFoldW,
+          showAmbientHalo: true, showApprovalBadge: true,
+          holdProgress: holdProgress, micRms: micRms,
+          isCompact: false, onApprovalPill: false,
+          tiltX: tiltX, tiltY: tiltY, reduceMotion: reduceMotion,
+        });
+
+        var pct = Math.round(smoothFoldW * 100);
+        morphPctLabel.textContent = pct + '%';
+        morphMeterFill.style.width = pct + '%';
+        phaseReadout.textContent = reduceMotion ? 'phase: 0.55 rad (Static)' : 'phase: ' + (phase % TWO_PI).toFixed(2) + ' rad';
+      }
+
+      function loop(ts) {
+        if (reduceMotion) { rafId = null; renderAll(0); return; }
+        if (!lastTs) lastTs = ts;
+        var dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+        lastTs = ts;
+        renderAll(dt);
+        rafId = requestAnimationFrame(loop);
+      }
+
+      renderSwatches();
+      syncUI();
+      addLog('Ready · Auto Loop morph + 450ms Voice hold');
+      syncReduce();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+  })();
+  </script>
+</body>
+</html>
