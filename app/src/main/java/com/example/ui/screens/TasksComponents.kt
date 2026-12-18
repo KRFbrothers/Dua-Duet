@@ -75,7 +75,7 @@ import com.example.data.TaskPriority
 import com.example.data.TaskStatus
 import com.example.data.WorkspaceTask
 import com.example.ui.components.resolveTileColor
-import com.example.ui.theme.AnthropicSerifFontFamily
+import com.example.ui.theme.NewsreaderFontFamily
 import com.example.ui.theme.BrandClay
 import com.example.ui.theme.DuaThemeTokens
 import com.example.ui.theme.OnAccentWhite
@@ -644,7 +644,7 @@ fun TaskRowItem(
                             Text(
                                 text = task.attachmentTitle,
                                 style = MaterialTheme.typography.titleMedium.copy(
-                                    fontFamily = AnthropicSerifFontFamily,
+                                    fontFamily = NewsreaderFontFamily,
                                     fontWeight = FontWeight.Normal,
                                     fontSize = 15.sp,
                                     lineHeight = 20.sp,

@@ -54,7 +54,7 @@ import androidx.compose.ui.unit.dp
 import com.example.data.AgentExecutionMetric
 import com.example.ui.components.DuaBadge
 import com.example.ui.components.DuaTone
-import com.example.ui.theme.AnthropicSerifFontFamily
+import com.example.ui.theme.NewsreaderFontFamily
 import com.example.ui.theme.DuaThemeTokens
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import java.util.Locale
@@ -153,7 +153,7 @@ fun ExecutionLatencyAreaChart(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = "Execution Latency Trend",
-                        style = MaterialTheme.typography.titleMedium.copy(fontFamily = AnthropicSerifFontFamily),
+                        style = MaterialTheme.typography.titleMedium.copy(fontFamily = NewsreaderFontFamily),
                         color = colors.textPrimary,
                     )
                     Text(
@@ -426,7 +426,7 @@ fun SuccessRateGaugeAndBreakdown(
                 Column {
                     Text(
                         text = "Agent & Team Success Rate",
-                        style = MaterialTheme.typography.titleMedium.copy(fontFamily = AnthropicSerifFontFamily),
+                        style = MaterialTheme.typography.titleMedium.copy(fontFamily = NewsreaderFontFamily),
                         color = colors.textPrimary,
                     )
                     Text(
@@ -644,7 +644,7 @@ fun TokenUsageStackedBarChart(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = "Token Usage by Agent",
-                        style = MaterialTheme.typography.titleMedium.copy(fontFamily = AnthropicSerifFontFamily),
+                        style = MaterialTheme.typography.titleMedium.copy(fontFamily = NewsreaderFontFamily),
                         color = colors.textPrimary,
                     )
                     Text(

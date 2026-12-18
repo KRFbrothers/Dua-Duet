@@ -73,8 +73,8 @@ import com.example.ui.components.DuaTextField
 import com.example.ui.components.DuaTone
 import com.example.ui.components.DuaUnderlineTabs
 import androidx.compose.ui.text.font.FontStyle
-import com.example.ui.theme.AnthropicSansFontFamily
-import com.example.ui.theme.AnthropicSerifFontFamily
+import com.example.ui.theme.InterFontFamily
+import com.example.ui.theme.NewsreaderFontFamily
 import com.example.ui.theme.AppTextFontFamily
 import com.example.ui.theme.BrandClay
 import com.example.ui.theme.DuaThemeTokens
@@ -118,34 +118,34 @@ fun LazyListScope.designTokensSection(searchQuery: String) {
         }
     }
 
-    if (dsMatches(searchQuery, "Typography", "Anthropic", "Serif", "Sans", "App Text", "JetBrains", "Type scale")) {
+    if (dsMatches(searchQuery, "Typography", "Newsreader", "Inter", "Serif", "Sans", "App Text", "JetBrains", "Type scale")) {
         item(key = "tok_typo") {
             val colors = DuaThemeTokens.colors
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                SectionHeading("Typography", "Anthropic Serif editorial, Anthropic Sans UI, Mono & App Text")
+                SectionHeading("Typography", "Newsreader editorial, Inter UI, Mono & App Text")
                 DuaCard(tonal = true) {
                     Text(
-                        "Anthropic Serif (Editorial / Headings)",
-                        style = MaterialTheme.typography.titleMedium.copy(fontFamily = AnthropicSerifFontFamily),
+                        "Newsreader (Editorial / Headings)",
+                        style = MaterialTheme.typography.titleMedium.copy(fontFamily = NewsreaderFontFamily),
                         color = colors.textPrimary,
                     )
                     Text(
-                        "Anthropic Serif Italic — thoughtful warmth",
+                        "Newsreader Italic — thoughtful warmth",
                         style = MaterialTheme.typography.bodyMedium.copy(
-                            fontFamily = AnthropicSerifFontFamily,
+                            fontFamily = NewsreaderFontFamily,
                             fontStyle = FontStyle.Italic,
                         ),
                         color = colors.textSecondary,
                     )
                     Text(
-                        "Anthropic Sans (UI / Body)",
-                        style = MaterialTheme.typography.titleMedium.copy(fontFamily = AnthropicSansFontFamily),
+                        "Inter (UI / Body)",
+                        style = MaterialTheme.typography.titleMedium.copy(fontFamily = InterFontFamily),
                         color = colors.textPrimary,
                     )
                     Text(
-                        "Anthropic Sans Italic — crisp interface copy",
+                        "Inter Italic — crisp interface copy",
                         style = MaterialTheme.typography.bodyMedium.copy(
-                            fontFamily = AnthropicSansFontFamily,
+                            fontFamily = InterFontFamily,
                             fontStyle = FontStyle.Italic,
                         ),
                         color = colors.textSecondary,
@@ -163,7 +163,7 @@ fun LazyListScope.designTokensSection(searchQuery: String) {
                 }
                 DuaCard {
                     DesignSystemCatalog.typeRows.forEachIndexed { idx, row ->
-                        val rowFont = if (row.sizeSp >= 30) AnthropicSerifFontFamily else AnthropicSansFontFamily
+                        val rowFont = if (row.sizeSp >= 30) NewsreaderFontFamily else InterFontFamily
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,

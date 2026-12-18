@@ -62,7 +62,7 @@ import com.example.data.WorkflowSerializer
 import com.example.data.WorkflowStep
 import com.example.data.WorkflowStepType
 import com.example.data.WorkflowTriggerType
-import com.example.ui.theme.AnthropicSerifFontFamily
+import com.example.ui.theme.NewsreaderFontFamily
 import com.example.ui.theme.DuaThemeTokens
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.OnAccentWhite
@@ -208,7 +208,7 @@ fun AutomationsWorkflowBuilderScreen(
                     Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                         Text(
                             text = if (existingRule == null) "Workflow Builder" else "Edit Workflow",
-                            style = MaterialTheme.typography.titleLarge.copy(fontFamily = AnthropicSerifFontFamily),
+                            style = MaterialTheme.typography.titleLarge.copy(fontFamily = NewsreaderFontFamily),
                             color = colors.textPrimary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,

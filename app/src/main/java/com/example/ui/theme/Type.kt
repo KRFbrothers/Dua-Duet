@@ -13,83 +13,23 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.R
 
-// Bundled local typography families matching typography.json (Anthropic Serif, Anthropic Sans, JetBrains Mono, App Text) + Aibo Icons PUA glyph font
-val AnthropicSerifFontFamily = FontFamily(
-    Font(
-        resId = R.font.anthropic_serif,
-        weight = FontWeight.Normal,
-        style = FontStyle.Normal,
-        variationSettings = FontVariation.Settings(FontVariation.weight(400)),
-    ),
-    Font(
-        resId = R.font.anthropic_serif,
-        weight = FontWeight.Medium,
-        style = FontStyle.Normal,
-        variationSettings = FontVariation.Settings(FontVariation.weight(500)),
-    ),
-    Font(
-        resId = R.font.anthropic_serif,
-        weight = FontWeight.SemiBold,
-        style = FontStyle.Normal,
-        variationSettings = FontVariation.Settings(FontVariation.weight(600)),
-    ),
-    Font(
-        resId = R.font.anthropic_serif,
-        weight = FontWeight.Bold,
-        style = FontStyle.Normal,
-        variationSettings = FontVariation.Settings(FontVariation.weight(700)),
-    ),
-    Font(
-        resId = R.font.anthropic_serif_italic,
-        weight = FontWeight.Normal,
-        style = FontStyle.Italic,
-        variationSettings = FontVariation.Settings(FontVariation.weight(400)),
-    ),
-    Font(
-        resId = R.font.anthropic_serif_italic,
-        weight = FontWeight.SemiBold,
-        style = FontStyle.Italic,
-        variationSettings = FontVariation.Settings(FontVariation.weight(600)),
-    ),
+// Bundled local open-source typography families (Newsreader, Inter, JetBrains Mono, App Text) + Aibo Icons PUA glyph font
+val NewsreaderFontFamily = FontFamily(
+    Font(resId = R.font.newsreader, weight = FontWeight.Normal, style = FontStyle.Normal),
+    Font(resId = R.font.newsreader_medium, weight = FontWeight.Medium, style = FontStyle.Normal),
+    Font(resId = R.font.newsreader_semibold, weight = FontWeight.SemiBold, style = FontStyle.Normal),
+    Font(resId = R.font.newsreader_bold, weight = FontWeight.Bold, style = FontStyle.Normal),
+    Font(resId = R.font.newsreader_italic, weight = FontWeight.Normal, style = FontStyle.Italic),
+    Font(resId = R.font.newsreader_semibold_italic, weight = FontWeight.SemiBold, style = FontStyle.Italic),
 )
 
-val AnthropicSansFontFamily = FontFamily(
-    Font(
-        resId = R.font.anthropic_sans,
-        weight = FontWeight.Normal,
-        style = FontStyle.Normal,
-        variationSettings = FontVariation.Settings(FontVariation.weight(400)),
-    ),
-    Font(
-        resId = R.font.anthropic_sans,
-        weight = FontWeight.Medium,
-        style = FontStyle.Normal,
-        variationSettings = FontVariation.Settings(FontVariation.weight(500)),
-    ),
-    Font(
-        resId = R.font.anthropic_sans,
-        weight = FontWeight.SemiBold,
-        style = FontStyle.Normal,
-        variationSettings = FontVariation.Settings(FontVariation.weight(600)),
-    ),
-    Font(
-        resId = R.font.anthropic_sans,
-        weight = FontWeight.Bold,
-        style = FontStyle.Normal,
-        variationSettings = FontVariation.Settings(FontVariation.weight(700)),
-    ),
-    Font(
-        resId = R.font.anthropic_sans_italic,
-        weight = FontWeight.Normal,
-        style = FontStyle.Italic,
-        variationSettings = FontVariation.Settings(FontVariation.weight(400)),
-    ),
-    Font(
-        resId = R.font.anthropic_sans_italic,
-        weight = FontWeight.Medium,
-        style = FontStyle.Italic,
-        variationSettings = FontVariation.Settings(FontVariation.weight(500)),
-    ),
+val InterFontFamily = FontFamily(
+    Font(resId = R.font.inter, weight = FontWeight.Normal, style = FontStyle.Normal),
+    Font(resId = R.font.inter_medium, weight = FontWeight.Medium, style = FontStyle.Normal),
+    Font(resId = R.font.inter_semibold, weight = FontWeight.SemiBold, style = FontStyle.Normal),
+    Font(resId = R.font.inter_bold, weight = FontWeight.Bold, style = FontStyle.Normal),
+    Font(resId = R.font.inter_italic, weight = FontWeight.Normal, style = FontStyle.Italic),
+    Font(resId = R.font.inter_medium_italic, weight = FontWeight.Medium, style = FontStyle.Italic),
 )
 
 val JetBrainsMonoFontFamily = FontFamily(
@@ -126,50 +66,50 @@ val AiboIconsFontFamily = FontFamily(
 // Design system scale tokens (typography.json / tokens.css: text-xs through text-4xl)
 object DuaTypeScale {
     val xs = TextStyle(
-        fontFamily = AnthropicSansFontFamily,
+        fontFamily = InterFontFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
         lineHeight = 16.sp,
     )
     val sm = TextStyle(
-        fontFamily = AnthropicSansFontFamily,
+        fontFamily = InterFontFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 14.sp,
         lineHeight = 20.sp,
     )
     val base = TextStyle(
-        fontFamily = AnthropicSansFontFamily,
+        fontFamily = InterFontFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
         lineHeight = 24.sp,
     )
     val lg = TextStyle(
-        fontFamily = AnthropicSansFontFamily,
+        fontFamily = InterFontFamily,
         fontWeight = FontWeight.Medium,
         fontSize = 18.sp,
         lineHeight = 28.sp,
     )
     val xl = TextStyle(
-        fontFamily = AnthropicSansFontFamily,
+        fontFamily = InterFontFamily,
         fontWeight = FontWeight.Medium,
         fontSize = 20.sp,
         lineHeight = 28.sp,
     )
     val xl2 = TextStyle(
-        fontFamily = AnthropicSansFontFamily,
+        fontFamily = InterFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 24.sp,
         lineHeight = 32.sp,
     )
     val xl3 = TextStyle(
-        fontFamily = AnthropicSerifFontFamily,
+        fontFamily = NewsreaderFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 30.sp,
         lineHeight = 36.sp,
         letterSpacing = (-0.4).sp,
     )
     val xl4 = TextStyle(
-        fontFamily = AnthropicSerifFontFamily,
+        fontFamily = NewsreaderFontFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 36.sp,
         lineHeight = 40.sp,

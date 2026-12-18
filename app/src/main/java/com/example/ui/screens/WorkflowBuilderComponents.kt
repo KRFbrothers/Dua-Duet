@@ -64,7 +64,7 @@ import com.example.data.WorkflowStepType
 import com.example.data.WorkflowTriggerType
 import com.example.ui.components.DuaBadge
 import com.example.ui.components.DuaTone
-import com.example.ui.theme.AnthropicSerifFontFamily
+import com.example.ui.theme.NewsreaderFontFamily
 import com.example.ui.theme.DuaThemeTokens
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.viewmodel.WorkflowRunUiState
@@ -196,7 +196,7 @@ fun WorkflowTriggerNodeCard(
                         )
                         Text(
                             text = selectedTrigger.label,
-                            style = MaterialTheme.typography.titleMedium.copy(fontFamily = AnthropicSerifFontFamily),
+                            style = MaterialTheme.typography.titleMedium.copy(fontFamily = NewsreaderFontFamily),
                             color = colors.textPrimary,
                         )
                     }

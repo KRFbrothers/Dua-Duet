@@ -100,7 +100,7 @@ import com.example.data.WorkspaceTask
 import com.example.ui.components.DuaChannelColorSwatch
 import com.example.ui.components.DuaChannelDuotoneIcon
 import com.example.ui.components.DuaSearchField
-import com.example.ui.theme.AnthropicSerifFontFamily
+import com.example.ui.theme.NewsreaderFontFamily
 import com.example.ui.theme.DuaThemeTokens
 import com.example.ui.theme.OnAccentWhite
 import com.example.viewmodel.TaskExecutionUiState
@@ -556,7 +556,7 @@ fun ChannelHubScreen(
                                         Text(
                                             text = artifact.title,
                                             style = MaterialTheme.typography.titleSmall.copy(
-                                                fontFamily = AnthropicSerifFontFamily,
+                                                fontFamily = NewsreaderFontFamily,
                                                 fontWeight = FontWeight.Medium,
                                             ),
                                             color = colors.textPrimary,

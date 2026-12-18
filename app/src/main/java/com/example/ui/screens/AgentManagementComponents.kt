@@ -60,7 +60,7 @@ import androidx.compose.ui.unit.dp
 import com.example.data.AutomationRule
 import com.example.data.Channel
 import com.example.data.CustomAgent
-import com.example.ui.theme.AnthropicSerifFontFamily
+import com.example.ui.theme.NewsreaderFontFamily
 import com.example.ui.theme.DuaThemeTokens
 import com.example.ui.theme.OnAccentWhite
 
@@ -259,7 +259,7 @@ private fun DashboardMetricTile(
             )
             Text(
                 text = value,
-                style = MaterialTheme.typography.titleLarge.copy(fontFamily = AnthropicSerifFontFamily),
+                style = MaterialTheme.typography.titleLarge.copy(fontFamily = NewsreaderFontFamily),
                 color = colors.textPrimary,
                 maxLines = 1,
             )
@@ -356,7 +356,7 @@ fun ManageAgentBottomSheet(
                     Column {
                         Text(
                             text = if (agent.teamAgent) "Manage Agent Team" else "Manage Agent",
-                            style = MaterialTheme.typography.titleLarge.copy(fontFamily = AnthropicSerifFontFamily),
+                            style = MaterialTheme.typography.titleLarge.copy(fontFamily = NewsreaderFontFamily),
                             color = colors.textPrimary,
                         )
                         Text(
@@ -612,7 +612,7 @@ fun ManageAutomationBottomSheet(
                     }
                     Text(
                         text = "Manage Automation",
-                        style = MaterialTheme.typography.titleLarge.copy(fontFamily = AnthropicSerifFontFamily),
+                        style = MaterialTheme.typography.titleLarge.copy(fontFamily = NewsreaderFontFamily),
                         color = colors.textPrimary,
                     )
                 }

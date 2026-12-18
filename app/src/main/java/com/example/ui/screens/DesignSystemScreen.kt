@@ -47,7 +47,7 @@ import com.example.ui.components.DuaTextField
 import com.example.ui.components.DuaUnderlineTabs
 import com.example.ui.theme.DuaThemeTokens
 import com.example.ui.theme.DuaTypeScale
-import com.example.ui.theme.AnthropicSerifFontFamily
+import com.example.ui.theme.NewsreaderFontFamily
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -193,7 +193,7 @@ fun DesignSystemScreen(
                     )
                     Text(
                         text = "Verified tokens, components, WCAG AA contrast & 240 icons.",
-                        style = MaterialTheme.typography.titleMedium.copy(fontFamily = AnthropicSerifFontFamily),
+                        style = MaterialTheme.typography.titleMedium.copy(fontFamily = NewsreaderFontFamily),
                         color = colors.textPrimary,
                     )
                     FlowRow(
@@ -237,7 +237,7 @@ private fun StatBadge(value: String, label: String) {
         Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
             Text(
                 text = value,
-                style = MaterialTheme.typography.titleLarge.copy(fontFamily = AnthropicSerifFontFamily),
+                style = MaterialTheme.typography.titleLarge.copy(fontFamily = NewsreaderFontFamily),
                 color = colors.textPrimary,
             )
             Text(

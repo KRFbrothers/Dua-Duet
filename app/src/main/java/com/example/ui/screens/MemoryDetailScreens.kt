@@ -66,7 +66,7 @@ import com.example.ui.components.DuaRunStatus
 import com.example.ui.components.DuaStatusPill
 import com.example.ui.components.DuaTone
 import com.example.ui.theme.DuaThemeTokens
-import com.example.ui.theme.AnthropicSerifFontFamily
+import com.example.ui.theme.NewsreaderFontFamily
 import com.example.ui.theme.OnAccentWhite
 import com.example.ui.theme.WidgetForest
 import com.example.viewmodel.DataUiState
@@ -678,7 +678,7 @@ private fun MemoryDetailHeader(
         Text(
             text = title,
             style = MaterialTheme.typography.titleLarge.copy(
-                fontFamily = AnthropicSerifFontFamily,
+                fontFamily = NewsreaderFontFamily,
                 fontWeight = FontWeight.Medium,
                 fontSize = 22.sp,
             ),

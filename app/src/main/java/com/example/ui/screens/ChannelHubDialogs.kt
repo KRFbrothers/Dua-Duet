@@ -73,7 +73,7 @@ import com.example.data.SpaceArtifact
 import com.example.ui.components.DuaChannelColorSwatch
 import com.example.ui.components.DuaChannelDuotoneIcon
 import com.example.ui.components.DuaChannelIcon
-import com.example.ui.theme.AnthropicSerifFontFamily
+import com.example.ui.theme.NewsreaderFontFamily
 import com.example.ui.theme.DuaThemeTokens
 
 data class ChannelPluginSpec(
@@ -655,7 +655,7 @@ fun ChannelArtifactPreviewSheet(
 
             Text(
                 text = artifact.title,
-                style = MaterialTheme.typography.headlineSmall.copy(fontFamily = AnthropicSerifFontFamily),
+                style = MaterialTheme.typography.headlineSmall.copy(fontFamily = NewsreaderFontFamily),
                 color = colors.textPrimary,
             )
 

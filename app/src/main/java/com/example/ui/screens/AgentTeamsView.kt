@@ -51,7 +51,7 @@ import com.example.data.Channel
 import com.example.data.CustomAgent
 import com.example.ui.components.DuaBadge
 import com.example.ui.components.DuaTone
-import com.example.ui.theme.AnthropicSerifFontFamily
+import com.example.ui.theme.NewsreaderFontFamily
 import com.example.ui.theme.DuaThemeTokens
 import com.example.ui.theme.JetBrainsMonoFontFamily
 
@@ -100,7 +100,7 @@ fun AgentTeamsDashboardHeader(
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
                             text = "Multi-Agent Collaboration",
-                            style = MaterialTheme.typography.titleMedium.copy(fontFamily = AnthropicSerifFontFamily),
+                            style = MaterialTheme.typography.titleMedium.copy(fontFamily = NewsreaderFontFamily),
                             color = colors.textPrimary,
                         )
                         Text(

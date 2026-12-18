@@ -58,7 +58,7 @@ import com.example.ui.components.DuaAlert
 import com.example.ui.components.DuaBadge
 import com.example.ui.components.DuaSkeleton
 import com.example.ui.components.DuaTone
-import com.example.ui.theme.AnthropicSerifFontFamily
+import com.example.ui.theme.NewsreaderFontFamily
 import com.example.ui.theme.DuaThemeTokens
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.viewmodel.DataUiState
@@ -172,7 +172,7 @@ fun AgentAnalyticsScreen(
                     Column {
                         Text(
                             text = "Agent Telemetry",
-                            style = MaterialTheme.typography.titleLarge.copy(fontFamily = AnthropicSerifFontFamily),
+                            style = MaterialTheme.typography.titleLarge.copy(fontFamily = NewsreaderFontFamily),
                             color = colors.textPrimary,
                         )
                         Text(
@@ -450,7 +450,7 @@ fun AgentAnalyticsScreen(
                                         ) {
                                             Text(
                                                 text = "Model Routing Distribution",
-                                                style = MaterialTheme.typography.titleMedium.copy(fontFamily = AnthropicSerifFontFamily),
+                                                style = MaterialTheme.typography.titleMedium.copy(fontFamily = NewsreaderFontFamily),
                                                 color = colors.textPrimary,
                                             )
                                             modelBreakdown.forEach { (model, runs, tokens) ->

@@ -63,7 +63,7 @@ import com.example.data.CustomAgent
 import com.example.data.TaskPriority
 import com.example.data.TaskStatus
 import com.example.data.WorkspaceTask
-import com.example.ui.theme.AnthropicSerifFontFamily
+import com.example.ui.theme.NewsreaderFontFamily
 import com.example.ui.theme.DuaThemeTokens
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -459,7 +459,7 @@ fun TaskDetailBottomSheet(
                         if (task.attachmentTitle.isNotBlank()) {
                             Text(
                                 text = task.attachmentTitle,
-                                style = MaterialTheme.typography.titleMedium.copy(fontFamily = AnthropicSerifFontFamily),
+                                style = MaterialTheme.typography.titleMedium.copy(fontFamily = NewsreaderFontFamily),
                                 color = colors.textPrimary,
                             )
                         }

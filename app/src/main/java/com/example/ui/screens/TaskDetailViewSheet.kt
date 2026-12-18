@@ -85,7 +85,7 @@ import com.example.ui.components.DuaTextShimmer
 import com.example.ui.components.DuaTone
 import com.example.ui.components.DuaTraceStep
 import com.example.ui.components.DuaTraceTimeline
-import com.example.ui.theme.AnthropicSerifFontFamily
+import com.example.ui.theme.NewsreaderFontFamily
 import com.example.ui.theme.DuaThemeTokens
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -603,7 +603,7 @@ fun TaskDetailViewSheet(
                                     Text(
                                         text = task.attachmentTitle.ifBlank { "Attached deliverable" },
                                         style = MaterialTheme.typography.titleMedium.copy(
-                                            fontFamily = AnthropicSerifFontFamily,
+                                            fontFamily = NewsreaderFontFamily,
                                             fontWeight = FontWeight.Medium,
                                         ),
                                         color = colors.textPrimary,

@@ -873,7 +873,7 @@ class DuaRepository(
                         "title" to "Design System Creation",
                         "kind" to "Agent",
                         "sourceTag" to "My chats",
-                        "summary" to "Dua Warm tokens, frosted capsule chrome, Anthropic Serif + Anthropic Sans hierarchy, and AA contrast roles.",
+                        "summary" to "Dua Warm tokens, frosted capsule chrome, Newsreader + Inter hierarchy, and AA contrast roles.",
                         "bookmarked" to true,
                     ),
                     "art_duet_whiteboard" to mapOf(
@@ -1236,7 +1236,7 @@ class DuaRepository(
                         "title" to "Dua Warm Tokens & Typography Spec",
                         "sourceType" to "Artifact",
                         "sourceRefId" to "art_design_system",
-                        "contentPreview" to "Anthropic Serif display titles paired with Anthropic Sans body scales, JetBrains Mono code blocks, 8dp spacing grid, and AA contrast roles across light & dark surfaces.",
+                        "contentPreview" to "Newsreader display titles paired with Inter body scales, JetBrains Mono code blocks, 8dp spacing grid, and AA contrast roles across light & dark surfaces.",
                         "embeddingModel" to "gemini-embedding-001",
                         "vectorDimensions" to 768,
                         "chunkCount" to 4,
@@ -1246,7 +1246,7 @@ class DuaRepository(
                         "semanticTags" to "#dua-warm #accessibility #aibo #android",
                         "linkedHub" to "topic",
                         "clusterCategory" to "DESIGN SYSTEM",
-                        "chunkSummaries" to "Color system: Warm Paper #FAF9F5, Brand Clay #D97757, AA surface ink contrast\nTypography scale: Anthropic Serif display headlines & Anthropic Sans UI labels\nSpacing & chrome: Frosted capsule navigation bars and 22dp organic card radii\nComponent tokens: Badge tone mapping, semantic skeleton shimmer, and touch target rules",
+                        "chunkSummaries" to "Color system: Warm Paper #FAF9F5, Brand Clay #D97757, AA surface ink contrast\nTypography scale: Newsreader display headlines & Inter UI labels\nSpacing & chrome: Frosted capsule navigation bars and 22dp organic card radii\nComponent tokens: Badge tone mapping, semantic skeleton shimmer, and touch target rules",
                     ),
                     "emb_thinking_mode" to mapOf(
                         "title" to "Thinking Mode & Gemini 4 Architecture",
